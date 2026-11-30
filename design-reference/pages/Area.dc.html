@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fast Car Recovery — Business Bay</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Public+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F0EA;color:#121417;font-family:'Public Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+a{color:#121417}a:hover{color:#000}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #FFC400;outline-offset:3px}
+.fcr-chev{background:repeating-linear-gradient(-45deg,#FFC400 0 14px,#121417 14px 28px)}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
+details[open] .fcr-plus{transform:rotate(45deg)}
+@media (max-width:760px){.fcr-desk{display:none!important}}
+@media (min-width:761px){.fcr-mob{display:none!important}}
+</style>
+</helmet>
+<div style="width:100%;background:#F2F0EA">
+<dc-import name="Header" active="areas" wa-text="Hi Fast Car Recovery, I need help in Business Bay." hint-size="100%,112px"></dc-import>
+<main>
+<section style="padding:clamp(28px,4vw,56px) clamp(20px,4vw,48px) clamp(40px,5vw,72px)">
+<div style="max-width:1280px;margin:0 auto">
+<nav aria-label="Breadcrumb" style="font:500 13px 'JetBrains Mono',monospace;color:#555B63;margin-bottom:28px"><a href="Main.dc.html" style="color:#555B63">Home</a> / <a href="Areas.dc.html" style="color:#555B63">Areas</a> / <span aria-current="page">Business Bay</span></nav>
+<div style="display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:center">
+<div style="flex:1 1 520px;min-width:0">
+<p style="margin:0 0 16px;display:inline-flex;align-items:center;gap:10px;font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.08em;background:#FFFFFF;border:1px solid #D9D5CC;padding:9px 12px;border-radius:4px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/></svg>DOWNTOWN &amp; SZR ZONE</p>
+<h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:72%;font-weight:850;font-size:clamp(46px,6.4vw,96px);line-height:.9;text-transform:uppercase">Car recovery in<br><span style="background:#FFC400;padding:0 .08em">Business Bay</span></h1>
+<p style="margin:22px 0 0;max-width:540px;font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:#3D424A">Towers, basement car parks and the canal-side roads off Al Khail Road. Tell us the building and the parking level and we'll come prepared — flatbed or roadside help, any hour.</p>
+<div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">
+<a href="tel:+971500000000" style="display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 26px;background:#FFC400;color:#121417;text-decoration:none;border-radius:6px;font:800 19px/1 'Archivo',sans-serif;font-stretch:85%">Call 050 000 0000</a>
+<a href="#spot" style="display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0 24px;background:#11733A;color:#FFFFFF;text-decoration:none;border-radius:6px;font-weight:700;font-size:17px">WhatsApp from Business Bay</a>
+</div>
+</div>
+<figure style="flex:1 1 420px;min-width:0;margin:0">
+<img src="../images/camaro-loaded-flatbed-residential-dubai.jpg" alt="Our flatbed loading a yellow Camaro beside a residential tower" style="width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:6px;display:block">
+<figcaption style="margin-top:10px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.05em;color:#555B63">REAL JOB · CAMARO · TOWER PICKUP</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section id="spot" aria-labelledby="spot-h" style="padding:0 clamp(20px,4vw,48px) clamp(56px,6vw,96px);scroll-margin-top:80px">
+<div style="max-width:1280px;margin:0 auto;background:#121417;color:#F2F0EA;border-radius:8px;overflow:hidden">
+<div class="fcr-chev" aria-hidden="true" style="height:10px"></div>
+<div style="padding:clamp(24px,4vw,48px);display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px)">
+<div style="flex:1 1 520px;min-width:0">
+<h2 id="spot-h" style="margin:0 0 8px;font-family:'Archivo',sans-serif;font-stretch:75%;font-weight:800;font-size:clamp(28px,3vw,40px);text-transform:uppercase">Where in Business Bay?</h2>
+<p style="margin:0 0 24px;color:#A7AEB7">Two taps tell the driver exactly where to go.</p>
+<p style="margin:0 0 12px;font:600 13px 'JetBrains Mono',monospace;letter-spacing:.06em;color:#A7AEB7">NEAREST PLACE</p>
+<div role="group" aria-label="Nearest place" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px">
+<sc-for list="{{ spots }}" as="s" hint-placeholder-count="6">
+<button type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.pressed }}" style="min-height:48px;padding:0 16px;border-radius:999px;cursor:pointer;background:{{ s.bg }};color:{{ s.fg }};border:1.5px solid {{ s.bd }};font:600 15px 'Public Sans',sans-serif">{{ s.label }}</button>
+</sc-for>
+</div>
+<label for="fcr-lvl" style="display:block;margin:0 0 12px;font:600 13px 'JetBrains Mono',monospace;letter-spacing:.06em;color:#A7AEB7">PARKING LEVEL</label>
+<select id="fcr-lvl" value="{{ level }}" onChange="{{ setLevel }}" style="width:100%;max-width:360px;min-height:52px;padding:0 14px;border-radius:6px;border:1.5px solid #3A4049;background:#1C2026;color:#F2F0EA;font:500 16px 'Public Sans',sans-serif">
+<option value="Street level">Street level</option>
+<option value="Basement B1">Basement B1</option>
+<option value="Basement B2">Basement B2</option>
+<option value="Basement B3 or lower">Basement B3 or lower</option>
+<option value="Podium / upper level">Podium / upper level</option>
+</select>
+</div>
+<div style="flex:1 1 340px;min-width:0;background:#F2F0EA;color:#121417;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.08em">YOUR MESSAGE</p>
+<p style="margin:0;padding:16px;background:#FFFFFF;border:1px solid #D9D5CC;border-radius:6px;font:500 14px/1.6 'JetBrains Mono',monospace;white-space:pre-line">{{ preview }}</p>
+<a href="{{ waHref }}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;min-height:56px;background:#11733A;color:#FFFFFF;text-decoration:none;border-radius:6px;font-weight:700;font-size:17px">Send on WhatsApp</a>
+<p style="margin:0;font-size:13px;color:#555B63">{{ tip }}</p>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="tips-h" style="background:#FFFFFF;border-top:1px solid #D9D5CC;padding:clamp(56px,6vw,96px) clamp(20px,4vw,48px)">
+<div style="max-width:1280px;margin:0 auto">
+<h2 id="tips-h" style="margin:0 0 32px;font-family:'Archivo',sans-serif;font-stretch:75%;font-weight:800;font-size:clamp(30px,3.6vw,50px);line-height:1;text-transform:uppercase">Breaking down in Business Bay</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+<article style="background:#F2F0EA;border-radius:8px;padding:28px;border-top:6px solid #121417"><p style="margin:0;font:600 12px 'JetBrains Mono',monospace;color:#555B63">01 · TOWER CAR PARKS</p><h3 style="margin:12px 0 8px;font-size:21px">Send the height limit</h3><p style="margin:0;font-size:16px;line-height:1.6;color:#3D424A">Most tower basements print a maximum height at the ramp. Photograph it and send it — it tells us straight away whether the flatbed fits or the car has to be brought up first.</p></article>
+<article style="background:#F2F0EA;border-radius:8px;padding:28px;border-top:6px solid #FFC400"><p style="margin:0;font:600 12px 'JetBrains Mono',monospace;color:#555B63">02 · BUILDING ACCESS</p><h3 style="margin:12px 0 8px;font-size:21px">Tell security we're coming</h3><p style="margin:0;font-size:16px;line-height:1.6;color:#3D424A">Some buildings ask for the recovery truck's plate before opening the gate. Let the concierge know and we'll share it when we set off.</p></article>
+<article style="background:#F2F0EA;border-radius:8px;padding:28px;border-top:6px solid #121417"><p style="margin:0;font:600 12px 'JetBrains Mono',monospace;color:#555B63">03 · AL KHAIL ROAD (E44)</p><h3 style="margin:12px 0 8px;font-size:21px">Barrier first, then call</h3><p style="margin:0;font-size:16px;line-height:1.6;color:#3D424A">If you've stopped on the E44, hazards on and get behind the barrier. Send your direction and the last exit you passed.</p></article>
+</div>
+</div>
+</section>
+
+<section style="padding:clamp(56px,6vw,96px) clamp(20px,4vw,48px)">
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,72px)">
+<div style="flex:1 1 560px;min-width:0">
+<h2 style="margin:0 0 16px;font-family:'Archivo',sans-serif;font-stretch:75%;font-weight:800;font-size:clamp(30px,3.4vw,46px);line-height:1;text-transform:uppercase">Business Bay questions</h2>
+<div style="border-top:2px solid #121417">
+<details style="border-bottom:1px solid #D9D5CC"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-weight:700;font-size:18px">Can you collect from a tower basement?<span class="fcr-plus" aria-hidden="true" style="font:400 28px/1 'Archivo',sans-serif">+</span></summary><p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#3D424A">Often, yes. Send the level and the height limit and we'll confirm before we set off.</p></details>
+<details style="border-bottom:1px solid #D9D5CC"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-weight:700;font-size:18px">Can you take my car to a workshop in Al Quoz?<span class="fcr-plus" aria-hidden="true" style="font:400 28px/1 'Archivo',sans-serif">+</span></summary><p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#3D424A">Yes — anywhere in Dubai you choose. Give us the workshop name so we can quote the full trip.</p></details>
+<details style="border-bottom:1px solid #D9D5CC"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-weight:700;font-size:18px">I'm not in the car. Can you still collect it?<span class="fcr-plus" aria-hidden="true" style="font:400 28px/1 'Archivo',sans-serif">+</span></summary><p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#3D424A">Tell us who will hand over the keys — valet, concierge or a colleague — and we'll arrange it with them.</p></details>
+</div>
+</div>
+<div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<nav aria-label="Nearby areas" style="background:#FFFFFF;border:1px solid #D9D5CC;border-radius:8px;padding:24px">
+<p style="margin:0 0 12px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#555B63">NEARBY AREAS</p>
+<ul style="list-style:none;margin:0;padding:0">
+<li><a href="Area.dc.html" style="display:flex;justify-content:space-between;align-items:center;min-height:48px;border-bottom:1px solid #EAE7E0;text-decoration:none;font-weight:700">Downtown Dubai <span aria-hidden="true">→</span></a></li>
+<li><a href="Area.dc.html" style="display:flex;justify-content:space-between;align-items:center;min-height:48px;border-bottom:1px solid #EAE7E0;text-decoration:none;font-weight:700">Trade Centre <span aria-hidden="true">→</span></a></li>
+<li><a href="Area.dc.html" style="display:flex;justify-content:space-between;align-items:center;min-height:48px;border-bottom:1px solid #EAE7E0;text-decoration:none;font-weight:700">Al Jaddaf <span aria-hidden="true">→</span></a></li>
+<li><a href="Area.dc.html" style="display:flex;justify-content:space-between;align-items:center;min-height:48px;text-decoration:none;font-weight:700">Sheikh Zayed Road <span aria-hidden="true">→</span></a></li>
+</ul>
+</nav>
+<nav aria-label="Services in Business Bay" style="background:#FFFFFF;border:1px solid #D9D5CC;border-radius:8px;padding:24px">
+<p style="margin:0 0 12px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#555B63">IN BUSINESS BAY WE DO</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<a href="Service.dc.html" style="display:inline-flex;align-items:center;min-height:36px;padding:0 12px;background:#F2F0EA;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600">Flatbed towing</a>
+<a href="Service.dc.html" style="display:inline-flex;align-items:center;min-height:36px;padding:0 12px;background:#F2F0EA;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600">Accident recovery</a>
+<a href="Service.dc.html" style="display:inline-flex;align-items:center;min-height:36px;padding:0 12px;background:#F2F0EA;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600">Battery jump start</a>
+<a href="Service.dc.html" style="display:inline-flex;align-items:center;min-height:36px;padding:0 12px;background:#F2F0EA;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600">Flat tyre help</a>
+<a href="Service.dc.html" style="display:inline-flex;align-items:center;min-height:36px;padding:0 12px;background:#F2F0EA;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600">Sports &amp; low cars</a>
+<a href="Service.dc.html" style="display:inline-flex;align-items:center;min-height:36px;padding:0 12px;background:#F2F0EA;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600">Car lockout</a>
+</div>
+</nav>
+</div>
+</div>
+</section>
+</main>
+<dc-import name="Footer" wa-text="Hi Fast Car Recovery, I need help in Business Bay." hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { spot: '', level: 'Street level' }; }
+  renderVals() {
+    const SP = ['Bay Avenue', 'Bay Square', 'Executive Towers', 'Marasi Drive', 'Al Khail Road (E44)', 'Another tower'];
+    const s = this.state;
+    const lines = ['Hi Fast Car Recovery, I need help in Business Bay.'];
+    if (s.spot) lines.push('Near: ' + s.spot);
+    lines.push('Parking: ' + s.level);
+    const text = lines.join('\n');
+    const u = new URL('https://api.whatsapp.com/send');
+    u.searchParams.set('phone', '971500000000');
+    u.searchParams.set('text', text);
+    const tip = s.level.indexOf('Basement') === 0 ? 'Basement pickup — send a photo of the height-limit sign after this message.' : 'Add your live location in WhatsApp after sending, if you can.';
+    return {
+      spots: SP.map((x) => Object.assign({ label: x, pick: () => this.setState({ spot: s.spot === x ? '' : x }) }, s.spot === x ? { bg: '#FFC400', fg: '#121417', bd: '#FFC400', pressed: 'true' } : { bg: '#1C2026', fg: '#F2F0EA', bd: '#3A4049', pressed: 'false' })),
+      level: s.level,
+      setLevel: (e) => this.setState({ level: e.target.value }),
+      preview: text,
+      waHref: u.toString(),
+      tip: tip
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+import { describe, expect, test } from 'vitest';
+import { serializeJsonLd } from '@/components/seo/JsonLd';
+import { AREA_ITEMS } from '@/lib/areas';
+import { GUIDES } from '@/lib/guides';
+import {
+  areaServiceNodes,
+  articleNode,
+  breadcrumbNode,
+  buildGraph,
+  businessNode,
+  faqNode,
+  ids,
+  sameAs,
+  serviceNode,
+  webPageNode,
+} from '@/lib/schema';
+import { absoluteUrl, areaTitle } from '@/lib/seo';
+import { SERVICE_ITEMS } from '@/lib/services';
+import { site } from '@/lib/site';
+
+type Node = Record<string, unknown>;
+const asNode = (value: unknown) => value as Node;
+
+describe('business node', () => {
+  const business = asNode(businessNode(SERVICE_ITEMS));
+
+  test('is an AutomotiveBusiness with a stable @id', () => {
+    expect(business['@type']).toBe('AutomotiveBusiness');
+    expect(business['@id']).toBe(`${absoluteUrl('/')}/#business`);
+    expect(business.telephone).toBe(site.phone.e164);
+  });
+
+  test('serves Dubai as a whole: the city and the emirate', () => {
+    expect(business.areaServed).toEqual([
+      { '@type': 'City', name: 'Dubai' },
+      { '@type': 'AdministrativeArea', name: 'Emirate of Dubai' },
+    ]);
+  });
+
+  test('omits unconfirmed hours and the address of a service-area business', () => {
+    expect(business.openingHoursSpecification).toBeUndefined();
+    expect(business.address).toBeUndefined();
+  });
+
+  test('lists all 7 services by @id in its offer catalogue', () => {
+    const catalog = asNode(business.hasOfferCatalog);
+    const items = catalog.itemListElement as Node[];
+    expect(items).toHaveLength(7);
+    expect(items.map((o) => asNode(o.itemOffered)['@id'])).toEqual(SERVICE_ITEMS.map((s) => ids.service(s.slug)));
+  });
+
+  test('never emits reviews or ratings', () => {
+    expect(business.review).toBeUndefined();
+    expect(business.aggregateRating).toBeUndefined();
+  });
+});
+
+describe('sameAs', () => {
+  test('is empty until real profiles exist, and never includes WhatsApp', () => {
+    expect(sameAs()).toEqual([]);
+  });
+});
+
+describe('page graph', () => {
+  const service = SERVICE_ITEMS[0];
+  const path = `/services/${service.slug}`;
+  const graph = buildGraph(SERVICE_ITEMS, [
+    webPageNode(path, service.metaTitle, service.metaDescription),
+    breadcrumbNode(path, [
+      { name: 'Home', path: '/' },
+      { name: 'Services', path: '/services' },
+      { name: service.name, path },
+    ]),
+    serviceNode(service),
+    faqNode(path, service.faqs),
+  ]);
+  const nodes = graph['@graph'] as unknown as Node[];
+
+  test('has one @graph with the business and website first', () => {
+    expect(graph['@context']).toBe('https://schema.org');
+    expect(nodes[0]['@type']).toBe('AutomotiveBusiness');
+    expect(nodes[1]['@type']).toBe('WebSite');
+  });
+
+  test('every @id reference points at a node in the same graph', () => {
+    const defined = new Set(nodes.map((n) => n['@id']).filter(Boolean));
+    const refs = JSON.stringify(graph).match(/"@id":"[^"]+"/g) ?? [];
+    for (const ref of refs) expect(defined.has(ref.slice(7, -1)) || ref.includes('#service')).toBe(true);
+  });
+
+  test('the service is provided by the business and serves Dubai', () => {
+    const node = nodes.find((n) => n['@type'] === 'Service');
+    expect(asNode(node?.provider)['@id']).toBe(ids.business());
+    expect(node?.areaServed).toEqual({ '@type': 'City', name: 'Dubai' });
+  });
+
+  test('breadcrumb positions start at 1 and use absolute URLs', () => {
+    const crumbs = nodes.find((n) => n['@type'] === 'BreadcrumbList')?.itemListElement as Node[];
+    expect(crumbs.map((c) => c.position)).toEqual([1, 2, 3]);
+    expect(crumbs.every((c) => String(c.item).startsWith('https://'))).toBe(true);
+  });
+
+  test('FAQPage mirrors the visible questions', () => {
+    const faq = nodes.find((n) => n['@type'] === 'FAQPage');
+    expect((faq?.mainEntity as Node[]).map((q) => q.name)).toEqual(service.faqs.map((f) => f.q));
+  });
+});
+
+describe('area services', () => {
+  test('one Service per service, served in "{Area}, Dubai" contained in Dubai', () => {
+    const area = AREA_ITEMS.find((a) => a.slug === 'business-bay')!;
+    const nodes = areaServiceNodes(area, SERVICE_ITEMS) as unknown as Node[];
+    expect(nodes).toHaveLength(7);
+    expect(nodes[0].areaServed).toEqual({
+      '@type': 'Place',
+      name: 'Business Bay, Dubai',
+      containedInPlace: { '@type': 'City', name: 'Dubai' },
+    });
+  });
+});
+
+describe('article', () => {
+  test('has an accountable author and both dates', () => {
+    const article = asNode(articleNode(GUIDES[0]));
+    expect(asNode(article.author).name).toBe(site.author.name);
+    expect(article.datePublished).toBeTruthy();
+    expect(article.dateModified).toBeTruthy();
+  });
+});
+
+describe('serializeJsonLd', () => {
+  test('escapes characters that could close the script tag', () => {
+    const out = serializeJsonLd({ '@context': 'https://schema.org', '@graph': [{ '@type': 'Thing', name: '</script><b>&' }] });
+    expect(out).not.toContain('</script>');
+    expect(out).toContain('\\u003c/script\\u003e');
+    expect(JSON.parse(out)['@graph'][0].name).toBe('</script><b>&');
+  });
+});
+
+describe('titles', () => {
+  test('area titles drop ", Dubai" only when too long', () => {
+    expect(areaTitle('JLT')).toBe('Car Recovery in JLT, Dubai');
+    expect(areaTitle('Dubai Silicon Oasis')).toBe('Car Recovery in Dubai Silicon Oasis, Dubai');
+    expect(areaTitle('A Hypothetical Very Long District Name')).toBe('Car Recovery in A Hypothetical Very Long District Name');
+  });
+
+  test('canonicals are absolute with no trailing slash', () => {
+    expect(absoluteUrl('/services/')).toBe(`${site.url}/services`);
+    expect(absoluteUrl('/')).toBe(site.url);
+  });
+});

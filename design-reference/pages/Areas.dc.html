@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fast Car Recovery — Areas we cover</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Public+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F0EA;color:#121417;font-family:'Public Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+a{color:#121417}a:hover{color:#000}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #FFC400;outline-offset:3px}
+.fcr-chev{background:repeating-linear-gradient(-45deg,#FFC400 0 14px,#121417 14px 28px)}
+.fcr-arow{transition:background .15s}.fcr-arow:hover{background:#FFFDF5}
+@media (max-width:760px){.fcr-desk{display:none!important}}
+@media (min-width:761px){.fcr-mob{display:none!important}}
+</style>
+</helmet>
+<div style="width:100%;background:#F2F0EA">
+<dc-import name="Header" active="areas" wa-text="Hi Fast Car Recovery, I need recovery in Dubai." hint-size="100%,112px"></dc-import>
+<main>
+<section style="position:relative;background:#121417;color:#F2F0EA;overflow:hidden">
+<img src="../images/stock-dubai-skyline-night.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35">
+<div style="position:relative;max-width:1280px;margin:0 auto;padding:clamp(28px,4vw,56px) clamp(20px,4vw,48px) clamp(48px,6vw,88px)">
+<nav aria-label="Breadcrumb" style="font:500 13px 'JetBrains Mono',monospace;color:#C9CED4;margin-bottom:28px"><a href="Main.dc.html" style="color:#C9CED4">Home</a> / <span aria-current="page">Areas</span></nav>
+<h1 style="margin:0;max-width:900px;font-family:'Archivo',sans-serif;font-stretch:72%;font-weight:850;font-size:clamp(46px,6.4vw,96px);line-height:.9;text-transform:uppercase">Car recovery in 21 Dubai areas</h1>
+<p style="margin:22px 0 0;max-width:560px;font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:#DCE0E4">Find your area for local pickup tips, or message us straight from the list — your area goes into the WhatsApp message for you.</p>
+</div>
+<div class="fcr-chev" aria-hidden="true" style="position:relative;height:12px"></div>
+</section>
+
+<section style="padding:clamp(32px,4vw,56px) clamp(20px,4vw,48px) clamp(56px,6vw,96px)">
+<div style="max-width:1280px;margin:0 auto">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:24px">
+<div style="flex:1 1 360px;max-width:520px">
+<label for="fcr-q" style="display:block;font-weight:700;margin-bottom:8px">Find your area</label>
+<div style="position:relative">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#555B63" stroke-width="2" style="position:absolute;left:16px;top:16px"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<input id="fcr-q" type="search" value="{{ q }}" onChange="{{ setQ }}" placeholder="Type an area, e.g. Marina" style="width:100%;min-height:54px;padding:0 16px 0 46px;border-radius:6px;border:1.5px solid #121417;background:#FFFFFF;font:500 17px 'Public Sans',sans-serif;color:#121417">
+</div>
+</div>
+<p role="status" style="margin:0;font:600 13px 'JetBrains Mono',monospace;color:#555B63">{{ countText }}</p>
+</div>
+<div role="group" aria-label="Filter by zone" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px">
+<sc-for list="{{ zones }}" as="z" hint-placeholder-count="5">
+<button type="button" onClick="{{ z.pick }}" aria-pressed="{{ z.pressed }}" style="min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer;background:{{ z.bg }};color:{{ z.fg }};border:1.5px solid {{ z.bd }};font:600 15px 'Public Sans',sans-serif">{{ z.label }}</button>
+</sc-for>
+</div>
+<ul style="list-style:none;margin:0;padding:0;background:#FFFFFF;border:1px solid #D9D5CC;border-radius:8px;overflow:hidden">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="21">
+<li class="fcr-arow" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 20px;border-bottom:1px solid #EAE7E0">
+<span style="flex:0 0 40px;font:600 13px 'JetBrains Mono',monospace;color:#555B63">{{ r.num }}</span>
+<a href="Area.dc.html" style="flex:1 1 220px;min-width:0;text-decoration:none;color:#121417"><span style="display:block;font:800 24px/1.05 'Archivo',sans-serif;font-stretch:80%;text-transform:uppercase">{{ r.name }}</span><span style="display:block;margin-top:4px;font:600 11px 'JetBrains Mono',monospace;letter-spacing:.06em;color:#555B63">{{ r.zone }}</span></a>
+<span style="display:flex;flex-wrap:wrap;gap:8px">
+<a href="{{ r.wa }}" target="_blank" rel="noopener noreferrer" aria-label="{{ r.waLabel }}" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:#11733A;color:#FFFFFF;text-decoration:none;border-radius:6px;font-weight:700;font-size:14px">WhatsApp from here</a>
+<a href="Area.dc.html" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid #121417;border-radius:6px;text-decoration:none;font-weight:700;font-size:14px">Area page<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</span>
+</li>
+</sc-for>
+</ul>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+<div style="padding:28px;background:#FFFFFF;border:1px solid #D9D5CC;border-radius:8px;margin-top:-1px">
+<p style="margin:0;font:800 24px 'Archivo',sans-serif;font-stretch:80%;text-transform:uppercase">No match for “{{ q }}”</p>
+<p style="margin:8px 0 16px;color:#555B63">We may still be able to reach you. Call and we'll tell you straight away.</p>
+<a href="tel:+971500000000" style="display:inline-flex;align-items:center;min-height:52px;padding:0 22px;background:#FFC400;color:#121417;text-decoration:none;border-radius:6px;font:800 17px 'Archivo',sans-serif;font-stretch:85%">Call 050 000 0000</a>
+</div>
+</sc-if>
+</div>
+</section>
+
+<section style="background:#FFFFFF;border-top:1px solid #D9D5CC;padding:clamp(48px,6vw,88px) clamp(20px,4vw,48px)">
+<div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px">
+<div><h2 style="margin:0 0 10px;font:800 28px/1.05 'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase">On a highway?</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#3D424A">Give the road, your direction and the last exit or bridge you passed. That's more useful to the driver than an area name.</p></div>
+<div><h2 style="margin:0 0 10px;font:800 28px/1.05 'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase">In a car park?</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#3D424A">Send the building name, the level and the height limit printed at the entrance ramp.</p></div>
+<div><h2 style="margin:0 0 10px;font:800 28px/1.05 'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase">Not listed?</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#3D424A">Call anyway. If we can't reach you, we'll say so right away instead of keeping you waiting.</p></div>
+</div>
+</section>
+</main>
+<dc-import name="Footer" wa-text="Hi Fast Car Recovery, I need recovery in Dubai." hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { q: '', zone: 'all' }; }
+  renderVals() {
+    const A = [['Bur Dubai', 'Old Dubai'], ['Al Mankhool', 'Old Dubai'], ['Deira', 'Old Dubai'], ['Downtown Dubai', 'Centre'], ['Business Bay', 'Centre'], ['Trade Centre', 'Centre'], ['Sheikh Zayed Road', 'Centre'], ['Dubai Marina & JBR', 'New Dubai'], ['JLT', 'New Dubai'], ['Jumeirah', 'New Dubai'], ['Al Barsha', 'New Dubai'], ['JVC', 'New Dubai'], ['Emirates Hills', 'New Dubai'], ['Dubai Hills', 'New Dubai'], ['Mirdif', 'East & Creek'], ['Mizhar', 'East & Creek'], ['Dubai Festival City', 'East & Creek'], ['Al Jaddaf', 'East & Creek'], ['Dubai Creek Harbour', 'East & Creek'], ['Nad Al Sheba', 'East & Creek'], ['Dubai Silicon Oasis', 'East & Creek']];
+    const Z = [['all', 'All zones'], ['Old Dubai', 'Old Dubai & Deira'], ['Centre', 'Downtown & SZR'], ['New Dubai', 'New Dubai'], ['East & Creek', 'East & Creek']];
+    const q = this.state.q.trim().toLowerCase();
+    const list = A.filter((a) => (this.state.zone === 'all' || a[1] === this.state.zone) && (!q || a[0].toLowerCase().indexOf(q) !== -1));
+    const wa = (area) => { const u = new URL('https://api.whatsapp.com/send'); u.searchParams.set('phone', '971500000000'); u.searchParams.set('text', 'Hi Fast Car Recovery, I need help in ' + area + '.'); return u.toString(); };
+    return {
+      q: this.state.q,
+      setQ: (e) => this.setState({ q: e.target.value }),
+      countText: 'SHOWING ' + list.length + ' OF ' + A.length,
+      empty: list.length === 0,
+      zones: Z.map((z) => Object.assign({ label: z[1], pick: () => this.setState({ zone: z[0] }) }, this.state.zone === z[0] ? { bg: '#121417', fg: '#FFFFFF', bd: '#121417', pressed: 'true' } : { bg: '#FFFFFF', fg: '#121417', bd: '#D9D5CC', pressed: 'false' })),
+      rows: list.map((a, i) => ({ num: (i + 1 < 10 ? '0' : '') + (i + 1), name: a[0], zone: a[1].toUpperCase(), wa: wa(a[0]), waLabel: 'WhatsApp us from ' + a[0] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

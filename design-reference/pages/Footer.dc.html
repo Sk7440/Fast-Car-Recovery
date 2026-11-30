@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site footer and mobile call bar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Public+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:100%;font-family:'Public Sans',system-ui,sans-serif">
+<footer style="background:#121417;color:#F2F0EA;padding:clamp(48px,6vw,80px) clamp(20px,4vw,48px) 96px">
+<div style="max-width:1280px;margin:0 auto">
+<div style="display:flex;flex-wrap:wrap;gap:40px">
+<div style="flex:1 1 260px;min-width:0">
+<a href="Main.dc.html" style="display:inline-flex;align-items:center;min-height:48px;text-decoration:none">
+<img src="../brand/fcr-logo-primary-on-dark.svg" alt="Fast Car Recovery — home" style="height:44px;width:auto;display:block">
+</a>
+<p style="margin:20px 0 0;font-size:15px;line-height:1.6;color:#A7AEB7;max-width:280px">Flatbed towing and roadside help in Dubai. 24 hours a day, 7 days a week.</p>
+<address style="font-style:normal;margin-top:20px;display:flex;flex-direction:column;gap:10px;font-size:15px">
+<a href="tel:+971500000000" style="color:#FFC400;text-decoration:none;font:800 22px/1 'Archivo',sans-serif;font-stretch:80%">050 000 0000</a>
+<a href="{{ waHref }}" target="_blank" rel="noopener noreferrer" style="color:#F2F0EA">WhatsApp 050 000 0000</a>
+<a href="mailto:dispatch@example.ae" style="color:#F2F0EA">dispatch@example.ae</a>
+<span style="color:#A7AEB7">[Business address], Dubai, UAE</span>
+</address>
+</div>
+<nav aria-label="Services" style="flex:1 1 200px;min-width:0">
+<p style="margin:0 0 16px;font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.08em;color:#A7AEB7">SERVICES</p>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:15px">
+<li><a href="Service.dc.html" style="display:block;padding:7px 0;color:#F2F0EA;text-decoration:none">Flatbed towing</a></li>
+<li><a href="Service.dc.html" style="display:block;padding:7px 0;color:#F2F0EA;text-decoration:none">Accident recovery</a></li>
+<li><a href="Service.dc.html" style="display:block;padding:7px 0;color:#F2F0EA;text-decoration:none">Sports &amp; low cars</a></li>
+<li><a href="Service.dc.html" style="display:block;padding:7px 0;color:#F2F0EA;text-decoration:none">Battery jump start</a></li>
+<li><a href="Service.dc.html" style="display:block;padding:7px 0;color:#F2F0EA;text-decoration:none">Flat tyre help</a></li>
+<li><a href="Service.dc.html" style="display:block;padding:7px 0;color:#F2F0EA;text-decoration:none">Fuel delivery</a></li>
+<li><a href="Service.dc.html" style="display:block;padding:7px 0;color:#F2F0EA;text-decoration:none">Car lockout</a></li>
+</ul>
+</nav>
+<nav aria-label="Areas" style="flex:2 1 420px;min-width:0">
+<p style="margin:0 0 16px;font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.08em;color:#A7AEB7">AREAS WE COVER</p>
+<ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:16px;font-size:14px">
+<sc-for list="{{ areas }}" as="a" hint-placeholder-count="21"><li><a href="Area.dc.html" style="display:block;padding:6px 0;color:#F2F0EA;text-decoration:none">{{ a }}</a></li></sc-for>
+</ul>
+</nav>
+</div>
+<div style="margin-top:48px;padding-top:24px;border-top:1px solid #343A42;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:#A7AEB7">
+<span>© 2026 Fast Car Recovery · Dubai, UAE</span>
+<span style="display:flex;flex-wrap:wrap;gap:20px"><a href="About.dc.html" style="color:#A7AEB7">About</a><a href="Contact.dc.html" style="color:#A7AEB7">Contact</a><a href="Guides.dc.html" style="color:#A7AEB7">Driver guides</a><a href="#" style="color:#A7AEB7">Privacy</a><a href="#" style="color:#A7AEB7">Terms</a></span>
+</div>
+</div>
+</footer>
+<div class="fcr-mob" style="position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1.25fr 1fr;gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#121417;border-top:3px solid #FFC400">
+<a href="tel:+971500000000" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;background:#FFC400;color:#121417;text-decoration:none;border-radius:6px;font:800 18px/1 'Archivo',sans-serif;font-stretch:85%"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call now</a>
+<a href="{{ waHref }}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;background:#11733A;color:#FFFFFF;text-decoration:none;border-radius:6px;font:700 17px 'Public Sans',sans-serif"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/></svg>WhatsApp</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"waText":{"editor":null,"default":"Hi Fast Car Recovery, I need recovery in Dubai."},"$preview":{"width":1440,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const u = new URL('https://api.whatsapp.com/send');
+    u.searchParams.set('phone', '971500000000');
+    u.searchParams.set('text', this.props.waText ?? 'Hi Fast Car Recovery, I need recovery in Dubai.');
+    return {
+      waHref: u.toString(),
+      areas: ['Bur Dubai', 'Al Mankhool', 'Deira', 'Downtown Dubai', 'Business Bay', 'Trade Centre', 'Sheikh Zayed Road', 'Dubai Marina & JBR', 'JLT', 'Jumeirah', 'Al Barsha', 'JVC', 'Emirates Hills', 'Dubai Hills', 'Mirdif', 'Mizhar', 'Dubai Festival City', 'Al Jaddaf', 'Dubai Creek Harbour', 'Nad Al Sheba', 'Dubai Silicon Oasis']
+    };
+  }
+}
+</script>
+</body>
+</html>

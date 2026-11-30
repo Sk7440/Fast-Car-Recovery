@@ -1,0 +1,523 @@
+@import "tailwindcss";
+
+/* ── Deck & Chevron tokens ─────────────────────────────────────────────── */
+@theme {
+  --color-signal: #ffc400;
+  --color-ink: #121417;
+  --color-concrete: #f2f0ea;
+  --color-white: #ffffff;
+  --color-wa: #11733a;
+  --color-muted: #555b63;
+  --color-body: #3d424a;
+  --color-asphalt: #1c2026;
+  --color-fog: #a7aeb7;
+  --color-line: #d9d5cc;
+  --color-line-dark: #3a4049;
+  --color-error: #8a1c1c;
+
+  --font-display: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+  --font-display-semi: var(--font-archivo-semi), Arial, sans-serif;
+  --font-body: var(--font-public-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-control: 6px;
+  --radius-panel: 8px;
+
+  /* Matches the design's 760/761 px desktop split. */
+  --breakpoint-desk: 47.5625rem;
+}
+
+:root {
+  --gutter: clamp(20px, 4vw, 48px);
+  --header-h: 72px;
+  --callbar-h: calc(75px + env(safe-area-inset-bottom));
+  --z-header: 40;
+  --z-callbar: 50;
+  --z-drawer: 60;
+  --z-skip: 70;
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --chevron: repeating-linear-gradient(-45deg, var(--color-signal) 0 14px, var(--color-ink) 14px 28px);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    background: var(--color-concrete);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-concrete);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+
+  /* Room for the fixed mobile call bar so it never covers content. */
+  @media (width < 47.5625rem) {
+    body {
+      padding-bottom: var(--callbar-h);
+    }
+  }
+
+  a {
+    color: inherit;
+  }
+
+  [id] {
+    scroll-margin-top: calc(var(--header-h) + 8px);
+  }
+
+  :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+
+  /* Ink halo where the background is already yellow. */
+  .on-signal :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible,
+  :where(.btn-call):focus-visible {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--color-ink);
+  }
+
+  img {
+    max-width: 100%;
+  }
+}
+
+/* ── Components ───────────────────────────────────────────────────────── */
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: calc(1280px + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .chevron {
+    background: var(--chevron);
+  }
+
+  .h-display {
+    font-family: var(--font-display);
+    font-weight: 850;
+    font-stretch: 72%;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+  }
+
+  .h1 {
+    font-size: clamp(48px, 7vw, 104px);
+  }
+
+  .h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    text-transform: uppercase;
+    line-height: 0.98;
+    font-size: clamp(34px, 4.2vw, 58px);
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding-inline: 16px;
+    border-radius: var(--radius-control);
+    text-decoration: none;
+    text-align: center;
+    transition: filter 0.15s;
+  }
+
+  .btn:hover {
+    filter: brightness(0.96);
+  }
+
+  .btn-call {
+    background: var(--color-signal);
+    color: var(--color-ink);
+    font-family: var(--font-display-semi);
+    font-weight: 800;
+    font-stretch: 85%;
+    line-height: 1;
+  }
+
+  .btn-call-dark {
+    background: var(--color-ink);
+    color: var(--color-signal);
+    font-family: var(--font-display-semi);
+    font-weight: 800;
+    font-stretch: 85%;
+    line-height: 1;
+  }
+
+  .btn-wa {
+    background: var(--color-wa);
+    color: var(--color-white);
+    font-weight: 700;
+  }
+
+  .btn-hero {
+    min-height: 60px;
+    padding-inline: 26px;
+    font-size: 19px;
+  }
+
+  .btn-hero.btn-wa {
+    font-size: 17px;
+    padding-inline: 24px;
+  }
+}
+
+/* ── Header state (set by HeaderScrollWatcher) ───────────────────────────── */
+.site-header {
+  transition: box-shadow 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+
+html[data-scrolled] .site-header {
+  border-bottom-color: var(--color-ink);
+  box-shadow: 0 6px 18px rgb(18 20 23 / 0.1);
+}
+
+/* ── Mobile call bar ──────────────────────────────────────────────────── */
+.callbar {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .callbar {
+    transition: transform 0.28s var(--ease-out);
+  }
+}
+
+/* Hidden only while the hero CTAs are on screen; focus always reveals it.
+   "auto" = before the observer has reported: hidden only on pages with a hero. */
+.callbar[data-hidden="true"]:not(:focus-within),
+body:has([data-hero-ctas]) .callbar[data-hidden="auto"]:not(:focus-within) {
+  transform: translateY(110%);
+}
+
+/* ── Hero (CSS only, so the LCP never waits on JS) ───────────────────────── */
+.hl {
+  position: relative;
+  isolation: isolate;
+  padding-inline: 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.hl-bar {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-signal);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Highlight bar wipes in behind visible text. */
+  .hl-bar {
+    animation: hl-wipe 0.5s 0.15s var(--ease-out) both;
+  }
+
+  /* Main photo settles from 1.04; it is never faded or clipped. */
+  .hero-photo {
+    animation: photo-settle 0.9s var(--ease-out) both;
+  }
+
+  /* Inset truck photo rises 24 px. */
+  .hero-inset {
+    animation: inset-rise 0.6s 0.2s var(--ease-out) both;
+  }
+
+  /* Status dot pulses twice. */
+  .status-dot {
+    animation: dot-pulse 0.9s 0.4s ease-in-out 2;
+  }
+
+  /* Chevron bands drift only while on screen (MotionLoader adds .is-visible).
+     A transform on an oversized layer runs on the compositor, not the main thread. */
+  .chevron-drift.is-visible::before {
+    animation: chevron-drift 6s linear infinite;
+  }
+
+  .fade-in {
+    animation: fade-in 0.25s ease-out both;
+  }
+}
+
+@keyframes hl-wipe {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes photo-settle {
+  from { transform: scale(1.04); }
+  to { transform: scale(1); }
+}
+
+@keyframes inset-rise {
+  from { transform: translateY(24px); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes dot-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.6); }
+}
+
+@keyframes chevron-drift {
+  from { transform: translateX(-39.6px); }
+  to { transform: translateX(0); }
+}
+
+/* One chevron period is 28px / sin(45°) ≈ 39.6px horizontally.
+   In the components layer so utilities like `absolute bottom-0` still win. */
+@layer components {
+  .chevron-drift {
+    position: relative;
+    overflow: hidden;
+    background: none;
+  }
+}
+
+.chevron-drift::before {
+  content: "";
+  position: absolute;
+  inset: 0 -40px;
+  background: var(--chevron);
+  will-change: transform;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── Mobile drawer (slide + dimmed overlay) ───────────────────────────────── */
+.drawer-panel {
+  animation: drawer-in 0.28s var(--ease-out) both;
+}
+
+.drawer-overlay {
+  animation: fade-in 0.2s ease-out both;
+}
+
+.drawer[data-state="closing"] .drawer-panel {
+  animation: drawer-out 0.22s ease-in both;
+}
+
+.drawer[data-state="closing"] .drawer-overlay {
+  animation: fade-out 0.22s ease-in both;
+}
+
+@keyframes drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes drawer-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* ── Dispatch Helper step change: x 16 px + opacity, 180 ms ────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .step-enter {
+    animation: step-in 0.18s ease-out both;
+  }
+}
+
+@keyframes step-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ── FAQ disclosure ───────────────────────────────────────────────────────── */
+.faq-plus {
+  transition: transform 0.15s;
+}
+
+.faq details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.22s var(--ease-out),
+      content-visibility 0.22s allow-discrete;
+  }
+
+  .faq details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* ── Cards: hover lifts 2 px, image zooms inside its frame ───────────────── */
+.card-lift {
+  transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgb(18 20 23 / 0.12);
+}
+
+.card-media img {
+  transition: transform 0.4s var(--ease-out);
+}
+
+.card-lift:hover .card-media img {
+  transform: scale(1.03);
+}
+
+/* ── Jobs carousel (§10.1) ────────────────────────────────────────────────── */
+.jobs-track {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+  padding-inline: var(--gutter);
+  padding-bottom: 4px;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+}
+
+.jobs-track::-webkit-scrollbar {
+  display: none;
+}
+
+.jobs-track[data-dragging] {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.jobs-track:focus-visible {
+  outline: 3px solid var(--color-signal);
+  outline-offset: -3px;
+}
+
+.jobs-card {
+  flex: 0 0 auto;
+  width: min(72vw, 300px);
+  scroll-snap-align: start;
+}
+
+@media (width >= 64rem) {
+  .jobs-card {
+    width: clamp(240px, 24vw, 300px);
+  }
+
+  .jobs-track {
+    padding-inline: max(var(--gutter), calc((100vw - 1280px) / 2));
+    scroll-padding-inline: max(var(--gutter), calc((100vw - 1280px) / 2));
+  }
+}
+
+/* Edge fades only on a side with more content. */
+.jobs-track[data-fade="end"] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
+}
+
+.jobs-track[data-fade="start"] {
+  mask-image: linear-gradient(to right, transparent, #000 64px);
+}
+
+.jobs-track[data-fade="both"] {
+  mask-image: linear-gradient(to right, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+}
+
+/* ── How it works line ───────────────────────────────────────────────────── */
+.steps-line {
+  position: absolute;
+  background: var(--color-signal);
+  pointer-events: none;
+  /* Stacked: a vertical line down the left edge. */
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  transform-origin: top center;
+}
+
+@media (width >= 47.5625rem) {
+  .steps-line {
+    left: 0;
+    right: 0;
+    top: -3px;
+    bottom: auto;
+    width: auto;
+    height: 4px;
+    transform-origin: left center;
+  }
+}
+
+/* Numbers are filled by default; GSAP arms the outline-then-fill effect. */
+[data-steps-armed] .step-num {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-ink);
+  transition: color 0.3s var(--ease-out);
+}
+
+[data-steps-armed] .is-filled .step-num {
+  color: var(--color-ink);
+}
+
+/* ── Map facade ──────────────────────────────────────────────────────────── */
+.map-grid {
+  background-color: #e6e2d8;
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Reduced motion: everything static ───────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
