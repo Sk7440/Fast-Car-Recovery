@@ -14,7 +14,7 @@ export function Hero() {
   const status = open ? 'Dispatch line open · 24/7 · Dubai' : 'Dispatch line · All of Dubai';
   const priceLine = policy('priceAgreedBeforeLoading') ? ' and agree the price with you before we load' : '';
   const main = PHOTOS.flatbedRecoveryTruckPickup;
-  const inset = PHOTOS.isuzuTruck;
+  const inset = PHOTOS.camaroLow;
 
   return (
     <section aria-labelledby="hero-h" className="container-site pt-[clamp(32px,5vw,72px)] pb-[clamp(40px,5vw,80px)]">
