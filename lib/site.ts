@@ -121,7 +121,7 @@ export const site: SiteConfig = {
   url: 'https://www.example.ae',
   locale: 'en-AE',
   phone: { ...SITE_PUBLIC.phone },
-  email: 'dispatch@example.ae',
+  email: 'charsal214@gmail.com',
   serviceAreaBusiness: {
     value: true,
     confirmed: false,
@@ -186,7 +186,7 @@ export const site: SiteConfig = {
     since: { value: null, confirmed: false, ask: 'Year the business started.' },
     trucks: { value: null, confirmed: false, ask: 'Number of flatbed trucks.' },
     tradeLicence: { value: null, confirmed: false, ask: 'Dubai trade licence number.' },
-    baseArea: { value: null, confirmed: false, ask: 'Area of Dubai the truck is based in.' },
+    baseArea: { value: 'Business Bay', confirmed: true, ask: 'Area of Dubai the truck is based in.' },
     insurance: { value: null, confirmed: false, ask: 'Cargo / goods-in-transit insurance cover.' },
     paymentMethods: { value: [], confirmed: false, ask: 'Accepted payment methods.' },
   },

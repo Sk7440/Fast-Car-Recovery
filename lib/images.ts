@@ -2,6 +2,7 @@ import type { StaticImageData } from 'next/image';
 import bmwX5 from '@/public/images/jobs/bmw-x5-suv-flatbed-dubai.jpg';
 import camaroResidential from '@/public/images/jobs/camaro-loaded-flatbed-residential-dubai.jpg';
 import camaroLow from '@/public/images/jobs/camaro-low-car-flatbed-dubai.jpg';
+import flatbedRecoveryTruckPickup from '@/public/images/jobs/flatbed-recovery-truck-pickup.jpeg';
 import gmcSierra from '@/public/images/jobs/gmc-sierra-pickup-flatbed-dubai.jpg';
 import isuzuTruck from '@/public/images/jobs/isuzu-flatbed-recovery-truck-dubai.jpg';
 import jetourT2 from '@/public/images/jobs/jetour-t2-suv-flatbed-dubai.jpg';
@@ -43,6 +44,13 @@ export const PHOTOS = {
     caption: 'OUR ISUZU FLATBED · GMC SIERRA ON BOARD',
     stock: false,
     path: '/images/jobs/isuzu-flatbed-recovery-truck-dubai.jpg',
+  },
+  flatbedRecoveryTruckPickup: {
+    src: flatbedRecoveryTruckPickup,
+    alt: 'White flatbed recovery truck carrying a white pickup on a palm-lined road',
+    caption: 'FLATBED RECOVERY · PICKUP ON BOARD',
+    stock: false,
+    path: '/images/jobs/flatbed-recovery-truck-pickup.jpeg',
   },
   rangeRoverDay: {
     src: rangeRoverDay,

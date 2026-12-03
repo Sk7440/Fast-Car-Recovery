@@ -83,7 +83,7 @@ export default function ContactPage() {
               <dt className="pt-[3px] font-mono text-xs font-semibold text-muted">BASE</dt>
               <dd className="m-0">
                 {serviceArea
-                  ? 'We come to you. This isn’t a drop-in branch.'
+                  ? `${site.company.baseArea.value ? `Based in ${site.company.baseArea.value}, Dubai. ` : ''}We come to you. This isn’t a drop-in branch.`
                   : `${site.address?.streetAddress}, Dubai, UAE. We come to you.`}
               </dd>
               <dt className="pt-[3px] font-mono text-xs font-semibold text-muted">COVERAGE</dt>

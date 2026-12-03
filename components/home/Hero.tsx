@@ -13,7 +13,7 @@ export function Hero() {
   const open = alwaysOpen();
   const status = open ? 'Dispatch line open · 24/7 · Dubai' : 'Dispatch line · All of Dubai';
   const priceLine = policy('priceAgreedBeforeLoading') ? ' and agree the price with you before we load' : '';
-  const main = PHOTOS.rangeRoverNight;
+  const main = PHOTOS.flatbedRecoveryTruckPickup;
   const inset = PHOTOS.isuzuTruck;
 
   return (
