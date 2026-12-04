@@ -14,7 +14,6 @@ export function Hero() {
   const status = open ? 'Dispatch line open · 24/7 · Dubai' : 'Dispatch line · All of Dubai';
   const priceLine = policy('priceAgreedBeforeLoading') ? ' and agree the price with you before we load' : '';
   const main = PHOTOS.flatbedRecoveryTruckPickup;
-  const inset = PHOTOS.camaroLow;
 
   return (
     <section aria-labelledby="hero-h" className="container-site pt-[clamp(32px,5vw,72px)] pb-[clamp(40px,5vw,80px)]">
@@ -47,7 +46,7 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="relative min-w-0 flex-[1_1_400px] pb-10 pl-10">
+        <div className="min-w-0 flex-[1_1_400px]">
           <figure className="relative m-0 aspect-[4/5] overflow-hidden rounded-[6px] bg-ink">
             <Img
               photo={main}
@@ -61,9 +60,6 @@ export function Hero() {
               {main.caption}
             </figcaption>
           </figure>
-          <div className="hero-inset absolute bottom-0 left-0 aspect-[3/4] w-[44%] overflow-hidden rounded-[6px] border-[6px] border-concrete shadow-[0_12px_32px_rgb(18_20_23/0.25)]">
-            <Img photo={inset} sizes="(min-width: 1280px) 250px, 40vw" className="object-cover" />
-          </div>
         </div>
       </div>
     </section>
