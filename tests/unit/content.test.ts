@@ -72,9 +72,28 @@ describe('area pages are not doorway pages', () => {
 describe('catalogue completeness', () => {
   test('7 services, 21 areas, 6 guides with matching slugs', () => {
     expect(SERVICE_ITEMS.map((s) => s.slug)).toEqual([...SERVICE_SLUGS]);
+    expect(SERVICE_ITEMS.map((s) => s.name)).toEqual([
+      'Car Towing & Recovery',
+      'Roadside Assistance',
+      'Battery Jump Start',
+      'Flat Tyre Change',
+      'Fuel Delivery',
+      'Car Lockout Service',
+      'Garage & Workshop',
+    ]);
     expect(AREA_ITEMS.map((a) => a.slug)).toEqual([...AREA_SLUGS]);
     expect(GUIDES).toHaveLength(6);
     expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(6);
+  });
+
+  test('service related links and guide references point to active services', () => {
+    const activeSlugs = new Set(SERVICE_SLUGS);
+    for (const service of SERVICE_ITEMS) {
+      for (const relatedSlug of service.related) expect(activeSlugs, service.slug).toContain(relatedSlug);
+    }
+    for (const guide of GUIDES) {
+      for (const relatedSlug of guide.relatedServices) expect(activeSlugs, guide.slug).toContain(relatedSlug);
+    }
   });
 
   test('the lockout safety line is word for word', () => {

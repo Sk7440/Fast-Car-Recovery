@@ -26,13 +26,13 @@ test('every tel: and WhatsApp link is well formed on every page', async ({ page,
 const waText = (href: string | null) => new URL(href ?? 'https://x').searchParams.get('text') ?? '';
 
 test('service and area pages put the service or area into the WhatsApp text', async ({ page }) => {
-  await page.goto('/services/flatbed-towing');
-  expect(waText(await page.locator('[data-hero-ctas] a[href*="wa.me"]').getAttribute('href'))).toContain('I need flatbed towing in Dubai');
+  await page.goto('/services/car-towing-recovery');
+  expect(waText(await page.locator('[data-hero-ctas] a[href*="wa.me"]').getAttribute('href'))).toContain('I need car towing and recovery in Dubai');
 
   await page.goto('/areas/business-bay');
   expect(waText(await page.locator('[data-hero-ctas] a[href*="wa.me"]').getAttribute('href'))).toContain('in Business Bay');
-  const combined = page.getByRole('link', { name: 'Flatbed towing in Business Bay', exact: true });
-  expect(waText(await combined.getAttribute('href'))).toBe('Hi Fast Car Recovery, I need flatbed towing in Business Bay.');
+  const combined = page.getByRole('link', { name: 'Car Towing & Recovery in Business Bay', exact: true });
+  expect(waText(await combined.getAttribute('href'))).toBe('Hi Fast Car Recovery, I need car towing and recovery in Business Bay.');
 
   // The layout chrome (call bar / header) follows the route as well.
   const chrome = page.locator('[data-placement="mobile_bar"][href*="wa.me"], [data-placement="header"][href*="wa.me"]').first();
@@ -41,7 +41,7 @@ test('service and area pages put the service or area into the WhatsApp text', as
 
 test('the mobile call bar never covers the footer’s last link', async ({ page }) => {
   test.skip(!isMobile(test.info()), 'call bar is mobile-only');
-  for (const path of ['/', '/services/flatbed-towing', '/areas/jlt', '/contact']) {
+  for (const path of ['/', '/services/car-towing-recovery', '/areas/jlt', '/contact']) {
     await page.goto(path);
     await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
     const bar = page.getByTestId('mobile-callbar');

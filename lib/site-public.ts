@@ -6,8 +6,8 @@
 export const SITE_PUBLIC = {
   name: 'Fast Car Recovery',
   phone: {
-    display: '050 000 0000',
-    e164: '+971500000000',
-    whatsappDigits: '971500000000',
+    display: '050 164 5421',
+    e164: '+971501645421',
+    whatsappDigits: '971501645421',
   },
 } as const;

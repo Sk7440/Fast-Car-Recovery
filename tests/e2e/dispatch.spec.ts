@@ -35,7 +35,7 @@ test.describe('Dispatch Helper', () => {
     await expect(ticket).toContainText('4 OF 4 DETAILS');
 
     const text = waText(await ticket.getByRole('link', { name: 'Send on WhatsApp' }).getAttribute('href'));
-    expect(text).toContain('I need help with a flat tyre in JLT.');
+    expect(text).toContain('I need a flat tyre change in JLT.');
     expect(text).toContain('Vehicle: SUV / 4x4');
     expect(text).toContain('Location: Cluster D, B2');
   });

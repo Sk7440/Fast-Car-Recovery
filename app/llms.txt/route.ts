@@ -13,7 +13,7 @@ export function GET(): Response {
   const lines = [
     `# ${site.name}`,
     '',
-    `> Car recovery, flatbed towing and roadside assistance across all of Dubai, UAE.${alwaysOpen() ? ' Dispatch is open 24/7.' : ''}`,
+    `> Car towing, recovery and roadside assistance across all of Dubai, UAE.${alwaysOpen() ? ' Dispatch is open 24/7.' : ''}`,
     '',
     '## Contact',
     `- Website: ${absoluteUrl('/')}`,
@@ -40,7 +40,7 @@ export function GET(): Response {
     '- No published flat rates or prices; dispatch quotes each job.',
     '- No guaranteed arrival times; we send the nearest available truck.',
     '- No roadside tyre repairs; we fit your spare or take the car to a tyre shop.',
-    '- No mechanical repairs or servicing; we recover vehicles to the garage you choose.',
+    '- Mechanical repairs and servicing are carried out by a garage or workshop, not at the roadside.',
     '- No emergency medical, police or fire response: call 999 (police), 998 (ambulance) or 997 (fire).',
     '- No service outside Dubai unless dispatch confirms it on the call.',
     '',

@@ -75,7 +75,7 @@ describe('enforceGuard', () => {
 describe('current site config', () => {
   test('is still blocked for launch until the client fills it in', () => {
     const paths = scanSources(GUARD_SOURCES).map((i) => i.path);
-    expect(paths).toContain('site.phone.e164');
+    expect(paths).not.toContain('site.phone.e164');
     expect(paths).toContain('site.hours.twentyFourSeven');
   });
 });

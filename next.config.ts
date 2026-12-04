@@ -13,6 +13,13 @@ const nextConfig: NextConfig = {
   // brief requires `dynamicParams = false`, which Cache Components removes.
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: '/services/flatbed-towing', destination: '/services/car-towing-recovery', permanent: true },
+      { source: '/services/accident-recovery', destination: '/services/roadside-assistance', permanent: true },
+      { source: '/services/sports-low-car-recovery', destination: '/services/car-towing-recovery', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

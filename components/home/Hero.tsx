@@ -35,7 +35,7 @@ export function Hero() {
             </span>
           </h1>
           <p className="mt-6 mb-0 max-w-[540px] text-[clamp(17px,1.5vw,20px)] leading-[1.55] text-body">
-            Flatbed towing and roadside help anywhere in Dubai. Tell us what happened and where you are, and we send the
+            Car towing and roadside assistance anywhere in Dubai. Tell us what happened and where you are, and we send the
             nearest available truck{priceLine}.
           </p>
           <CtaPair placement="hero" hero className="mt-8" waLabel="WhatsApp us" />

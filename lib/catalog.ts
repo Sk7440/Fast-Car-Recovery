@@ -7,13 +7,13 @@
  */
 
 export const SERVICE_SLUGS = [
-  'flatbed-towing',
-  'accident-recovery',
-  'sports-low-car-recovery',
+  'car-towing-recovery',
+  'roadside-assistance',
   'battery-jump-start',
   'flat-tyre-help',
   'fuel-delivery',
   'car-lockout',
+  'garage-workshop',
 ] as const;
 export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
 
@@ -25,13 +25,13 @@ export interface ServiceRef {
 }
 
 export const SERVICES: readonly ServiceRef[] = [
-  { slug: 'flatbed-towing', name: 'Flatbed towing', waPhrase: 'flatbed towing' },
-  { slug: 'accident-recovery', name: 'Accident recovery', waPhrase: 'accident recovery' },
-  { slug: 'sports-low-car-recovery', name: 'Sports & low cars', waPhrase: 'a flatbed for a sports or low car' },
-  { slug: 'battery-jump-start', name: 'Battery jump start', waPhrase: 'a battery jump start' },
-  { slug: 'flat-tyre-help', name: 'Flat tyre help', waPhrase: 'help with a flat tyre' },
-  { slug: 'fuel-delivery', name: 'Fuel delivery', waPhrase: 'fuel delivery' },
-  { slug: 'car-lockout', name: 'Car lockout', waPhrase: 'help with a car lockout' },
+  { slug: 'car-towing-recovery', name: 'Car Towing & Recovery', waPhrase: 'car towing and recovery' },
+  { slug: 'roadside-assistance', name: 'Roadside Assistance', waPhrase: 'roadside assistance' },
+  { slug: 'battery-jump-start', name: 'Battery Jump Start', waPhrase: 'a battery jump start' },
+  { slug: 'flat-tyre-help', name: 'Flat Tyre Change', waPhrase: 'a flat tyre change' },
+  { slug: 'fuel-delivery', name: 'Fuel Delivery', waPhrase: 'fuel delivery' },
+  { slug: 'car-lockout', name: 'Car Lockout Service', waPhrase: 'car lockout service' },
+  { slug: 'garage-workshop', name: 'Garage & Workshop', waPhrase: 'garage and workshop service' },
 ];
 
 export const ZONES = [
@@ -105,12 +105,12 @@ export const findArea = (slug: string): AreaRef | undefined => AREAS.find((a) =>
 /** The triage symptom map from the design: what you see → which service. */
 export const SYMPTOMS = [
   { key: 'start', label: 'Won’t start or just clicks', short: 'Won’t start', service: 'battery-jump-start', icon: 'bolt' },
-  { key: 'warning', label: 'Warning light, smoke or overheating', short: 'Warning light', service: 'flatbed-towing', icon: 'warning' },
+  { key: 'warning', label: 'Warning light, smoke or overheating', short: 'Warning light', service: 'car-towing-recovery', icon: 'warning' },
   { key: 'tyre', label: 'Flat or burst tyre', short: 'Flat tyre', service: 'flat-tyre-help', icon: 'tyre' },
-  { key: 'accident', label: 'I’ve had an accident', short: 'Accident', service: 'accident-recovery', icon: 'warning' },
+  { key: 'accident', label: 'I’ve had an accident', short: 'Accident', service: 'car-towing-recovery', icon: 'warning' },
   { key: 'fuel', label: 'Ran out of fuel', short: 'Out of fuel', service: 'fuel-delivery', icon: 'fuel' },
   { key: 'lockout', label: 'Keys locked inside', short: 'Locked out', service: 'car-lockout', icon: 'key' },
-  { key: 'low', label: 'It’s a low or sports car', short: 'Low car', service: 'sports-low-car-recovery', icon: 'low' },
+  { key: 'low', label: 'It’s a low or sports car', short: 'Low car', service: 'car-towing-recovery', icon: 'low' },
 ] as const satisfies ReadonlyArray<{
   key: string;
   label: string;

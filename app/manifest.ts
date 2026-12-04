@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: site.name,
     short_name: 'FCR Dispatch',
-    description: 'Car recovery, flatbed towing and roadside help across Dubai.',
+    description: 'Vehicle recovery and roadside assistance across Dubai.',
     start_url: '/',
     display: 'standalone',
     background_color: '#F2F0EA',

@@ -51,8 +51,8 @@ export default function ServicesPage() {
             Roadside assistance &amp; recovery services in Dubai
           </h1>
           <p className="m-0 max-w-[400px] text-lg text-body">
-            Seven roadside assistance and recovery services, one dispatch line. Not sure which you need? Describe the
-            problem below, or just call and we’ll work it out with you.
+            Vehicle recovery, roadside help and workshop support from one dispatch line. Not sure which service you need?
+            Describe the problem below, or call and we’ll help work it out.
           </p>
         </div>
       </section>

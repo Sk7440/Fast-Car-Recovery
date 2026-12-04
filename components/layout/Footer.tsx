@@ -18,8 +18,8 @@ const linkClass = 'block py-[7px] text-concrete no-underline hover:underline';
 
 export function Footer() {
   const hoursLine = isAlwaysOpen()
-    ? 'Flatbed towing and roadside help across all of Dubai. 24 hours a day, 7 days a week.'
-    : 'Flatbed towing and roadside help across all of Dubai.';
+    ? 'Vehicle recovery and roadside assistance across all of Dubai. 24 hours a day, 7 days a week.'
+    : 'Vehicle recovery and roadside assistance across all of Dubai.';
   const showAddress = !site.serviceAreaBusiness.value && site.address;
 
   return (

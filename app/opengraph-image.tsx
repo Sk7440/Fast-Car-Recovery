@@ -6,5 +6,5 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
-  return renderOg({ eyebrow: 'Flatbed towing · All of Dubai', title: 'Car recovery in Dubai', photoPath: PHOTOS.rangeRoverNight.path });
+  return renderOg({ eyebrow: 'Vehicle recovery · All of Dubai', title: 'Car recovery in Dubai', photoPath: PHOTOS.rangeRoverNight.path });
 }

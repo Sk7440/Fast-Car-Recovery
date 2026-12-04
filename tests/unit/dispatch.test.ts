@@ -35,7 +35,7 @@ describe('dispatch ticket', () => {
   test('builds the WhatsApp message with service and area', () => {
     const message = buildWhatsAppMessage(dispatchContext(filled), 'Fast Car Recovery');
     expect(message.split('\n')).toEqual([
-      'Hi Fast Car Recovery, I need help with a flat tyre in JLT.',
+      'Hi Fast Car Recovery, I need a flat tyre change in JLT.',
       'Problem: Flat or burst tyre',
       'Vehicle: SUV / 4x4',
       'Location: Cluster D',

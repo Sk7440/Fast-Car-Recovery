@@ -26,8 +26,8 @@ describe('buildWhatsAppMessage', () => {
 
   test('combines service and area', () => {
     expect(
-      buildWhatsAppMessage({ service: 'flatbed towing', area: 'Business Bay' }, 'Fast Car Recovery'),
-    ).toBe('Hi Fast Car Recovery, I need flatbed towing in Business Bay.');
+      buildWhatsAppMessage({ service: 'car towing and recovery', area: 'Business Bay' }, 'Fast Car Recovery'),
+    ).toBe('Hi Fast Car Recovery, I need car towing and recovery in Business Bay.');
   });
 
   test('adds detail lines and skips empty values', () => {

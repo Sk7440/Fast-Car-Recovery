@@ -13,7 +13,7 @@ export async function sitemapPaths(request: APIRequestContext): Promise<string[]
 export const SAMPLE_ROUTES = {
   home: '/',
   servicesHub: '/services',
-  service: '/services/flatbed-towing',
+  service: '/services/car-towing-recovery',
   areasHub: '/areas',
   area: '/areas/business-bay',
   guidesHub: '/guides',

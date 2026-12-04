@@ -72,12 +72,12 @@ export const homeTitle = (): string =>
 export const PAGE_META = {
   home: {
     description:
-      'Car recovery and flatbed towing across all of Dubai. Call or WhatsApp dispatch, tell us where you are, and we send the nearest available truck to you.',
+      'Car towing, recovery and roadside assistance across all of Dubai. Call or WhatsApp dispatch, share your location, and we send the nearest available truck.',
   },
   services: {
     title: 'Roadside Assistance & Recovery Services in Dubai',
     description:
-      'Seven recovery and roadside assistance services in Dubai: flatbed towing, accident recovery, low cars, jump starts, flat tyres, fuel delivery and lockouts.',
+      'Seven services in Dubai: car towing and recovery, roadside assistance, battery jump starts, flat tyre changes, fuel delivery, car lockouts and garage support.',
   },
   areas: {
     title: 'Car Recovery Across Dubai',

@@ -40,9 +40,9 @@ test.describe('JavaScript disabled', () => {
     await expect(page.locator('[data-hero-ctas] a[href^="https://wa.me/"]')).toBeVisible();
     await expect(page.getByRole('heading', { name: /Our truck\. Our jobs\./i })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'All of Dubai. One dispatch line.' })).toBeVisible();
-    await page.locator('footer').getByRole('link', { name: 'Flatbed towing' }).click();
-    await expect(page).toHaveURL(/\/services\/flatbed-towing$/);
-    await expect(page.locator('h1')).toContainText(/Flatbed towing/i);
+    await page.locator('footer').getByRole('link', { name: 'Car Towing & Recovery' }).click();
+    await expect(page).toHaveURL(/\/services\/car-towing-recovery$/);
+    await expect(page.locator('h1')).toContainText(/Car towing & recovery/i);
   });
 
   test('FAQ answers open without JavaScript', async ({ page }) => {

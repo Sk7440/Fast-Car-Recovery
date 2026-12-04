@@ -2,7 +2,7 @@ import { SITE_PUBLIC as site } from './site-public';
 
 /** Context that turns a generic WhatsApp link into a useful dispatch message. */
 export interface WhatsAppContext {
-  /** Phrase that completes "I need …", e.g. "flatbed towing". */
+  /** Phrase that completes "I need …", e.g. "car towing and recovery". */
   service?: string;
   /** Place name, e.g. "Business Bay". */
   area?: string;
