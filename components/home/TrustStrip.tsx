@@ -4,7 +4,7 @@ import { site } from '@/lib/site';
 /** Each item comes from config and renders only when its fact holds. No counting numbers. */
 export function TrustStrip() {
   const items = [
-    { show: true, title: 'Flatbed', body: 'All four wheels on the deck, never dragged' },
+    { show: true, title: 'Recovery truck', body: 'All four wheels on the deck, never dragged' },
     { show: true, title: site.coverage.summary, body: 'Anywhere in Dubai, not just a list of areas' },
     { show: alwaysOpen(), title: 'Any hour', body: 'Dispatch line, weekends and public holidays included' },
     { show: policy('priceAgreedBeforeLoading'), title: 'Price first', body: 'You agree the total before we load the car' },

@@ -92,7 +92,7 @@ export const PAGE_META = {
   about: {
     title: 'About Us',
     description:
-      'Fast Car Recovery is a Dubai flatbed recovery service. Meet the truck, see our own jobs and read the rules we work by on every recovery across Dubai.',
+      'Fast Car Recovery provides car recovery across Dubai. Meet the team, see our work and read the rules we follow on every job, and what to expect.',
   },
   contact: {
     title: 'Contact Dispatch',

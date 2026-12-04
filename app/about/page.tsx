@@ -36,15 +36,15 @@ export default function AboutPage() {
   const { company, vehicles } = site;
   const facts = [
     { label: 'On the road since', value: company.since.value },
-    { label: 'Flatbed trucks', value: company.trucks.value },
+    { label: 'Recovery trucks', value: company.trucks.value },
     { label: 'Dubai trade licence', value: company.tradeLicence.value },
     { label: 'Based in', value: company.baseArea.value ? `${company.baseArea.value}, Dubai` : null },
   ].filter((f) => f.value !== null && f.value !== undefined && f.value !== '');
   const rules = RULES.filter((rule) => policy(rule.policy));
   const carries = ['Cars', 'SUVs', '4x4s', ...(vehicles.vans.value ? ['pickups and vans'] : ['pickups']), ...(vehicles.motorbikes.value ? ['motorbikes'] : [])];
   const intro = company.ownerName.value
-    ? `${site.name} is a Dubai flatbed recovery service run by ${company.ownerName.value}.`
-    : `${site.name} is a Dubai flatbed recovery service.`;
+    ? `${site.name} is a Dubai car recovery service run by ${company.ownerName.value}.`
+    : `${site.name} is a Dubai car recovery service.`;
 
   const graph = buildGraph(SERVICE_ITEMS, [
     webPageNode(PATH, PAGE_META.about.title, PAGE_META.about.description),
@@ -96,15 +96,15 @@ export default function AboutPage() {
               White Isuzu, yellow deck
             </h2>
             <p className="m-0 mb-6 text-[17px] text-[#C9CED4]">
-              If you see it pull up, it’s us. A flatbed with a tilting deck, so every car rides with all four wheels off the
-              road.
+              If you see it pull up, it’s us. Our recovery truck has a tilting deck, so every car rides with all four
+              wheels off the road.
             </p>
             <dl className="m-0 grid grid-cols-[130px_1fr] gap-x-4 gap-y-3 border-t border-line-dark pt-5 text-base">
               <dt className="pt-[3px] font-mono text-xs font-semibold text-fog">TRUCK</dt>
-              <dd className="m-0">Isuzu flatbed recovery truck</dd>
+              <dd className="m-0">Isuzu recovery truck</dd>
               <dt className="pt-[3px] font-mono text-xs font-semibold text-fog">DECK</dt>
               <dd className="m-0">
-                Tilting flatbed with wheel straps
+                Tilting deck with wheel straps
                 {vehicles.deckLengthM.value ? ` · ${vehicles.deckLengthM.value} m` : ''}
               </dd>
               <dt className="pt-[3px] font-mono text-xs font-semibold text-fog">CARRIES</dt>

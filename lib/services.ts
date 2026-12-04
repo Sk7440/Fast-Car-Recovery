@@ -209,8 +209,8 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
       'If the car is in a live lane, the police come first.',
     ],
     faqs: [
-      { q: 'I don’t have a spare. What happens?', a: 'The car goes on the flatbed to a tyre shop of your choice. Many newer cars only carry a sealant kit, which won’t fix a sidewall cut.' },
-      { q: 'I can’t find the locking wheel nut key.', a: 'Check the glovebox, the boot floor and the spare wheel well. If it isn’t there, the car may need to go to a tyre shop on the flatbed.' },
+      { q: 'I don’t have a spare. What happens?', a: 'We can take the car to a tyre shop of your choice. Many newer cars only carry a sealant kit, which won’t fix a sidewall cut.' },
+      { q: 'I can’t find the locking wheel nut key.', a: 'Check the glovebox, the boot floor and the spare wheel well. If it isn’t there, the car may need recovery to a tyre shop.' },
       { q: 'Can I drive on a run-flat tyre?', a: 'Only for a short, limited distance at reduced speed; your handbook gives the figures. If you’ve gone past that, don’t drive further.' },
     ],
     photo: PHOTOS.stockTyre,
@@ -248,11 +248,11 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     ],
     limits: [
       'We bring enough to reach a station, not a full tank.',
-      'If you put the wrong fuel in, don’t start the engine; the car needs to go to a garage on the flatbed.',
+      'If you put the wrong fuel in, don’t start the engine; the car needs recovery to a garage.',
     ],
     faqs: [
-      { q: 'I put the wrong fuel in. Can you help?', a: 'Don’t start the engine or turn the key to on. The tank needs draining at a garage, so the car goes on the flatbed.' },
-      { q: 'The car still won’t start after the fuel.', a: 'Diesel engines in particular can need the fuel system primed. If it still won’t run, we can arrange a flatbed.' },
+      { q: 'I put the wrong fuel in. Can you help?', a: 'Don’t start the engine or turn the key to on. The tank needs draining at a garage, so the car will need recovery there.' },
+      { q: 'The car still won’t start after the fuel.', a: 'Diesel engines in particular can need the fuel system primed. If it still won’t run, we can arrange recovery.' },
       { q: 'Can you bring fuel to a highway shoulder?', a: 'Yes, once you’re safely behind the barrier. Give us your direction and the last exit you passed.' },
     ],
     photo: PHOTOS.stockSzr,
@@ -286,7 +286,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
       { title: 'Child or pet inside? Call 999 first', body: 'If a child or pet is inside, call 999 first. Heat inside a closed car rises fast.' },
       { title: 'Tell us the car and the keys', body: 'Make, model and where the keys are help us decide the right approach before the driver arrives.' },
       PRICE_STEP,
-      { title: 'Opened, or taken to the dealer', body: 'Where we can open the car safely, we do. If not, the car goes on the flatbed to the dealer for a new key.' },
+      { title: 'Opened, or taken to the dealer', body: 'Where we can open the car safely, we do. If not, we can take the car to the dealer for a new key.' },
     ],
     limits: [
       'We need to see proof that the car is yours before opening it.',
@@ -295,7 +295,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     faqs: [
       { q: 'What proof of ownership do you need?', a: 'The registration card (mulkiya) or other documents showing the car is yours. If they’re locked inside, we can check them once the car is open.' },
       { q: 'Will opening the car damage it?', a: 'We only open a car where it can be done without damage. If that isn’t possible for your model, we say so and offer to take it to the dealer.' },
-      { q: 'I’ve lost the key completely.', a: 'Opening the door won’t start the car without a key. The car goes on the flatbed to the dealer or a key specialist you choose.' },
+      { q: 'I’ve lost the key completely.', a: 'Opening the door won’t start the car without a key. We can take the car to the dealer or a key specialist you choose.' },
     ],
     safetyNote: 'If a child or pet is inside, call 999 first.',
     photo: PHOTOS.stockLockout,

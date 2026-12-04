@@ -95,7 +95,7 @@ export const GUIDES: readonly GuideItem[] = [
     short: 'Basement car park breakdown',
     category: 'parking',
     excerpt: 'Height limits, levels and building security: the details that decide the truck.',
-    standfirst: 'Most Dubai towers park cars underground. Four details decide whether a flatbed can reach yours, and they take a minute to collect.',
+    standfirst: 'Most Dubai towers park cars underground. Four details help dispatch work out whether a recovery truck can reach yours.',
     minutes: 3,
     image: PHOTOS.camaroResidential,
     author: AUTHOR,
@@ -117,7 +117,7 @@ export const GUIDES: readonly GuideItem[] = [
     relatedAreas: ['business-bay', 'downtown-dubai', 'dubai-marina-jbr'],
     waContext: { issue: 'Car stuck in a basement car park' },
     metaDescription:
-      'Car stuck in a Dubai basement car park? Send the height limit, level, bay and building name so dispatch knows whether a flatbed can reach the car.',
+      'Car stuck in a Dubai basement car park? Send the height limit, level, bay and building name so dispatch knows whether a recovery truck can reach the car.',
   },
   {
     slug: 'dead-battery-dubai-heat',
@@ -199,7 +199,7 @@ export const GUIDES: readonly GuideItem[] = [
       { type: 'h2', id: 'details', text: 'Swap details and take photos' },
       { type: 'ul', items: ['Photos of both cars, the damage and the plates', 'The other driver’s name, phone number and insurer', 'Where and when it happened', 'Any witness contact details'] },
       { type: 'h2', id: 'drive', text: 'Should you drive it?' },
-      { type: 'p', text: 'Not if a wheel is bent, the steering pulls, fluid is leaking, a warning light is on or the airbags have gone off. Those cars should go on a flatbed.' },
+      { type: 'p', text: 'Not if a wheel is bent, the steering pulls, fluid is leaking, a warning light is on or the airbags have gone off. Those cars should be recovered rather than driven.' },
       { type: 'h2', id: 'move', text: 'Arranging the recovery' },
       { type: 'p', text: 'Ask your insurer where the car should go before calling recovery. Then tell the recovery service which wheels are damaged, whether the police report has been issued, and the destination.' },
     ],
@@ -207,7 +207,7 @@ export const GUIDES: readonly GuideItem[] = [
     relatedAreas: ['sheikh-zayed-road', 'deira', 'business-bay'],
     waContext: { service: 'accident recovery' },
     metaDescription:
-      'After a minor accident in Dubai: make the scene safe, report it, collect details and decide whether the car can be driven or needs a flatbed recovery.',
+      'After a minor accident in Dubai: make the scene safe, report it, collect details and decide whether the car can be driven or needs recovery.',
   },
   {
     slug: 'flat-tyre-no-spare',
@@ -228,15 +228,15 @@ export const GUIDES: readonly GuideItem[] = [
       { type: 'p', text: 'A sealant kit can get you moving after a small puncture in the tread. It won’t fix a cut in the sidewall, a burst tyre or a tyre that has come off the rim.' },
       { type: 'h2', id: 'run-flat', text: 'Run-flat tyres' },
       { type: 'p', text: 'Run-flats let you drive a limited distance at reduced speed; your handbook gives the figures. Past that, the tyre can fail and the car should not be driven.' },
-      { type: 'h2', id: 'flatbed', text: 'When the car has to go on the deck' },
-      { type: 'p', text: 'No spare, no usable sealant, or a run-flat driven too far: the car goes on a flatbed to a tyre shop. Tell the recovery service which tyre is damaged and where you would like the car taken.' },
+      { type: 'h2', id: 'flatbed', text: 'When the car needs to be towed' },
+      { type: 'p', text: 'No spare, no usable sealant, or a run-flat driven too far: the car can be taken to a tyre shop. Tell the recovery service which tyre is damaged and where you would like the car taken.' },
       { type: 'dont', title: 'Don’t', items: ['Drive on a flat tyre to reach a shop', 'Jack the car up on soft sand or a slope', 'Change a wheel on the traffic side of a live road'] },
     ],
     relatedServices: ['flat-tyre-help', 'car-towing-recovery'],
     relatedAreas: ['jvc', 'al-barsha', 'mirdif'],
     waContext: { service: 'help with a flat tyre', issue: 'Flat tyre, no spare' },
     metaDescription:
-      'Flat tyre in Dubai and no spare wheel? What sealant kits and run-flat tyres can and can’t do, and when the car needs to go on a flatbed to a tyre shop.',
+      'Flat tyre in Dubai and no spare wheel? What sealant kits and run-flat tyres can and can’t do, and when to arrange a safe recovery to a tyre shop.',
   },
 ];
 

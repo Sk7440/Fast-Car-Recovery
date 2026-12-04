@@ -184,7 +184,7 @@ export const site: SiteConfig = {
   company: {
     ownerName: { value: null, confirmed: false, ask: "Owner's name for the About page." },
     since: { value: null, confirmed: false, ask: 'Year the business started.' },
-    trucks: { value: null, confirmed: false, ask: 'Number of flatbed trucks.' },
+    trucks: { value: null, confirmed: false, ask: 'Number of recovery trucks.' },
     tradeLicence: { value: null, confirmed: false, ask: 'Dubai trade licence number.' },
     baseArea: { value: 'Business Bay', confirmed: true, ask: 'Area of Dubai the truck is based in.' },
     insurance: { value: null, confirmed: false, ask: 'Cargo / goods-in-transit insurance cover.' },

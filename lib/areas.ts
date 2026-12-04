@@ -42,13 +42,13 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
     anchors: ['Khalid Bin Al Waleed Road', 'Al Fahidi', 'Creek side'],
     spots: ['Al Fahidi', 'Khalid Bin Al Waleed Road', 'Creek side', 'Near BurJuman', 'Somewhere else'],
     accessNotes: [
-      { label: '01 · NARROW LANES', title: 'Pick a loading spot', body: 'Many lanes around the old quarter are one-way and lined with parked cars. If you can, name a wider road nearby where the flatbed can pull in.' },
+      { label: '01 · NARROW LANES', title: 'Pick a loading spot', body: 'Many lanes around the old quarter are one-way and lined with parked cars. If you can, name a wider road nearby where the recovery truck can pull in.' },
       { label: '02 · PAID PARKING', title: 'Read the zone sign', body: 'Most streets here are paid parking. The zone code on the nearest parking sign pins down your street faster than a shop name.' },
       { label: '03 · KHALID BIN AL WALEED RD', title: 'Wait on the pavement', body: 'If the car stops on Khalid Bin Al Waleed Road, switch on the hazards and wait on the pavement rather than beside the car.' },
     ],
     nearby: ['al-mankhool', 'deira', 'al-jaddaf', 'trade-centre'],
     faqs: [
-      { q: 'Can the flatbed get into the lanes near Al Fahidi?', a: 'Some of the old lanes are too tight for a recovery truck. Dispatch will suggest the closest road it can reach and work out the rest with you.' },
+      { q: 'Can the recovery truck get into the lanes near Al Fahidi?', a: 'Some of the old lanes are too tight for a recovery truck. Dispatch will suggest the closest road it can reach and work out the rest with you.' },
       { q: 'Can you collect from a building car park in Bur Dubai?', a: 'Yes, when the entrance is tall enough for the truck. Send the height shown at the entrance.' },
       { q: 'Can you take my car to a garage on the Deira side?', a: 'Yes. Give us the garage name when you call and we plan the crossing.' },
     ],
@@ -99,7 +99,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
     ],
     nearby: ['business-bay', 'trade-centre', 'sheikh-zayed-road', 'al-jaddaf'],
     faqs: [
-      { q: 'The car is three levels down. Can a flatbed reach it?', a: 'It depends on the ramp height and turning space. Send a photo of the height sign; if the truck can’t go down, we talk through getting the car up to a level it can reach.' },
+      { q: 'The car is three levels down. Can a recovery truck reach it?', a: 'It depends on the ramp height and turning space. Send a photo of the height sign; if the truck can’t go down, we talk through getting the car up to a level it can reach.' },
       { q: 'Can I arrange collection while I’m at work?', a: 'Yes, as long as someone can hand over the keys and building security expects us.' },
       { q: 'The valet has my keys. Can you collect from them?', a: 'Yes. Give us the valet desk and a contact name, and we coordinate the handover.' },
     ],
@@ -110,7 +110,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
     anchors: ['Al Khail Road (E44)', 'Marasi Drive', 'Tower basements'],
     spots: ['Marasi Drive', 'Al Khail Road (E44)', 'Tower basement', 'Canal side', 'Another tower'],
     accessNotes: [
-      { label: '01 · TOWER CAR PARKS', title: 'Send the height limit', body: 'The maximum height is usually printed at the top of the ramp. A photo of it shows straight away whether the flatbed fits or the car must come up first.' },
+      { label: '01 · TOWER CAR PARKS', title: 'Send the height limit', body: 'The maximum height is usually printed at the top of the ramp. A photo of it shows straight away whether the recovery truck fits or the car must come up first.' },
       { label: '02 · BUILDING ACCESS', title: 'Tell security we’re coming', body: 'Some buildings ask for the recovery truck’s plate before opening the barrier. Let the concierge know and we share it once a truck is assigned.' },
       { label: '03 · AL KHAIL ROAD (E44)', title: 'Barrier first, then call', body: 'Stopped on the E44? Switch on hazards and get behind the barrier. Then send your direction and the last exit you passed.' },
     ],
@@ -187,7 +187,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
     nearby: ['dubai-marina-jbr', 'emirates-hills', 'al-barsha', 'jvc'],
     faqs: [
       { q: 'Which details help the driver find me in JLT?', a: 'The cluster letter, the tower name, the parking level and the bay number.' },
-      { q: 'Can you jump-start a car on a podium level?', a: 'Usually, yes. Send the level and bay; if it still won’t start, we can arrange a flatbed.' },
+      { q: 'Can you jump-start a car on a podium level?', a: 'Usually, yes. Send the level and bay; if it still won’t start, we can arrange recovery.' },
       { q: 'Can you collect from JLT and drop at a garage in Al Barsha?', a: 'Yes. Tell us the garage name and its opening hours.' },
     ],
   },
@@ -203,7 +203,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
     ],
     nearby: ['al-mankhool', 'al-barsha', 'downtown-dubai', 'trade-centre'],
     faqs: [
-      { q: 'Can the flatbed load from inside a villa compound?', a: 'Often, if the gate is wide enough and the driveway is level. Mention any slope or tight turn.' },
+      { q: 'Can a recovery truck load from inside a villa compound?', a: 'Often, if the gate is wide enough and the driveway is level. Mention any slope or tight turn.' },
       { q: 'My car has stopped near a beach car park.', a: 'Send the beach or car park name and your live location; beach car parks are hard to describe.' },
       { q: 'Can you take my car from Jumeirah to the dealer?', a: 'Yes, wherever the dealer’s workshop is.' },
     ],
@@ -216,7 +216,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
     accessNotes: [
       { label: '01 · SUB-DISTRICTS', title: 'Which Al Barsha?', body: 'Al Barsha 1, 2 and 3 are separate areas. Tell us which one, plus a nearby school, mosque or shop.' },
       { label: '02 · MALL PARKING', title: 'Zone, level, entrance', body: 'Mall of the Emirates has large car parks. Note the zone, the level and the entrance you used.' },
-      { label: '03 · VILLA STREETS', title: 'Room to load', body: 'Villa streets usually have space for the flatbed, but check that no cars are parked across your gate.' },
+      { label: '03 · VILLA STREETS', title: 'Room to load', body: 'Villa streets usually have space for the recovery truck, but check that no cars are parked across your gate.' },
     ],
     nearby: ['jlt', 'jumeirah', 'dubai-hills', 'sheikh-zayed-road'],
     faqs: [
@@ -278,7 +278,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   mirdif: {
     intro:
-      'Mirdif is a villa district near the airport, crossed by Algeria Road and Tripoli Street, with City Centre Mirdif at one edge. Streets are residential and usually have room for the flatbed. A villa number, or the nearest mosque or school, is the quickest way to find you.',
+      'Mirdif is a villa district near the airport, crossed by Algeria Road and Tripoli Street, with City Centre Mirdif at one edge. Streets are residential and usually have room for a recovery truck. A villa number, or the nearest mosque or school, is the quickest way to find you.',
     anchors: ['Algeria Road', 'Tripoli Street', 'City Centre Mirdif'],
     spots: ['City Centre Mirdif', 'Algeria Road', 'Tripoli Street', 'Villa street', 'Somewhere else'],
     accessNotes: [

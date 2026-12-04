@@ -22,9 +22,9 @@ export function SafeToDriveCheck() {
   const anyYes = answers.some((a) => a === true);
   const allNo = answers.every((a) => a === false);
   const verdict = anyYes
-    ? { title: 'Don’t drive it — book a flatbed', body: 'Switch on hazards, move to a safe spot only if you can, and call us. The car goes on the deck with its wheels off the road.', cls: 'bg-signal text-ink' }
+    ? { title: 'Don’t drive it. Call for recovery', body: 'Switch on hazards, move to a safe spot only if you can, and call us. The car goes on the deck with its wheels off the road.', cls: 'bg-signal text-ink' }
     : allNo
-      ? { title: 'A roadside fix may sort it', body: 'Call and describe what’s happening. If it turns out to need a tow, the flatbed comes to you.', cls: 'bg-concrete text-ink' }
+      ? { title: 'A roadside fix may sort it', body: 'Call and describe what’s happening. If it needs a tow, a recovery truck can come to you.', cls: 'bg-concrete text-ink' }
       : { title: 'Answer all three', body: 'On a highway? Get behind the barrier before anything else.', cls: 'bg-asphalt text-concrete' };
 
   return (
