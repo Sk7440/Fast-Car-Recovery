@@ -6,8 +6,7 @@
 export type TrackEvent =
   | { event: 'call_click'; placement: string; service?: string; area?: string }
   | { event: 'whatsapp_click'; placement: string; service?: string; area?: string }
-  | { event: 'dispatch_step'; step: string }
-  | { event: 'dispatch_submit' };
+  | { event: 'form_submit'; placement: string };
 
 declare global {
   interface Window {

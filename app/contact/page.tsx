@@ -1,104 +1,45 @@
-import Link from 'next/link';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { Icon } from '@/components/ui/Icon';
+import { ContactRows } from '@/components/ui/ContactRows';
+import { CtaPair } from '@/components/ui/CtaButtons';
 import { MapFacade } from '@/components/ui/MapFacade';
-import { trackAttributes } from '@/lib/analytics';
-import { alwaysOpen, hoursLabel } from '@/lib/claims';
-import { telHref, WA_LINK_PROPS, whatsappHref } from '@/lib/contact';
 import { breadcrumbNode, buildGraph, webPageNode, type Crumb } from '@/lib/schema';
 import { buildMetadata, PAGE_META } from '@/lib/seo';
 import { SERVICE_ITEMS } from '@/lib/services';
-import { site } from '@/lib/site';
 
-const PATH = '/contact';
-const CRUMBS: Crumb[] = [
-  { name: 'Home', path: '/' },
-  { name: 'Contact', path: PATH },
-];
-
-export const metadata = buildMetadata({
-  title: PAGE_META.contact.title,
-  description: PAGE_META.contact.description,
-  path: PATH,
-  ogImagePath: '/opengraph-image',
-});
-
-const card = 'flex min-h-[220px] flex-col gap-3.5 rounded-[8px] p-7 no-underline';
+export const metadata = buildMetadata({ ...PAGE_META.contact, path: '/contact' });
 
 export default function ContactPage() {
-  const open = alwaysOpen();
-  const serviceArea = site.serviceAreaBusiness.value || !site.address;
-  const mapLabel = serviceArea ? 'We come to you anywhere in Dubai' : `${site.address?.streetAddress}, Dubai`;
-  const payment = site.company.paymentMethods.value;
-  const graph = buildGraph(SERVICE_ITEMS, [
-    webPageNode(PATH, PAGE_META.contact.title, PAGE_META.contact.description),
-    breadcrumbNode(PATH, CRUMBS),
-  ]);
+  const path = '/contact';
+  const crumbs: Crumb[] = [
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path },
+  ];
+  const graph = buildGraph(SERVICE_ITEMS, [webPageNode(path, PAGE_META.contact.title, PAGE_META.contact.description), breadcrumbNode(path, crumbs)]);
 
   return (
     <>
       <JsonLd data={graph} />
-      <section className="container-site pt-[clamp(28px,4vw,56px)] pb-[clamp(32px,4vw,48px)]">
-        <Breadcrumbs crumbs={CRUMBS} />
-        <h1 className="h-display m-0 text-[clamp(46px,6.4vw,96px)]">
-          Reach dispatch
-          <br />
-          {open ? 'any time' : 'today'}
-        </h1>
-      </section>
-
-      <section aria-label="Ways to reach us" className="container-site pb-[clamp(48px,6vw,80px)]">
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-4" data-hero-ctas>
-          <a href={telHref()} className={`${card} on-signal bg-signal text-ink`} {...trackAttributes('call', 'contact_card')}>
-            <Icon name="phone" size={32} />
-            <span className="font-mono text-xs font-semibold tracking-[0.08em]">{open ? 'FASTEST · 24/7' : 'FASTEST'}</span>
-            <span className="font-display text-[40px] leading-none font-extrabold [font-stretch:75%]">{site.phone.display}</span>
-            <span className="mt-auto text-[15px] font-semibold">Tap to call dispatch</span>
-          </a>
-          <a href={whatsappHref()} {...WA_LINK_PROPS} className={`${card} bg-wa text-white`} {...trackAttributes('whatsapp', 'contact_card')}>
-            <Icon name="whatsapp" size={32} />
-            <span className="font-mono text-xs font-semibold tracking-[0.08em]">BEST FOR SENDING YOUR PIN</span>
-            <span className="font-display text-[40px] leading-none font-extrabold [font-stretch:75%]">WhatsApp</span>
-            <span className="mt-auto text-[15px] font-semibold">Share live location after your first message</span>
-          </a>
-          <a href={`mailto:${site.email}`} className={`${card} border-[1.5px] border-ink bg-white text-ink`}>
-            <Icon name="mail" size={32} />
-            <span className="font-mono text-xs font-semibold tracking-[0.08em] text-muted">NOT FOR EMERGENCIES</span>
-            <span className="font-display text-[28px] leading-[1.05] font-extrabold [overflow-wrap:anywhere] [font-stretch:75%]">{site.email}</span>
-            <span className="mt-auto text-[15px] font-semibold">Invoices, fleet work and planned moves</span>
-          </a>
+      <section className="bg-white" aria-labelledby="contact-h1">
+        <Breadcrumbs crumbs={crumbs} />
+        <div className="mx-auto max-w-7xl px-4 pt-8 pb-10 sm:px-6 lg:px-8">
+          <h1 id="contact-h1" className="max-w-3xl text-4xl leading-[1.05] font-extrabold tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            Get in Touch With Dispatch
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-600">
+            The quickest way to get help is a phone call or a WhatsApp with your location pin. If you would rather type it
+            out, use the form and we will pick it up on WhatsApp.
+          </p>
+          <CtaPair placement="contact-hero" className="mt-8" />
         </div>
       </section>
-
-      <section className="border-t border-line bg-white py-[clamp(48px,6vw,88px)]">
-        <div className="container-site flex flex-wrap gap-[clamp(32px,5vw,72px)]">
-          <ContactForm phoneDisplay={site.phone.display} telHref={telHref()} />
-          <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-4">
-            <MapFacade query={serviceArea ? 'Dubai, United Arab Emirates' : `${site.address?.streetAddress}, Dubai`} label={mapLabel} serviceArea={serviceArea} />
-            <dl className="m-0 grid grid-cols-[110px_1fr] gap-x-4 gap-y-3.5 rounded-[8px] bg-concrete p-6 text-base">
-              <dt className="pt-[3px] font-mono text-xs font-semibold text-muted">HOURS</dt>
-              <dd className="m-0 font-semibold">{hoursLabel()}</dd>
-              <dt className="pt-[3px] font-mono text-xs font-semibold text-muted">BASE</dt>
-              <dd className="m-0">
-                {serviceArea
-                  ? `${site.company.baseArea.value ? `Based in ${site.company.baseArea.value}, Dubai. ` : ''}We come to you. This isn’t a drop-in branch.`
-                  : `${site.address?.streetAddress}, Dubai, UAE. We come to you.`}
-              </dd>
-              <dt className="pt-[3px] font-mono text-xs font-semibold text-muted">COVERAGE</dt>
-              <dd className="m-0">
-                <Link href="/areas" className="font-bold text-ink">
-                  All of Dubai
-                </Link>
-              </dd>
-              {payment.length > 0 && (
-                <>
-                  <dt className="pt-[3px] font-mono text-xs font-semibold text-muted">PAYMENT</dt>
-                  <dd className="m-0">{payment.join(', ')}</dd>
-                </>
-              )}
-            </dl>
+      <section className="bg-zinc-50 py-14 lg:py-20" aria-label="Contact options">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <ContactForm />
+          <div className="flex flex-col gap-6">
+            <ContactRows boxed />
+            <MapFacade query="Dubai" title="Our service area: all of Dubai" note="We are a mobile service, so there is no office to visit. We come to your car." />
           </div>
         </div>
       </section>

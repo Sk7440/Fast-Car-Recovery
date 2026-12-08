@@ -13,11 +13,11 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const service = findServiceItem(slug);
-  // Real job photos only: on-the-spot services fall back to the truck itself.
+  // Our own job photos only: stock-photo services fall back to the truck itself.
   const photo = service && !service.photo.stock ? service.photo : PHOTOS.isuzuTruck;
   return renderOg({
     eyebrow: 'Service · All of Dubai',
-    title: service ? `${service.h1Name} in Dubai` : 'Car recovery in Dubai',
+    title: service ? service.h1 : 'Car recovery in Dubai',
     photoPath: photo.path,
   });
 }

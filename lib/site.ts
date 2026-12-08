@@ -124,14 +124,14 @@ export const site: SiteConfig = {
   email: 'charsal214@gmail.com',
   serviceAreaBusiness: {
     value: true,
-    confirmed: false,
+    confirmed: true,
     ask: 'Public street address, or service-area business with no public address?',
   },
   address: undefined,
   hours: {
     twentyFourSeven: {
       value: true,
-      confirmed: false,
+      confirmed: true,
       ask: 'Is dispatch really open 24 hours, 7 days, including public holidays?',
     },
   },
@@ -171,7 +171,7 @@ export const site: SiteConfig = {
     },
   },
   vehicles: {
-    motorbikes: { value: true, confirmed: false, ask: 'Do you carry motorbikes?' },
+    motorbikes: { value: true, confirmed: true, ask: 'Do you carry motorbikes?' },
     vans: { value: true, confirmed: false, ask: 'Do you carry vans and pickups?' },
     maxWeightKg: { value: null, confirmed: false, ask: 'Maximum vehicle weight on the deck (kg).' },
     minGroundClearanceMm: {
@@ -188,7 +188,11 @@ export const site: SiteConfig = {
     tradeLicence: { value: null, confirmed: false, ask: 'Dubai trade licence number.' },
     baseArea: { value: 'Business Bay', confirmed: true, ask: 'Area of Dubai the truck is based in.' },
     insurance: { value: null, confirmed: false, ask: 'Cargo / goods-in-transit insurance cover.' },
-    paymentMethods: { value: [], confirmed: false, ask: 'Accepted payment methods.' },
+    paymentMethods: {
+      value: ['Cash', 'Online payment'],
+      confirmed: true,
+      ask: 'Accepted payment methods (client: cash or online, before or after the job).',
+    },
   },
   author: { name: 'Fast Car Recovery Dispatch team', role: 'Dispatch team' },
   brand: {
@@ -197,7 +201,7 @@ export const site: SiteConfig = {
     logoMono: '/brand/fcr-logo-black.svg',
     symbol: '/brand/fcr-symbol.svg',
     logoSize: { width: 427, height: 128 },
-    ogTemplateBg: '#F2F0EA',
+    ogTemplateBg: '#F4F8FC',
     signedOff: {
       value: false,
       confirmed: false,

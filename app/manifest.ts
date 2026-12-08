@@ -4,12 +4,12 @@ import { site } from '@/lib/site';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: site.name,
-    short_name: 'FCR Dispatch',
+    short_name: 'Fast Car Recovery',
     description: 'Vehicle recovery and roadside assistance across Dubai.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#F2F0EA',
-    theme_color: '#121417',
+    background_color: '#FFFFFF',
+    theme_color: '#E11924',
     lang: 'en-AE',
     icons: [
       { src: '/brand/icon-192.png', sizes: '192x192', type: 'image/png' },

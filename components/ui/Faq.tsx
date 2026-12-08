@@ -1,25 +1,22 @@
+import { Icon } from './Icon';
+
 interface FaqProps {
   items: ReadonlyArray<{ q: string; a: string }>;
   id?: string;
+  className?: string;
 }
 
-/**
- * Native <details>/<summary>: works without JS, keyboard and screen-reader
- * friendly. The open/close height animates in CSS (::details-content), and
- * only when the user allows motion.
- */
-export function Faq({ items, id }: FaqProps) {
+/** Native <details>/<summary> accordion: works without JS, keyboard and screen-reader friendly. */
+export function Faq({ items, id, className = 'mt-8' }: FaqProps) {
   return (
-    <div id={id} className="faq border-t-2 border-ink">
+    <div id={id} className={`${className} divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 bg-white`}>
       {items.map((item) => (
-        <details key={item.q} className="border-b border-line">
-          <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-bold [&::-webkit-details-marker]:hidden">
+        <details key={item.q} className="group px-6">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-lg font-semibold text-ink">
             {item.q}
-            <span aria-hidden="true" className="faq-plus font-display text-[28px] leading-none font-normal">
-              +
-            </span>
+            <Icon name="chevron-down" size={20} className="shrink-0 text-brand transition-transform duration-200 group-open:rotate-180" />
           </summary>
-          <p className="m-0 pb-5 text-base leading-relaxed text-body">{item.a}</p>
+          <p className="pb-5 text-[15px] leading-relaxed text-zinc-600">{item.a}</p>
         </details>
       ))}
     </div>

@@ -11,7 +11,7 @@ import { SERVICE_ITEMS } from '@/lib/services';
 enforceGuard(GUARD_SOURCES, resolveSiteEnv());
 
 /** Date the static pages' copy last changed. Update when you edit them. */
-const PAGES_UPDATED = '2026-11-30';
+const PAGES_UPDATED = '2026-12-08';
 
 const newest = (dates: readonly string[]): string => [...dates].sort().at(-1) ?? PAGES_UPDATED;
 
@@ -26,10 +26,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/', newest([PAGES_UPDATED, ...SERVICE_ITEMS.map((s) => s.updatedAt)]), 1),
     page('/services', newest(SERVICE_ITEMS.map((s) => s.updatedAt)), 0.9),
     ...SERVICE_ITEMS.map((s) => page(`/services/${s.slug}`, s.updatedAt, 0.9)),
-    page('/areas', newest(AREA_ITEMS.map((a) => a.updatedAt)), 0.8),
-    ...AREA_ITEMS.map((a) => page(`/areas/${a.slug}`, a.updatedAt, 0.8)),
-    page('/guides', newest(GUIDES.map((g) => g.updatedAt)), 0.6),
-    ...GUIDES.map((g) => page(`/guides/${g.slug}`, g.updatedAt, 0.6)),
+    page('/locations', newest([PAGES_UPDATED, ...AREA_ITEMS.map((a) => a.updatedAt)]), 0.8),
+    page('/locations/dubai', PAGES_UPDATED, 0.8),
+    ...AREA_ITEMS.map((a) => page(`/locations/${a.slug}`, newest([PAGES_UPDATED, a.updatedAt]), 0.8)),
+    page('/blog', newest(GUIDES.map((g) => g.updatedAt)), 0.6),
+    ...GUIDES.map((g) => page(`/blog/${g.slug}`, g.updatedAt, 0.6)),
     page('/about', PAGES_UPDATED, 0.5),
     page('/contact', PAGES_UPDATED, 0.7),
     page('/privacy', PAGES_UPDATED, 0.2),

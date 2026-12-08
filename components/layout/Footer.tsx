@@ -1,95 +1,127 @@
 import Link from 'next/link';
-import { trackAttributes } from '@/lib/analytics';
-import { AREAS, SERVICES } from '@/lib/catalog';
-import { telHref } from '@/lib/contact';
-import { isAlwaysOpen, site } from '@/lib/site';
 import { Logo } from '@/components/ui/Logo';
-import { RouteWhatsAppLink } from './RouteWhatsAppLink';
+import { Icon } from '@/components/ui/Icon';
+import { AREAS, SERVICES } from '@/lib/catalog';
+import { hoursLabel } from '@/lib/claims';
+import { telHref, whatsappHref, WA_LINK_PROPS } from '@/lib/contact';
+import { GUIDES } from '@/lib/guides';
+import { site } from '@/lib/site';
 
-const LEGAL_LINKS = [
+const BOTTOM_LINKS = [
   { href: '/about', label: 'About' },
+  { href: '/services', label: 'Services' },
+  { href: '/locations', label: 'Areas' },
+  { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
-  { href: '/guides', label: 'Driver guides' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },
+  { href: '/llms.txt', label: 'LLMS Info' },
 ] as const;
 
-const linkClass = 'block py-[7px] text-concrete no-underline hover:underline';
+const HEADING = 'text-sm font-semibold tracking-wider text-white uppercase';
+const LINK = 'text-zinc-400 hover:text-white';
 
+/** Dark footer: brand and contact, services, areas, guides, coverage and hours. No street address. */
 export function Footer() {
-  const hoursLine = isAlwaysOpen()
-    ? 'Vehicle recovery and roadside assistance across all of Dubai. 24 hours a day, 7 days a week.'
-    : 'Vehicle recovery and roadside assistance across all of Dubai.';
-  const showAddress = !site.serviceAreaBusiness.value && site.address;
-
   return (
-    <footer className="bg-ink px-[var(--gutter)] pt-[clamp(48px,6vw,80px)] pb-12 text-concrete">
-      <div className="mx-auto max-w-[1280px]">
-        <div className="flex flex-wrap gap-10">
-          <div className="min-w-0 flex-[1_1_260px]">
+    <footer className="bg-ink text-zinc-300">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+          <div>
             <Logo tone="dark" imageClassName="h-11" />
-            <p className="mt-5 max-w-[280px] text-[15px] leading-relaxed text-fog">{hoursLine}</p>
-            <address className="mt-5 flex flex-col gap-2.5 text-[15px] not-italic">
-              <a
-                href={telHref()}
-                className="font-display text-[22px] leading-none font-extrabold text-signal no-underline [font-stretch:80%]"
-                {...trackAttributes('call', 'footer')}
-              >
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-zinc-400">
+              Car towing, recovery and roadside help for drivers anywhere in Dubai.
+            </p>
+            <div className="mt-5 space-y-3 text-sm">
+              <a href={telHref()} data-track="call" data-placement="footer" className="flex min-h-6 items-center gap-2.5 hover:text-white">
+                <Icon name="phone" size={16} className="text-brand" />
                 {site.phone.display}
               </a>
-              <RouteWhatsAppLink placement="footer" className="text-concrete">
+              <a href={whatsappHref()} {...WA_LINK_PROPS} data-track="whatsapp" data-placement="footer" className="flex min-h-6 items-center gap-2.5 hover:text-white">
+                <Icon name="whatsapp" size={16} className="text-[#22b85a]" />
                 WhatsApp {site.phone.display}
-              </RouteWhatsAppLink>
-              <a href={`mailto:${site.email}`} className="text-concrete">
+              </a>
+              <a href={`mailto:${site.email}`} className="flex min-h-6 items-center gap-2.5 break-all hover:text-white">
+                <Icon name="mail" size={16} className="text-zinc-400" />
                 {site.email}
               </a>
-              {showAddress && site.address && (
-                <span className="text-fog">{site.address.streetAddress}, Dubai, UAE</span>
-              )}
-            </address>
+            </div>
           </div>
 
-          <nav aria-label="Services" className="min-w-0 flex-[1_1_200px]">
-            <h2 className="label mb-4 text-xs text-fog">Services</h2>
-            <ul className="m-0 flex list-none flex-col gap-0.5 p-0 text-[15px]">
-              {SERVICES.map((service) => (
-                <li key={service.slug}>
-                  <Link href={`/services/${service.slug}`} className={linkClass}>
-                    {service.name}
+          <div>
+            <h2 className={HEADING}>Services</h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {SERVICES.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/services/${s.slug}`} className={LINK}>
+                    {s.name}
                   </Link>
                 </li>
               ))}
             </ul>
-          </nav>
+          </div>
 
-          <nav aria-label="Areas" className="min-w-0 flex-[2_1_420px]">
-            <h2 className="label mb-4 text-xs text-fog">Priority areas · we cover all of Dubai</h2>
-            <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-x-4 p-0 text-sm">
-              {AREAS.map((area) => (
-                <li key={area.slug}>
-                  <Link href={`/areas/${area.slug}`} className={linkClass}>
-                    {area.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <Link href="/areas" className="mt-3 inline-flex min-h-12 items-center font-bold text-signal">
-              Coverage across Dubai
-            </Link>
-          </nav>
-        </div>
-
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line-dark pt-6 text-sm text-fog">
-          <p className="m-0">© {new Date().getFullYear()} {site.legalName ?? site.name} · Dubai, UAE</p>
-          <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-1 p-0">
-            {LEGAL_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="inline-flex min-h-12 items-center text-fog">
-                  {link.label}
+          <div>
+            <h2 className={HEADING}>Areas We Cover</h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
+                <Link href="/locations/dubai" className={LINK}>
+                  Towing across all of Dubai
                 </Link>
               </li>
+              {AREAS.slice(0, 10).map((a) => (
+                <li key={a.slug}>
+                  <Link href={`/locations/${a.slug}`} className={LINK}>
+                    Towing in {a.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/locations" className="font-semibold text-white hover:underline">
+                  See every area page
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className={HEADING}>Driver Guides</h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {GUIDES.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/blog/${g.slug}`} className={LINK}>
+                    {g.short}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className={HEADING}>Service Area</h2>
+            <p className="mt-4 flex items-start gap-2.5 text-sm text-zinc-400">
+              <Icon name="pin" size={16} className="mt-0.5 shrink-0 text-brand" />
+              <span>{site.coverage.summary}. We travel to you; there is no walk-in office.</span>
+            </p>
+            <h2 className={`${HEADING} mt-8`}>Hours</h2>
+            <p className="mt-4 flex items-start gap-2.5 text-sm text-zinc-400">
+              <Icon name="clock" size={16} className="mt-0.5 shrink-0 text-brand" />
+              <span>{hoursLabel()}</span>
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-zinc-400 sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} {site.name}
+          </p>
+          <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+            {BOTTOM_LINKS.map((l) => (
+              <Link key={l.href} href={l.href} className="inline-flex min-h-6 items-center hover:text-white">
+                {l.label}
+              </Link>
             ))}
-          </ul>
+          </nav>
         </div>
       </div>
     </footer>

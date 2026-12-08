@@ -16,27 +16,54 @@ for (const [name, path] of Object.entries(templates)) {
   });
 }
 
-test('the zone filter uses aria-pressed and filters the tiles', async ({ page }) => {
-  await page.goto('/');
-  const newDubai = page.getByRole('button', { name: /^New Dubai/ });
-  await newDubai.click();
-  await expect(newDubai).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#zone-grid li:not([hidden])')).toHaveCount(7);
+test.describe('desktop menus work from the keyboard', () => {
+  test.skip(({ viewport }) => (viewport?.width ?? 0) < 1024, 'desktop navigation only');
+
+  test('Enter opens Services, arrows move, Escape closes and returns focus', async ({ page }) => {
+    await page.goto('/');
+    const toggle = page.getByRole('button', { name: /services menu/i });
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    const items = page.locator(`#${await toggle.getAttribute('aria-controls')} a`);
+    await expect(items).toHaveCount(10);
+    await expect(items.first()).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(items.nth(1)).toBeFocused();
+    await page.keyboard.press('End');
+    await expect(items.last()).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(toggle).toBeFocused();
+  });
+
+  test('Space opens Areas with All Dubai Areas first', async ({ page }) => {
+    await page.goto('/');
+    const toggle = page.getByRole('button', { name: /areas menu/i });
+    await toggle.focus();
+    await page.keyboard.press('Space');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    const first = page.locator(`#${await toggle.getAttribute('aria-controls')} a`).first();
+    await expect(first).toHaveText(/All Dubai Areas/);
+    await expect(first).toHaveAttribute('href', '/locations/dubai');
+  });
 });
 
-test('the areas search never dead-ends', async ({ page }) => {
-  await page.goto('/areas');
-  const search = page.getByLabel('Find your area');
-  await search.fill('Hatta');
-  const fallback = page.getByTestId('area-fallback');
-  await expect(fallback).toContainText('We cover all of Dubai');
-  const href = await fallback.locator('a').getAttribute('href');
-  expect(new URL(href!).searchParams.get('text')).toContain('Hatta');
+test('the contact form needs a location, then opens WhatsApp with every field', async ({ page, context }) => {
+  test.skip(test.info().project.name !== 'desktop-1440', 'one viewport is enough');
+  await page.goto('/contact');
+  const submit = page.getByRole('button', { name: /open whatsapp with my request/i });
+  await submit.click();
+  await expect(page.getByText(/where the car is, so we can/)).toBeVisible();
+  await expect(page.getByLabel(/where is the car/i)).toBeFocused();
 
-  await search.fill('Al Quoz');
-  await expect(fallback).toContainText('Yes, we cover Al Quoz');
-
-  await search.fill('marina');
-  await expect(fallback).toHaveCount(0);
-  await expect(page.getByRole('link', { name: /Dubai Marina & JBR/ }).first()).toBeVisible();
+  await page.getByLabel('Your name').fill('Sam');
+  await page.getByLabel('Phone number').fill('0501234567');
+  await page.getByLabel(/where is the car/i).fill('JLT Cluster D');
+  await page.getByLabel('What do you need?').selectOption('flat-tyre');
+  await page.getByLabel('Anything else?').fill('Rear left tyre');
+  const [popup] = await Promise.all([context.waitForEvent('page'), submit.click()]);
+  const text = new URL(popup.url()).searchParams.get('text') ?? decodeURIComponent(popup.url());
+  for (const part of ['JLT Cluster D', 'Sam', '0501234567', 'Rear left tyre']) expect(text).toContain(part);
+  await popup.close();
 });

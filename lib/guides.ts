@@ -83,7 +83,7 @@ export const GUIDES: readonly GuideItem[] = [
       { type: 'dont', title: 'Don’t', items: ['Change a tyre or open the bonnet on the traffic side', 'Try to push the car along the hard shoulder', 'Stand behind or in front of the car while you wait'] },
     ],
     checklist: ['Off the live lanes', 'Hazards on', 'Everyone behind the barrier', 'Triangle out (if safe)', 'Direction and last exit noted', 'Called recovery'],
-    relatedServices: ['car-towing-recovery', 'fuel-delivery', 'flat-tyre-help'],
+    relatedServices: ['car-towing', 'fuel-delivery', 'flat-tyre'],
     relatedAreas: ['sheikh-zayed-road', 'trade-centre', 'jlt'],
     waContext: { area: 'Sheikh Zayed Road', issue: 'Broken down. Direction: … Last exit passed: …' },
     metaDescription:
@@ -113,7 +113,7 @@ export const GUIDES: readonly GuideItem[] = [
       { type: 'ul', items: ['Height limit photo', 'Level, bay number and zone', 'Building name and the entrance you used', 'Whether the car rolls and steers'] },
       { type: 'note', lead: 'Smell fuel or see smoke?', text: 'Leave the car park and call 997 for the fire service. Don’t try to start the car again.' },
     ],
-    relatedServices: ['car-towing-recovery', 'battery-jump-start', 'roadside-assistance'],
+    relatedServices: ['car-towing', 'battery-jump-start', 'roadside-assistance'],
     relatedAreas: ['business-bay', 'downtown-dubai', 'dubai-marina-jbr'],
     waContext: { issue: 'Car stuck in a basement car park' },
     metaDescription:
@@ -142,7 +142,7 @@ export const GUIDES: readonly GuideItem[] = [
       { type: 'p', text: 'Drive for a while so the alternator can recharge the battery, and have it tested soon. A battery that has gone flat once in the heat is likely to do it again.' },
       { type: 'note', lead: 'Never leave a child or a pet in the car', text: 'Not even for a minute while you wait. Cabin temperatures in summer rise dangerously fast.' },
     ],
-    relatedServices: ['battery-jump-start', 'car-towing-recovery'],
+    relatedServices: ['battery-jump-start', 'car-towing'],
     relatedAreas: ['al-barsha', 'mirdif', 'jlt'],
     waContext: { service: 'a battery jump start', issue: 'Car won’t start' },
     metaDescription:
@@ -173,7 +173,7 @@ export const GUIDES: readonly GuideItem[] = [
       { type: 'p', text: 'Ask for the total price, including any extras, before the car goes on the deck. Confirm where it is going and how you will pay. If the answer is vague, ask again.' },
       { type: 'ul', items: ['Exact pickup point and destination', 'Make, model and whether it rolls', 'Parking level or highway position', 'The total price, agreed before loading'] },
     ],
-    relatedServices: ['car-towing-recovery', 'roadside-assistance', 'garage-workshop'],
+    relatedServices: ['car-towing', 'roadside-assistance', 'garage-services'],
     relatedAreas: ['business-bay', 'deira', 'jvc'],
     metaDescription:
       'What decides the cost of car towing in Dubai: distance, vehicle, access and the job itself, plus the one question to ask before your car is loaded.',
@@ -203,7 +203,7 @@ export const GUIDES: readonly GuideItem[] = [
       { type: 'h2', id: 'move', text: 'Arranging the recovery' },
       { type: 'p', text: 'Ask your insurer where the car should go before calling recovery. Then tell the recovery service which wheels are damaged, whether the police report has been issued, and the destination.' },
     ],
-    relatedServices: ['car-towing-recovery', 'roadside-assistance'],
+    relatedServices: ['accident-recovery', 'car-towing', 'roadside-assistance'],
     relatedAreas: ['sheikh-zayed-road', 'deira', 'business-bay'],
     waContext: { service: 'accident recovery' },
     metaDescription:
@@ -232,7 +232,7 @@ export const GUIDES: readonly GuideItem[] = [
       { type: 'p', text: 'No spare, no usable sealant, or a run-flat driven too far: the car can be taken to a tyre shop. Tell the recovery service which tyre is damaged and where you would like the car taken.' },
       { type: 'dont', title: 'Don’t', items: ['Drive on a flat tyre to reach a shop', 'Jack the car up on soft sand or a slope', 'Change a wheel on the traffic side of a live road'] },
     ],
-    relatedServices: ['flat-tyre-help', 'car-towing-recovery'],
+    relatedServices: ['flat-tyre', 'car-towing'],
     relatedAreas: ['jvc', 'al-barsha', 'mirdif'],
     waContext: { service: 'help with a flat tyre', issue: 'Flat tyre, no spare' },
     metaDescription:

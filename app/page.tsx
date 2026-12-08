@@ -1,159 +1,294 @@
 import Link from 'next/link';
-import { FinalCta } from '@/components/cta/FinalCta';
-import { GuideRow } from '@/components/guide/GuideCard';
-import { DispatchHelper } from '@/components/home/DispatchHelper';
-import { Hero } from '@/components/home/Hero';
-import { HowItWorks } from '@/components/home/HowItWorks';
-import { JobsCarousel } from '@/components/home/JobsCarousel';
-import { ServiceIndex } from '@/components/home/ServiceIndex';
-import { TrustStrip } from '@/components/home/TrustStrip';
-import { ZoneFilter } from '@/components/home/ZoneFilter';
+import { BlogCard } from '@/components/blog/BlogCard';
+import { HomeHero } from '@/components/home/HomeHero';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { AccentPhoto, AreaChip, CtaBand, IconTile, Section, SectionHeading, ServiceCard } from '@/components/ui/Blocks';
+import { ContactRows } from '@/components/ui/ContactRows';
+import { CallButton, CtaPair } from '@/components/ui/CtaButtons';
 import { Faq } from '@/components/ui/Faq';
-import { Icon } from '@/components/ui/Icon';
+import { Icon, type IconName } from '@/components/ui/Icon';
+import { MapFacade } from '@/components/ui/MapFacade';
+import { AREAS, ALL_DUBAI } from '@/lib/catalog';
+import { allowed } from '@/lib/claims';
 import { homeFaqs } from '@/lib/faqs';
-import { imgAttrs } from '@/lib/img';
 import { GUIDES } from '@/lib/guides';
-import { JOB_PHOTOS } from '@/lib/jobs';
+import { PHOTOS } from '@/lib/images';
 import { buildGraph, faqNode, webPageNode } from '@/lib/schema';
-import { buildMetadata, homeTitle, PAGE_META } from '@/lib/seo';
+import { buildMetadata, PAGE_META } from '@/lib/seo';
 import { SERVICE_ITEMS } from '@/lib/services';
-import { site } from '@/lib/site';
 
-export const metadata = buildMetadata({
-  title: homeTitle(),
-  description: PAGE_META.home.description,
-  path: '/',
-  ogImagePath: '/opengraph-image',
-});
+export const metadata = buildMetadata({ ...PAGE_META.home, path: '/' });
 
-const PREVIEW_GUIDES = ['sheikh-zayed-road-breakdown-what-to-do', 'basement-car-park-breakdown', 'dead-battery-dubai-heat'];
+interface Feature {
+  icon: IconName;
+  title: string;
+  body: string;
+}
+
+const TRUST: readonly Feature[] = [
+  { icon: 'clock', title: 'Open day and night', body: 'Calls and WhatsApp answered at any hour' },
+  { icon: 'map', title: 'All of Dubai', body: 'Old town, new districts and every highway' },
+  { icon: 'car', title: 'Most vehicle types', body: 'Saloons, SUVs, vans, low cars and bikes' },
+  { icon: 'chat', title: 'Straight answers', body: 'You hear the plan before the truck leaves' },
+];
+
+const VEHICLES: readonly { icon: IconName; label: string }[] = [
+  { icon: 'car', label: 'Saloons' },
+  { icon: 'suv', label: 'SUVs & 4x4s' },
+  { icon: 'low', label: 'Sports cars' },
+  { icon: 'van', label: 'Vans & pickups' },
+  { icon: 'bike', label: 'Motorcycles' },
+  { icon: 'bolt', label: 'EVs & hybrids' },
+];
+
+const OPTIONS: readonly Feature[] = [
+  { icon: 'flatbed', title: 'Flatbed or tow: which one?', body: 'A flatbed carries the whole car. It is the safe choice for automatics, 4x4s and electric cars.' },
+  { icon: 'wrench', title: 'Fix it where it stands', body: 'Flat batteries, punctures and empty tanks can often be sorted at the roadside, with no tow needed.' },
+  { icon: 'parking', title: 'Basements and car parks', body: 'Send the height limit from the ramp sign and we check the truck fits before it sets off.' },
+  { icon: 'route', title: 'Planned transfers', body: 'Cars going to a buyer, body shop or storage can be booked ahead at a time that suits you.' },
+];
+
+const WHY: readonly Feature[] = [
+  { icon: 'chat', title: 'One conversation, one plan', body: 'Tell dispatch what happened and you hear exactly what will be sent and where the car will go.' },
+  { icon: 'shield', title: 'Careful loading', body: 'Wheel straps, a gentle ramp angle and a driver who takes the time to do it properly.' },
+  { icon: 'pin', title: 'Your choice of destination', body: 'Home, a dealer, your own workshop or storage. We take the car where you decide.' },
+  { icon: 'clock', title: 'No closing time', body: 'Breakdowns do not keep office hours, and neither do we. Weekends and holidays included.' },
+];
+
+const STEPS: readonly Feature[] = [
+  { icon: 'phone', title: 'Call or message', body: 'Phone or WhatsApp us. A map pin, the car model and a quick description are all we need to start.' },
+  { icon: 'truck', title: 'We send help', body: 'Dispatch picks the right truck or roadside kit for the job and sends the nearest one available.' },
+  { icon: 'check-circle', title: 'Sorted on the spot or delivered', body: 'We fix the problem where the car stands, or load it and deliver it to the address you chose.' },
+];
+
+const HANDLING: readonly Feature[] = [
+  { icon: 'low', title: 'Low and lowered cars', body: 'Tell us the model and ride height. We plan the approach so splitters, sills and exhausts clear the deck.' },
+  { icon: 'bolt', title: 'Electric and hybrid cars', body: 'EVs travel with every wheel on the deck, so the motor never turns while the car is moving.' },
+  { icon: 'bike', title: 'Motorcycles and scooters', body: 'Bikes ride upright with soft straps on the frame, never laid on their side.' },
+];
 
 export default function HomePage() {
-  const faqs = homeFaqs();
-  const graph = buildGraph(SERVICE_ITEMS, [
-    webPageNode('/', `${homeTitle()} | ${site.name}`, PAGE_META.home.description, false),
-    faqNode('/', faqs),
-  ]);
+  const faqs = allowed(homeFaqs());
+  const graph = buildGraph(SERVICE_ITEMS, [webPageNode('/', PAGE_META.home.title, PAGE_META.home.description, false), faqNode('/', faqs)]);
 
   return (
     <>
       <JsonLd data={graph} />
-      <Hero />
+      <HomeHero />
 
-      <section id="dispatch" aria-labelledby="dispatch-h" className="bg-ink py-[clamp(48px,6vw,96px)] text-concrete">
-        <div className="container-site">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-[720px]">
-              <p className="label mb-3.5 text-signal">Dispatch helper</p>
-              <h2 id="dispatch-h" className="h2 m-0">
-                Tell us what happened.
-                <br />
-                We’ll handle the rest.
-              </h2>
-            </div>
-            <p className="m-0 max-w-[380px] text-base text-fog">
-              A few taps write your WhatsApp message for you. Nothing is sent until you press send, and you can call at any
-              point.
+      <Section className="py-16 lg:py-20" labelledBy="intro-h">
+        <h2 id="intro-h" className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          A car towing service in Dubai that answers at any hour
+        </h2>
+        <p className="mt-5 max-w-4xl text-lg leading-relaxed text-zinc-600">
+          Fast Car Recovery moves cars that cannot move themselves and gets stranded drivers going again. From a dead
+          battery in a Deira car park to a damaged SUV on Sheikh Zayed Road, we listen first, explain what we will send,
+          and then send it. Ten services cover nearly every way a journey can stop, and our trucks travel to all of Dubai.
+        </p>
+      </Section>
+
+      <section className="border-y border-zinc-200 bg-zinc-50" aria-label="Why drivers call us">
+        <ul className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+          {TRUST.map((item) => (
+            <li key={item.title} className="flex items-center gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-tint text-brand">
+                <Icon name={item.icon} size={22} />
+              </span>
+              <div>
+                <p className="text-sm font-bold text-ink">{item.title}</p>
+                <p className="text-xs text-zinc-600">{item.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Section labelledBy="about-h">
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+          <div className="min-w-0">
+            <SectionHeading
+              id="about-h"
+              eyebrow="Who we are"
+              title="A Dubai recovery team that keeps things simple"
+              className="max-w-none"
+            />
+            <p className="mt-5 text-lg leading-relaxed text-zinc-600">
+              We are a small recovery business that works across the city, not from a shop front. When you contact us, you
+              speak to the people who plan the job, so the advice you get is about your car and where it is.
             </p>
+            <p className="mt-4 leading-relaxed text-zinc-600">
+              Some days that means a battery boost outside a villa in Mirdif; other nights it means carrying a low sports car
+              out of a tower basement in Business Bay. Either way, the aim is the same: a calm job, done with care.
+            </p>
+            <h3 className="mt-6 text-lg font-bold text-ink">Vehicles we assist</h3>
+            <ul aria-label="Vehicle types" className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {VEHICLES.map((v) => (
+                <li key={v.label} className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl bg-sky-2 px-3 py-4 text-center">
+                  <Icon name={v.icon} size={28} className="text-navy-ink" />
+                  <span className="text-sm font-bold text-navy-ink">{v.label}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-            <DispatchHelper phoneDisplay={site.phone.display} motorbikes={site.vehicles.motorbikes.value} />
+          <AccentPhoto photo={PHOTOS.rangeRoverNight} sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
-      </section>
+      </Section>
 
-        <TrustStrip />
-
-      <section aria-labelledby="services-h" className="bg-white py-[clamp(56px,7vw,112px)]">
-        <div className="container-site">
-          <p className="label mb-3.5 text-muted">Services</p>
-          <h2 id="services-h" className="h2 m-0 mb-8">
-            Seven jobs.
-            <br />
-            One number.
-          </h2>
-          <ServiceIndex
-            items={SERVICE_ITEMS.map((s) => ({
-              slug: s.slug,
-              name: s.name,
-              summary: s.summary,
-              photo: { attrs: imgAttrs(s.photo, { sizes: '(min-width: 1024px) 480px, 1px', alt: '' }), caption: s.photo.caption },
-            }))}
-          />
-          <Link href="/services" className="mt-6 inline-flex min-h-12 items-center gap-2 font-bold text-ink">
-            Compare all services
-            <Icon name="arrow" size={18} />
-          </Link>
-        </div>
-      </section>
-
-      <section aria-labelledby="jobs-h" className="bg-ink py-[clamp(56px,7vw,104px)] text-concrete">
-        <div className="container-site mb-8 flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <p className="label mb-3.5 text-signal">From the deck</p>
-            <h2 id="jobs-h" className="h2 m-0">
-              Our truck. Our jobs.
-              <br />
-              No stock photos.
-            </h2>
-          </div>
-          <p className="m-0 max-w-[360px] text-[15px] text-fog">
-            Every photo here is a recovery we did in Dubai. Customer number plates are blurred.
-          </p>
-        </div>
-        <JobsCarousel
-          photos={JOB_PHOTOS.map((p) => ({
-            attrs: imgAttrs(p, { sizes: '(min-width:1024px) 300px, 72vw' }),
-            caption: p.caption,
-          }))}
+      <Section id="services" labelledBy="services-h">
+        <SectionHeading
+          id="services-h"
+          eyebrow="What we do"
+          title="Ten ways we get you moving again"
+          lead="Pick the problem that matches yours. Each service page explains what happens next and what to tell us."
         />
-      </section>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICE_ITEMS.map((service, index) => (
+            <ServiceCard
+              key={service.slug}
+              href={`/services/${service.slug}`}
+              icon={service.icon}
+              title={service.name}
+              summary={service.summary}
+              featured={index === 0}
+            />
+          ))}
+        </div>
+        <div className="mt-12">
+          <h3 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Choosing the right kind of help</h3>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {OPTIONS.map((o) => (
+              <article key={o.title} className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5">
+                <IconTile name={o.icon} size="sm" />
+                <h4 className="mt-4 text-base leading-snug font-bold text-ink">{o.title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-600">{o.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </Section>
 
-        <HowItWorks />
-
-      <section aria-labelledby="areas-h" className="border-t border-line bg-white py-[clamp(56px,7vw,104px)]">
-        <div className="container-site">
-          <p className="label mb-3.5 text-muted">Coverage</p>
-          <h2 id="areas-h" className="h2 m-0 mb-5">
-            All of Dubai.
-            <br />
-            One dispatch line.
+      <Section id="why" tone="zinc" labelledBy="why-h" inner="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <span className="inline-flex items-center gap-2 rounded-full bg-brand-tint px-3.5 py-1.5 text-sm font-semibold text-brand-dark">
+            <Icon name="shield" size={16} />
+            How we work
+          </span>
+          <h2 id="why-h" className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            Why drivers in Dubai keep our number saved
           </h2>
-          <p className="m-0 mb-8 max-w-[560px] text-base text-muted">
-            We come to you anywhere in Dubai. These are the areas we’re called to most; pick one for local pickup tips, or
-            just call.
+          <p className="mt-4 text-lg leading-relaxed text-zinc-600">
+            Nobody plans a breakdown. What helps is a clear voice on the phone and a driver who treats the car as if it were
+            their own.
           </p>
-            <ZoneFilter />
-          <Link href="/areas" className="mt-6 inline-flex min-h-12 items-center gap-2 font-bold text-ink">
-            Coverage across Dubai
-            <Icon name="arrow" size={18} />
+          <CallButton placement="why" className="mt-7" />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {WHY.map((w) => (
+            <div key={w.title} className="rounded-2xl border border-zinc-200 bg-white p-6 transition-shadow hover:shadow-md">
+              <IconTile name={w.icon} />
+              <h3 className="mt-4 text-lg font-bold text-ink">{w.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-600">{w.body}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="coverage" labelledBy="coverage-h" inner="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
+        <AccentPhoto photo={PHOTOS.stockSzr} sizes="(min-width: 1024px) 45vw, 100vw" className="order-last lg:order-first" />
+        <div>
+          <h2 id="coverage-h" className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            Wherever you stop in Dubai, we can reach you
+          </h2>
+          <p className="mt-4 text-lg text-zinc-600">
+            From the old lanes of Bur Dubai and Deira to the towers of the Marina and the quiet villa streets of Mirdif, we
+            work the whole city. That includes the main highways: Sheikh Zayed Road (E11), Al Khail Road (E44) and Mohammed
+            Bin Zayed Road (E311). These are some of the areas we serve most often:
+          </p>
+          <ul className="mt-7 flex flex-wrap gap-2.5">
+            <li>
+              <AreaChip href={ALL_DUBAI.href} label="All of Dubai" />
+            </li>
+            {AREAS.map((a) => (
+              <li key={a.slug}>
+                <AreaChip href={`/locations/${a.slug}`} label={a.name} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      <Section tone="zinc" labelledBy="steps-h">
+        <SectionHeading id="steps-h" eyebrow="Three steps" title="From the first message to the drop-off" />
+        <ol className="mt-12 grid gap-6 md:grid-cols-3">
+          {STEPS.map((step, index) => (
+            <li key={step.title} className="relative overflow-hidden rounded-2xl border border-zinc-200 bg-white p-7 shadow-sm">
+              <span aria-hidden="true" className="absolute top-2 -right-2 text-7xl font-black text-brand/10">
+                {index + 1}
+              </span>
+              <IconTile name={step.icon} solid />
+              <h3 className="mt-5 text-xl font-bold text-ink">{step.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-zinc-600">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* Testimonials render only once real, consented reviews exist in the data. None yet. */}
+
+      <Section id="vehicle-handling" labelledBy="handling-h">
+        <SectionHeading
+          id="handling-h"
+          eyebrow="Special care"
+          title="Vehicles that need a lighter touch"
+          lead="Some cars need more planning than others. Tell us what you drive and we prepare before we arrive."
+        />
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {HANDLING.map((h) => (
+            <article key={h.title} className="rounded-2xl border border-zinc-200 bg-white p-7 shadow-sm">
+              <IconTile name={h.icon} />
+              <h3 className="mt-5 text-lg font-bold text-ink">{h.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-zinc-600">{h.body}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="contact" tone="zinc" labelledBy="contact-h">
+        <SectionHeading id="contact-h" eyebrow="Get in touch" title="Talk to dispatch whenever you need us" />
+        <div className="mt-10 grid gap-8 lg:grid-cols-2">
+          <div className="flex flex-col gap-6">
+            <ContactRows />
+            <CtaPair placement="home-contact" />
+          </div>
+          <MapFacade query="Dubai" title="We cover the whole of Dubai" note="No office to visit. Our trucks come to wherever your car is." />
+        </div>
+      </Section>
+
+      <Section labelledBy="faq-h" inner="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading id="faq-h" eyebrow="Questions" title="Things drivers often ask us" center className="max-w-none" />
+        <Faq items={faqs} className="mt-10" />
+      </Section>
+
+      <Section tone="zinc" labelledBy="blog-h">
+        <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+          <SectionHeading id="blog-h" eyebrow="Driver guides" title="Read before you need us" />
+          <Link href="/blog" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand hover:underline">
+            All guides
+            <Icon name="arrow" size={16} />
           </Link>
         </div>
-      </section>
-
-      <section className="container-site py-[clamp(56px,7vw,104px)]">
-        <div className="flex flex-wrap gap-[clamp(32px,5vw,72px)]">
-          <div className="min-w-0 flex-[1_1_560px]">
-            <h2 className="h2 m-0 mb-6 text-[clamp(30px,3.4vw,46px)]">Straight answers</h2>
-            <Faq items={faqs} />
-          </div>
-          <div className="min-w-0 flex-[1_1_380px]">
-            <h2 className="h2 m-0 mb-6 text-[clamp(30px,3.4vw,46px)]">Driver guides</h2>
-            <div className="flex flex-col gap-4">
-              {PREVIEW_GUIDES.map((slug) => GUIDES.find((g) => g.slug === slug))
-                .filter((g) => g !== undefined)
-                .map((guide) => (
-                  <GuideRow key={guide.slug} guide={guide} />
-                ))}
-            </div>
-            <Link href="/guides" className="mt-5 inline-flex min-h-12 items-center gap-2 font-bold text-ink">
-              All guides
-              <Icon name="arrow" size={18} />
-            </Link>
-          </div>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {GUIDES.slice(0, 3).map((g) => (
+            <BlogCard key={g.slug} guide={g} />
+          ))}
         </div>
-      </section>
+      </Section>
 
-        <FinalCta />
+      <CtaBand
+        title="Stuck right now? Let’s get you moving."
+        lead="Call or send a WhatsApp with your location. Dispatch is awake, whatever the time."
+        footnote="Towing, recovery and roadside help across Dubai."
+      />
     </>
   );
 }

@@ -14,10 +14,18 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   async redirects() {
+    // Permanent (308) redirects from the previous URL scheme. Each one goes
+    // straight to its final URL, so there are no chains.
     return [
-      { source: '/services/flatbed-towing', destination: '/services/car-towing-recovery', permanent: true },
-      { source: '/services/accident-recovery', destination: '/services/roadside-assistance', permanent: true },
-      { source: '/services/sports-low-car-recovery', destination: '/services/car-towing-recovery', permanent: true },
+      { source: '/areas', destination: '/locations', permanent: true },
+      { source: '/areas/:slug', destination: '/locations/:slug', permanent: true },
+      { source: '/guides', destination: '/blog', permanent: true },
+      { source: '/guides/:slug', destination: '/blog/:slug', permanent: true },
+      { source: '/services/car-towing-recovery', destination: '/services/car-towing', permanent: true },
+      { source: '/services/flat-tyre-help', destination: '/services/flat-tyre', permanent: true },
+      { source: '/services/garage-workshop', destination: '/services/garage-services', permanent: true },
+      { source: '/services/flatbed-towing', destination: '/services/flatbed-recovery', permanent: true },
+      { source: '/services/sports-low-car-recovery', destination: '/services/car-towing', permanent: true },
     ];
   },
   async headers() {

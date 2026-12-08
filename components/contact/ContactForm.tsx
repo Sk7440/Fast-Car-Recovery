@@ -1,117 +1,133 @@
 'use client';
 
 import { useId, useState, type FormEvent } from 'react';
-import { track } from '@/lib/analytics';
-import { whatsappHref } from '@/lib/contact';
 import { Icon } from '@/components/ui/Icon';
+import { track } from '@/lib/analytics';
+import { SERVICES } from '@/lib/catalog';
+import { whatsappHref } from '@/lib/contact';
 
 const MAX = 500;
+const FIELD =
+  'mt-2 w-full min-h-12 rounded-xl border border-zinc-300 bg-white px-4 py-3 text-[15px] text-ink placeholder:text-zinc-500 focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none';
+const LABEL = 'block text-sm font-semibold text-ink';
 
-const input =
-  'w-full min-h-[54px] rounded-[6px] border-[1.5px] border-[#8C8676] bg-white px-3.5 text-base text-ink';
+const trimTo = (value: string): string => value.trim().slice(0, MAX);
 
 /**
- * "Send the details": opens WhatsApp with the fields URL-encoded. Nothing is
- * stored or sent anywhere else. Works as a plain GET to wa.me without JS.
+ * WhatsApp request form. On submit it opens WhatsApp with every field
+ * URL-encoded into the message. Nothing is stored or sent anywhere else.
  */
-export function ContactForm({ phoneDisplay, telHref }: { phoneDisplay: string; telHref: string }) {
+export function ContactForm() {
   const ids = useId();
-  const [where, setWhere] = useState('');
-  const [to, setTo] = useState('');
-  const [vehicle, setVehicle] = useState('');
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [location, setLocation] = useState('');
+  const [service, setService] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!where.trim()) {
-      setError('Tell us where the car is so we can send the right truck.');
-      document.getElementById(`${ids}-where`)?.focus();
+    if (!location.trim()) {
+      setError('Please tell us where the car is, so we can send the right help.');
+      document.getElementById(`${ids}-location`)?.focus();
       return;
     }
     setError('');
+    const chosen = SERVICES.find((s) => s.slug === service);
     const href = whatsappHref({
-      location: where.slice(0, MAX),
-      vehicle: vehicle.slice(0, MAX),
-      extra: [to.trim() && `Going to: ${to.trim().slice(0, MAX)}`, message.trim() && `What happened: ${message.trim().slice(0, MAX)}`],
+      service: chosen?.waPhrase,
+      location: trimTo(location),
+      extra: [
+        name.trim() && `Name: ${trimTo(name)}`,
+        phone.trim() && `Call-back number: ${trimTo(phone)}`,
+        message.trim() && `Details: ${trimTo(message)}`,
+      ].filter((line): line is string => Boolean(line)),
     });
-    track({ event: 'whatsapp_click', placement: 'contact_form' });
+    track({ event: 'form_submit', placement: 'contact-form' });
     window.open(href, '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <form aria-labelledby="form-h" noValidate onSubmit={onSubmit} className="min-w-0 flex-[1_1_520px]">
-      <h2 id="form-h" className="h2 m-0 mb-2 text-[clamp(30px,3.4vw,46px)]">
-        Send the details
+    <form aria-labelledby={`${ids}-h`} noValidate onSubmit={onSubmit} className="min-w-0 rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8">
+      <h2 id={`${ids}-h`} className="text-2xl font-extrabold tracking-tight text-ink">
+        Send a request on WhatsApp
       </h2>
-      <p className="m-0 mb-7 text-base text-muted">We’ll open WhatsApp with this filled in. Only the first field is required.</p>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-[18px]">
-        <div className="col-span-full">
-          <label htmlFor={`${ids}-where`} className="mb-2 block font-bold">
-            Where is the car now? <span className="text-error" aria-hidden="true">*</span>
+      <p className="mt-2 text-[15px] text-zinc-600">Fill in what you can. We open WhatsApp with your message ready to send.</p>
+      <div className="mt-6 space-y-5">
+        <div>
+          <label htmlFor={`${ids}-name`} className={LABEL}>
+            Your name
+          </label>
+          <input id={`${ids}-name`} type="text" autoComplete="name" maxLength={MAX} value={name} onChange={(e) => setName(e.target.value)} className={FIELD} />
+        </div>
+        <div>
+          <label htmlFor={`${ids}-phone`} className={LABEL}>
+            Phone number
+          </label>
+          <input id={`${ids}-phone`} type="tel" autoComplete="tel" inputMode="tel" maxLength={40} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="05x xxx xxxx" className={FIELD} />
+        </div>
+        <div>
+          <label htmlFor={`${ids}-location`} className={LABEL}>
+            Where is the car? <span aria-hidden="true" className="text-brand">*</span>
             <span className="sr-only"> (required)</span>
           </label>
           <input
-            id={`${ids}-where`}
-            name="where"
+            id={`${ids}-location`}
             type="text"
             required
             maxLength={MAX}
-            value={where}
-            onChange={(e) => setWhere(e.target.value)}
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
             aria-invalid={error ? true : undefined}
-            aria-describedby={error ? `${ids}-where-err` : undefined}
-            placeholder="e.g. JLT Cluster D, basement B1"
-            className={`${input} ${error ? 'border-error' : 'border-ink'}`}
+            aria-describedby={`${ids}-location-err`}
+            placeholder="Area, street or landmark, e.g. JLT Cluster D, level B1"
+            className={`${FIELD} ${error ? 'border-brand' : ''}`}
           />
-          <p id={`${ids}-where-err`} role="alert" className="mt-1.5 mb-0 flex min-h-5 items-center gap-1.5 text-sm font-semibold text-error">
-            {error && (
+          <p id={`${ids}-location-err`} role="alert" className="mt-1.5 flex min-h-5 items-center gap-1.5 text-sm font-semibold text-brand-dark">
+            {error ? (
               <>
                 <Icon name="warning" size={16} />
                 {error}
               </>
-            )}
+            ) : null}
           </p>
         </div>
         <div>
-          <label htmlFor={`${ids}-to`} className="mb-2 block font-bold">
-            Where should it go?
+          <label htmlFor={`${ids}-service`} className={LABEL}>
+            What do you need?
           </label>
-          <input id={`${ids}-to`} name="to" type="text" maxLength={MAX} value={to} onChange={(e) => setTo(e.target.value)} placeholder="Home, a garage, the dealer…" className={input} />
+          <select id={`${ids}-service`} value={service} onChange={(e) => setService(e.target.value)} className={FIELD}>
+            <option value="">Not sure yet</option>
+            {SERVICES.map((s) => (
+              <option key={s.slug} value={s.slug}>
+                {s.name}
+              </option>
+            ))}
+          </select>
         </div>
         <div>
-          <label htmlFor={`${ids}-veh`} className="mb-2 block font-bold">
-            Vehicle
-          </label>
-          <input id={`${ids}-veh`} name="vehicle" type="text" maxLength={MAX} value={vehicle} onChange={(e) => setVehicle(e.target.value)} placeholder="e.g. Toyota Land Cruiser" className={input} />
-        </div>
-        <div className="col-span-full">
-          <label htmlFor={`${ids}-msg`} className="mb-2 block font-bold">
-            What happened?
+          <label htmlFor={`${ids}-message`} className={LABEL}>
+            Anything else?
           </label>
           <textarea
-            id={`${ids}-msg`}
-            name="message"
+            id={`${ids}-message`}
             rows={4}
             maxLength={MAX}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="It won’t start, there’s a warning light…"
-            className={`${input} resize-y py-3.5 leading-normal`}
+            placeholder="Car model, what happened, where it should go"
+            className={`${FIELD} resize-y`}
           />
         </div>
-      </div>
-      <div className="mt-5 flex flex-wrap items-center gap-3">
-        <button type="submit" className="btn btn-wa min-h-[58px] cursor-pointer border-0 px-[26px] text-[17px]">
-          <Icon name="whatsapp" />
-          Continue in WhatsApp
+        <button
+          type="submit"
+          className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-wa px-6 py-3.5 text-base font-semibold text-white transition-all hover:bg-wa-dark hover:shadow-md active:translate-y-px"
+        >
+          <Icon name="whatsapp" size={18} />
+          Open WhatsApp with my request
         </button>
-        <span className="text-sm text-muted">
-          Or call{' '}
-          <a href={telHref} data-track="call" data-placement="contact_form" className="inline-flex min-h-12 items-center font-bold text-ink">
-            {phoneDisplay}
-          </a>
-        </span>
+        <p className="text-center text-xs text-zinc-600">Opens WhatsApp. Nothing is saved on this website.</p>
       </div>
     </form>
   );

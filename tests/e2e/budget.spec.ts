@@ -6,7 +6,7 @@ const BUDGET_KB = 150;
 
 /**
  * First-load JS per route: every <script src> in the server HTML, gzipped.
- * GSAP and Motion's feature bundle load later and must not appear here.
+ * No animation library may ship in the first load.
  */
 test('first-load JavaScript stays within 150 KB gzipped on every template', async ({ request }) => {
   test.skip(test.info().project.name !== 'desktop-1440', 'one run is enough');

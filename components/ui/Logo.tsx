@@ -13,12 +13,12 @@ export function Logo({ tone = 'light', imageClassName = 'h-10', className = '' }
   const { width, height } = site.brand.logoSize;
   const src = tone === 'dark' ? site.brand.logoOnDark : site.brand.logo;
   return (
-    <Link href="/" className={`inline-flex min-h-12 items-center ${className}`}>
+    <Link href="/" aria-label={`${site.name} home`} className={`inline-flex min-h-11 items-center ${className}`}>
       {/* SVG: nothing to optimise, so a plain img avoids shipping the image component. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
-        alt={`${site.name} — home`}
+        alt={site.name}
         width={width}
         height={height}
         decoding="async"

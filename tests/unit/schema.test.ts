@@ -37,15 +37,17 @@ describe('business node', () => {
     ]);
   });
 
-  test('omits unconfirmed hours and the address of a service-area business', () => {
-    expect(business.openingHoursSpecification).toBeUndefined();
+  test('emits confirmed 24/7 hours and never an address for a service-area business', () => {
+    expect(business.openingHoursSpecification).toEqual([
+      expect.objectContaining({ opens: '00:00', closes: '23:59' }),
+    ]);
     expect(business.address).toBeUndefined();
   });
 
-  test('lists all 7 services by @id in its offer catalogue', () => {
+  test('lists all 10 services by @id in its offer catalogue', () => {
     const catalog = asNode(business.hasOfferCatalog);
     const items = catalog.itemListElement as Node[];
-    expect(items).toHaveLength(7);
+    expect(items).toHaveLength(10);
     expect(items.map((o) => asNode(o.itemOffered)['@id'])).toEqual(SERVICE_ITEMS.map((s) => ids.service(s.slug)));
   });
 
@@ -110,7 +112,7 @@ describe('area services', () => {
   test('one Service per service, served in "{Area}, Dubai" contained in Dubai', () => {
     const area = AREA_ITEMS.find((a) => a.slug === 'business-bay')!;
     const nodes = areaServiceNodes(area, SERVICE_ITEMS) as unknown as Node[];
-    expect(nodes).toHaveLength(7);
+    expect(nodes).toHaveLength(10);
     expect(nodes[0].areaServed).toEqual({
       '@type': 'Place',
       name: 'Business Bay, Dubai',
@@ -138,10 +140,9 @@ describe('serializeJsonLd', () => {
 });
 
 describe('titles', () => {
-  test('area titles drop ", Dubai" only when too long', () => {
-    expect(areaTitle('JLT')).toBe('Car Recovery in JLT, Dubai');
-    expect(areaTitle('Dubai Silicon Oasis')).toBe('Car Recovery in Dubai Silicon Oasis, Dubai');
-    expect(areaTitle('A Hypothetical Very Long District Name')).toBe('Car Recovery in A Hypothetical Very Long District Name');
+  test('area titles drop "Recovery" from the tail only when too long', () => {
+    expect(areaTitle('JLT')).toBe('Car Towing JLT | 24/7 Recovery');
+    expect(areaTitle('Dubai Silicon Oasis')).toBe('Car Towing Dubai Silicon Oasis | 24/7');
   });
 
   test('canonicals are absolute with no trailing slash', () => {

@@ -1,44 +1,54 @@
 /**
  * Lean lookup tables shared by server and client code.
  *
- * Client components (MobileCallBar, header links, Dispatch Helper) import only
- * this file, so it must stay small: names, slugs and WhatsApp phrases. Full page
- * content lives in lib/services.ts, lib/areas.ts and lib/guides.ts.
+ * Client components (header menus, the mobile call bar, the WhatsApp form)
+ * import only this file, so it stays small: names, slugs and WhatsApp
+ * phrases. Full page content lives in lib/services.ts, lib/areas.ts and
+ * lib/guides.ts.
  */
 
 export const SERVICE_SLUGS = [
-  'car-towing-recovery',
+  'car-towing',
+  'flatbed-recovery',
+  'accident-recovery',
+  'motorcycle-recovery',
   'roadside-assistance',
   'battery-jump-start',
-  'flat-tyre-help',
+  'flat-tyre',
   'fuel-delivery',
   'car-lockout',
-  'garage-workshop',
+  'garage-services',
 ] as const;
 export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
+
+export type ServiceIcon = 'truck' | 'flatbed' | 'crash' | 'bike' | 'wrench' | 'bolt' | 'tyre' | 'fuel' | 'key' | 'garage';
 
 export interface ServiceRef {
   slug: ServiceSlug;
   name: string;
+  icon: ServiceIcon;
   /** Completes "I need … in {place}." */
   waPhrase: string;
 }
 
 export const SERVICES: readonly ServiceRef[] = [
-  { slug: 'car-towing-recovery', name: 'Car Towing & Recovery', waPhrase: 'car towing and recovery' },
-  { slug: 'roadside-assistance', name: 'Roadside Assistance', waPhrase: 'roadside assistance' },
-  { slug: 'battery-jump-start', name: 'Battery Jump Start', waPhrase: 'a battery jump start' },
-  { slug: 'flat-tyre-help', name: 'Flat Tyre Change', waPhrase: 'a flat tyre change' },
-  { slug: 'fuel-delivery', name: 'Fuel Delivery', waPhrase: 'fuel delivery' },
-  { slug: 'car-lockout', name: 'Car Lockout Service', waPhrase: 'car lockout service' },
-  { slug: 'garage-workshop', name: 'Garage & Workshop', waPhrase: 'garage and workshop service' },
+  { slug: 'car-towing', name: 'Car Towing & Recovery', icon: 'truck', waPhrase: 'car towing and recovery' },
+  { slug: 'flatbed-recovery', name: 'Flatbed Recovery', icon: 'flatbed', waPhrase: 'a flatbed recovery truck' },
+  { slug: 'accident-recovery', name: 'Accident Recovery', icon: 'crash', waPhrase: 'accident recovery' },
+  { slug: 'motorcycle-recovery', name: 'Motorcycle Recovery', icon: 'bike', waPhrase: 'motorcycle recovery' },
+  { slug: 'roadside-assistance', name: 'Roadside Assistance', icon: 'wrench', waPhrase: 'roadside assistance' },
+  { slug: 'battery-jump-start', name: 'Battery Jump Start', icon: 'bolt', waPhrase: 'a battery jump start' },
+  { slug: 'flat-tyre', name: 'Flat Tyre Change', icon: 'tyre', waPhrase: 'a flat tyre change' },
+  { slug: 'fuel-delivery', name: 'Fuel Delivery', icon: 'fuel', waPhrase: 'fuel delivery' },
+  { slug: 'car-lockout', name: 'Car Lockout Service', icon: 'key', waPhrase: 'help with a car lockout' },
+  { slug: 'garage-services', name: 'Garage & Workshop', icon: 'garage', waPhrase: 'garage and workshop help' },
 ];
 
 export const ZONES = [
-  { key: 'old-dubai', label: 'Old Dubai & Deira', short: 'Old Dubai' },
-  { key: 'centre', label: 'Downtown & SZR', short: 'Centre' },
-  { key: 'new-dubai', label: 'New Dubai', short: 'New Dubai' },
-  { key: 'east-creek', label: 'East & Creek', short: 'East & Creek' },
+  { key: 'old-dubai', label: 'Old Dubai & Deira' },
+  { key: 'centre', label: 'Downtown & Sheikh Zayed Road' },
+  { key: 'new-dubai', label: 'New Dubai' },
+  { key: 'east-creek', label: 'East Dubai & the Creek' },
 ] as const;
 export type ZoneKey = (typeof ZONES)[number]['key'];
 
@@ -97,43 +107,23 @@ export const AREAS: readonly AreaRef[] = [
   { slug: 'dubai-silicon-oasis', name: 'Dubai Silicon Oasis', zone: 'east-creek' },
 ];
 
-export const findService = (slug: string): ServiceRef | undefined =>
-  SERVICES.find((s) => s.slug === slug);
+/** The "All Dubai areas" page sits beside the priority areas under /locations. */
+export const ALL_DUBAI = { slug: 'dubai', name: 'All Dubai Areas', href: '/locations/dubai' } as const;
+
+export const findService = (slug: string): ServiceRef | undefined => SERVICES.find((s) => s.slug === slug);
 
 export const findArea = (slug: string): AreaRef | undefined => AREAS.find((a) => a.slug === slug);
 
-/** The triage symptom map from the design: what you see → which service. */
-export const SYMPTOMS = [
-  { key: 'start', label: 'Won’t start or just clicks', short: 'Won’t start', service: 'battery-jump-start', icon: 'bolt' },
-  { key: 'warning', label: 'Warning light, smoke or overheating', short: 'Warning light', service: 'car-towing-recovery', icon: 'warning' },
-  { key: 'tyre', label: 'Flat or burst tyre', short: 'Flat tyre', service: 'flat-tyre-help', icon: 'tyre' },
-  { key: 'accident', label: 'I’ve had an accident', short: 'Accident', service: 'car-towing-recovery', icon: 'warning' },
-  { key: 'fuel', label: 'Ran out of fuel', short: 'Out of fuel', service: 'fuel-delivery', icon: 'fuel' },
-  { key: 'lockout', label: 'Keys locked inside', short: 'Locked out', service: 'car-lockout', icon: 'key' },
-  { key: 'low', label: 'It’s a low or sports car', short: 'Low car', service: 'car-towing-recovery', icon: 'low' },
-] as const satisfies ReadonlyArray<{
-  key: string;
+export interface NavLink {
+  href: string;
   label: string;
-  short: string;
-  service: ServiceSlug;
-  icon: 'bolt' | 'warning' | 'tyre' | 'fuel' | 'key' | 'low';
-}>;
-export type SymptomKey = (typeof SYMPTOMS)[number]['key'];
+}
 
-export const VEHICLE_TYPES = [
-  { key: 'sedan', label: 'Sedan / hatchback' },
-  { key: 'suv', label: 'SUV / 4x4' },
-  { key: 'sports', label: 'Sports / low car' },
-  { key: 'pickup', label: 'Pickup / van' },
-  { key: 'motorbike', label: 'Motorbike' },
-  { key: 'other', label: 'Other' },
-] as const;
-export type VehicleKey = (typeof VEHICLE_TYPES)[number]['key'];
+export const SERVICE_MENU: readonly NavLink[] = SERVICES.map((s) => ({ href: `/services/${s.slug}`, label: s.name }));
 
-export const NAV_ITEMS = [
-  { href: '/services', label: 'Services' },
-  { href: '/areas', label: 'Areas' },
-  { href: '/guides', label: 'Driver guides' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-] as const;
+export const AREA_MENU: readonly NavLink[] = [
+  { href: ALL_DUBAI.href, label: ALL_DUBAI.name },
+  ...AREAS.map((a) => ({ href: `/locations/${a.slug}`, label: a.name })),
+];
+
+export const VEHICLE_TYPES = ['Saloon or hatchback', 'SUV or 4x4', 'Sports or lowered car', 'Pickup or van', 'Motorcycle', 'Other'] as const;

@@ -5,9 +5,9 @@
       "startServerReadyPattern": "Ready",
       "url": [
         "http://localhost:3200/",
-        "http://localhost:3200/services/flatbed-towing",
-        "http://localhost:3200/areas/business-bay",
-        "http://localhost:3200/guides/sheikh-zayed-road-breakdown-what-to-do"
+        "http://localhost:3200/services/car-towing",
+        "http://localhost:3200/locations/business-bay",
+        "http://localhost:3200/blog/sheikh-zayed-road-breakdown-what-to-do"
       ],
       "numberOfRuns": 3,
       "settings": {

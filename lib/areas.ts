@@ -50,7 +50,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
     faqs: [
       { q: 'Can the recovery truck get into the lanes near Al Fahidi?', a: 'Some of the old lanes are too tight for a recovery truck. Dispatch will suggest the closest road it can reach and work out the rest with you.' },
       { q: 'Can you collect from a building car park in Bur Dubai?', a: 'Yes, when the entrance is tall enough for the truck. Send the height shown at the entrance.' },
-      { q: 'Can you take my car to a garage on the Deira side?', a: 'Yes. Give us the garage name when you call and we plan the crossing.' },
+      { q: 'Will you deliver my car to a workshop over in Deira?', a: 'Yes. Give us the garage name when you call and we plan the crossing.' },
     ],
   },
   'al-mankhool': {
@@ -239,7 +239,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
     faqs: [
       { q: 'Directions in JVC are confusing. What should I send?', a: 'Your district number, building name and a live location pin. That is usually enough.' },
       { q: 'Can you get into my building’s basement in JVC?', a: 'When the ramp height allows. Send a photo of the height sign.' },
-      { q: 'Can you take my car to a garage in Dubai Investments Park?', a: 'Yes. Tell us the garage and when it opens.' },
+      { q: 'Could my car go to a workshop in Dubai Investments Park?', a: 'Yes. Tell us the garage and when it opens.' },
     ],
   },
   'emirates-hills': {
@@ -261,7 +261,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   'dubai-hills': {
     intro:
-      'Dubai Hills mixes villa communities, apartment buildings and Dubai Hills Mall, between Al Khail Road and Umm Suqeim Street. Gated sections need security approval and the mall has large multi-level car parks. Tell us which part of the community you are in.',
+      'Dubai Hills mixes villa communities, apartment buildings and Dubai Hills Mall, between Al Khail Road and Umm Suqeim Street. Gated sections need security approval and the mall has large multi-level car parks. Say which cluster or building you are near.',
     anchors: ['Al Khail Road', 'Umm Suqeim Street', 'Dubai Hills Mall'],
     spots: ['Dubai Hills Mall', 'Villa cluster', 'Apartment building', 'Umm Suqeim Street', 'Somewhere else'],
     accessNotes: [
@@ -273,7 +273,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
     faqs: [
       { q: 'My car broke down in Dubai Hills Mall car park.', a: 'Send the zone, level and entrance. A flat battery can often be jumped right there.' },
       { q: 'Do I need to arrange access to my villa cluster?', a: 'If your cluster is gated, yes. Let security know a recovery truck is on its way.' },
-      { q: 'Can you take my car to a garage outside Dubai Hills?', a: 'Yes, to any garage in Dubai.' },
+      { q: 'Does my car have to stay near Dubai Hills?', a: 'No. We deliver it to any garage in Dubai.' },
     ],
   },
   mirdif: {
@@ -392,7 +392,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
     faqs: [
       { q: 'I’m on the E311 near Silicon Oasis.', a: 'Get behind the barrier, then send your direction and the last exit you passed.' },
       { q: 'Can you collect from an office car park in Silicon Oasis?', a: 'Yes, if the entrance height allows. Let building security know we are coming.' },
-      { q: 'Can you take my car to a garage in Ras Al Khor?', a: 'Yes, or anywhere else you choose.' },
+      { q: 'Do you deliver to workshops in Ras Al Khor?', a: 'Yes, or anywhere else you choose.' },
     ],
   },
 };
@@ -412,6 +412,32 @@ export const getAreaItem = (slug: AreaSlug): AreaItem => {
   if (!item) throw new Error(`Missing area ${slug}`);
   return item;
 };
+
+/** Places named on an area page ("Areas we cover in …"): pickup spots plus anchor roads, no catch-all. */
+export function areaPlaces(area: AreaItem): string[] {
+  const named = [...area.spots, ...area.anchors].filter((s) => !/^somewhere else$/i.test(s.trim()));
+  return [...new Set(named)];
+}
+
+/**
+ * Photo for an area card or hero. Our own job photos, rotated so neighbouring
+ * cards differ. Alt text describes the photo, never the place.
+ */
+const AREA_PHOTO_ROTATION: readonly SitePhoto[] = [
+  PHOTOS.rangeRoverDay,
+  PHOTOS.isuzuTruck,
+  PHOTOS.camaroResidential,
+  PHOTOS.flatbedRecoveryTruckPickup,
+  PHOTOS.bmwX5,
+  PHOTOS.rangeRoverNight,
+  PHOTOS.gmcSierra,
+];
+
+export function areaPhoto(area: AreaItem): SitePhoto {
+  if (area.heroImage) return area.heroImage;
+  const index = AREA_ITEMS.findIndex((a) => a.slug === area.slug);
+  return AREA_PHOTO_ROTATION[Math.max(0, index) % AREA_PHOTO_ROTATION.length];
+}
 
 export const zoneLabel = (zone: ZoneKey): string => ZONES.find((z) => z.key === zone)?.label ?? zone;
 

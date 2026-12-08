@@ -31,7 +31,7 @@ export const ids = {
   webpage: (path: string) => `${absoluteUrl(path)}#webpage`,
   breadcrumb: (path: string) => `${absoluteUrl(path)}#breadcrumb`,
   service: (slug: string) => `${absoluteUrl(`/services/${slug}`)}#service`,
-  areaService: (areaSlug: string, serviceSlug: string) => `${absoluteUrl(`/areas/${areaSlug}`)}#service-${serviceSlug}`,
+  areaService: (areaSlug: string, serviceSlug: string) => `${absoluteUrl(`/locations/${areaSlug}`)}#service-${serviceSlug}`,
   faq: (path: string) => `${absoluteUrl(path)}#faq`,
   article: (path: string) => `${absoluteUrl(path)}#article`,
 };
@@ -143,7 +143,7 @@ export function serviceNode(service: ServiceItem): Service {
   return {
     '@type': 'Service',
     '@id': ids.service(service.slug),
-    name: `${service.h1Name} in Dubai`,
+    name: service.h1,
     serviceType: service.name,
     description: service.metaDescription,
     url: absoluteUrl(`/services/${service.slug}`),
@@ -152,7 +152,7 @@ export function serviceNode(service: ServiceItem): Service {
   };
 }
 
-export function areaServiceNodes(area: AreaItem, services: readonly ServiceItem[]): Service[] {
+export function areaServiceNodes(area: Pick<AreaItem, 'slug' | 'name'>, services: readonly ServiceItem[]): Service[] {
   const place: Place = {
     '@type': 'Place',
     name: `${area.name}, Dubai`,
@@ -184,7 +184,7 @@ export function faqNode(path: string, faqs: ReadonlyArray<{ q: string; a: string
 }
 
 export function articleNode(guide: GuideItem): Article {
-  const path = `/guides/${guide.slug}`;
+  const path = `/blog/${guide.slug}`;
   return {
     '@type': 'Article',
     '@id': ids.article(path),

@@ -11,7 +11,7 @@ export function routeContext(pathname: string | null): RouteContext {
   const [section, slug] = (pathname ?? '/').split('/').filter(Boolean);
   if (!slug) return {};
   if (section === 'services') return { service: findService(slug) };
-  if (section === 'areas') return { area: findArea(slug) };
+  if (section === 'locations') return { area: findArea(slug) };
   return {};
 }
 

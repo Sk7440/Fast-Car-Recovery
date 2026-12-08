@@ -2,42 +2,40 @@ import { SERVICES, type ServiceRef, type ServiceSlug } from './catalog';
 import type { PolicyGated } from './claims';
 import { PHOTOS, type SitePhoto } from './images';
 
-export interface ServiceStep extends PolicyGated {
-  title: string;
-  body: string;
-}
+/**
+ * The ten services, in the order they appear everywhere on the site.
+ * Copy is the client's own; facts follow lib/site.ts. No ETAs, no superlatives.
+ */
 
 export interface Faq extends PolicyGated {
   q: string;
   a: string;
 }
 
+export interface ServiceType {
+  title: string;
+  body: string;
+}
+
 export interface ServiceItem extends ServiceRef {
-  /** H1 reads "{h1Name} in Dubai". */
-  h1Name: string;
-  tag: string;
-  /** One line for cards and the home index. */
+  /** Page H1. */
+  h1: string;
+  /** Red line under the H1. */
+  subline: string;
+  /** One line for cards. */
   summary: string;
-  /** Hero lead; carries the primary keyword naturally. */
+  /** Hero lead. */
   intro: string;
-  whenHeading: string;
-  when: readonly string[];
-  /** "Tell us: …" line for the triage card. */
-  ask: string;
-  whatToTellUs: readonly string[];
-  steps: readonly ServiceStep[];
-  limits: readonly string[];
+  /** "What's included" checklist. */
+  included: readonly string[];
+  /** "Types of … we handle": four cards. */
+  typesHeading: string;
+  types: readonly [ServiceType, ServiceType, ServiceType, ServiceType];
   faqs: readonly Faq[];
   photo: SitePhoto;
-  /** Real job photos for "Recently on our deck"; empty when none fit. */
-  recentJobs: readonly SitePhoto[];
-  /** Safety line shown above everything else (lockout). */
-  safetyNote?: string;
-  related: readonly ServiceSlug[];
+  /** Title without the brand suffix. */
   metaTitle: string;
   metaDescription: string;
-  /** Internal keyword mapping only; never emitted as a meta tag. */
-  keywords: { primary: string; secondary: readonly string[] };
   updatedAt: string;
 }
 
@@ -47,312 +45,361 @@ const ref = (slug: ServiceSlug): ServiceRef => {
   return found;
 };
 
-const PRICE_STEP: ServiceStep = {
-  title: 'You hear the total',
-  body: 'Before anything is loaded or fitted, dispatch gives you the full price. If something changes on site, you hear it first.',
+const UPDATED = '2026-12-08';
+
+/** Shared, policy-gated FAQ: only renders once the price policy is confirmed. */
+const PRICE_FAQ: Faq = {
+  q: 'When do I find out the price?',
+  a: 'Dispatch gives you the full price on the call, before anything is loaded or fitted. If something changes on site, you hear about it first.',
   requires: 'priceAgreedBeforeLoading',
 };
 
 export const SERVICE_ITEMS: readonly ServiceItem[] = [
   {
-    ...ref('car-towing-recovery'),
-    h1Name: 'Car towing & recovery',
-    tag: 'Vehicle recovery',
-    summary: 'Transport for a car that cannot be driven safely.',
+    ...ref('car-towing'),
+    h1: 'Car Towing & Recovery in Dubai',
+    subline: 'Day or night, anywhere in Dubai',
+    summary: 'Your car moved safely to a home, garage or dealer when it can no longer be driven.',
     intro:
-      'Car towing and recovery in Dubai for vehicles that cannot be driven safely. Tell us where the car is and where it needs to go.',
-    whenHeading: 'When you need car towing and recovery',
-    when: [
-      'Engine failure, overheating or a gearbox that won’t engage',
-      'Damage to a wheel, suspension or steering after a knock',
-      'Automatic, 4x4 and electric cars that shouldn’t be towed on their wheels',
-      'Sports and lowered cars that need a gentle ramp angle',
-      'Moving a car that isn’t registered or insured to drive',
-      'Taking a car to the dealer or a workshop for repair',
+      'When a car will not move under its own power, it needs a truck, not a push. Tell us where the car is sitting and where it should end up, and we send the nearest available truck to collect it.',
+    included: [
+      'Collection from the roadside, a car park, a villa driveway or a basement level',
+      'Wheels strapped individually so the car stays still on the deck',
+      'Delivery to the address you choose: home, workshop, dealer or storage',
+      'Saloons, SUVs, pickups, vans and lowered cars',
+      'Dispatch answers by phone and WhatsApp around the clock',
     ],
-    ask: 'whether the car rolls, steers and brakes, and where it should go.',
-    whatToTellUs: ['Does it roll and steer?', 'Where it is (pin or landmark)', 'Parking level, if indoors', 'Where it’s going'],
-    steps: [
-      { title: 'You call or send your pin', body: 'Tell us whether the car rolls and steers, the parking level if it’s indoors, and where it’s going.' },
-      PRICE_STEP,
-      { title: 'Photos, then loading', body: 'We photograph the car before it goes on the deck, then winch it up and strap each wheel.', requires: 'photosBeforeLoading' },
-      { title: 'Delivered where you chose', body: 'Home, garage or dealer. We hand over the keys or leave them where you told us.' },
-    ],
-    limits: [
-      'If a basement ramp is too low for the truck, we say so before we set off.',
-      'Very heavy vehicles: give us the model so dispatch can check the deck can take it.',
+    typesHeading: 'Car towing jobs we take on',
+    types: [
+      { title: 'Engine or gearbox failure', body: 'The engine cuts out, overheats or the gearbox refuses to select a gear. We load the car and take it straight to the workshop you name.' },
+      { title: 'Cars that should not be towed on their wheels', body: 'Automatics, 4x4s and electric cars can be damaged by a wheels-down tow. They travel fully on the deck instead.' },
+      { title: 'Low and sports cars', body: 'Tell us the model and we plan the loading angle so the front splitter and sills clear the ramp.' },
+      { title: 'Planned moves', body: 'A car going to a buyer, a body shop or long-term storage can be booked for a time that suits you.' },
     ],
     faqs: [
-      { q: 'My car is in a basement. Can you reach it?', a: 'Send the level and the height limit printed at the entrance ramp. If the truck can’t fit, we tell you before dispatch and talk through the options.' },
-      { q: 'Do I need to be with the car?', a: 'It’s easiest if you are. If you can’t be, tell us who will hand over the keys at each end.' },
-      { q: 'Can you take the car to my garage or dealer?', a: 'Yes. Tell us the destination when you call so dispatch can confirm the trip.' },
+      { q: 'Can you collect a car from an underground car park?', a: 'Often, yes. Send us the parking level and the height limit printed at the ramp entrance. If our truck cannot fit, we tell you before anyone sets off.' },
+      { q: 'Do I have to stay with the car?', a: 'It is easiest if you do. If you cannot, tell dispatch who will hand over the keys at each end and we arrange it with them.' },
+      { q: 'Which garage will you take the car to?', a: 'The one you choose. Give us the garage name or a map pin when you call and we plan the trip.' },
+      { q: 'Can you tow an electric or hybrid car?', a: 'Yes. Electric and hybrid cars ride fully on the deck so the drive wheels never turn. Mention the model so the driver knows what to expect.' },
+      PRICE_FAQ,
+      { q: 'How do I pay?', a: 'Cash or online payment, either before or after the job. Dispatch confirms the options when you book.' },
     ],
     photo: PHOTOS.rangeRoverDay,
-    recentJobs: [PHOTOS.gClass, PHOTOS.camaroResidential, PHOTOS.gmcSierra],
-    related: ['roadside-assistance', 'battery-jump-start', 'flat-tyre-help', 'garage-workshop'],
-    metaTitle: 'Car Towing & Recovery in Dubai',
+    metaTitle: 'Car Towing Dubai | 24/7 Car Recovery',
     metaDescription:
-      'Car towing and recovery in Dubai for vehicles that cannot be driven safely. Tell us where the car is and its destination to arrange transport.',
-    keywords: { primary: 'car towing and recovery Dubai', secondary: ['car recovery Dubai', 'tow truck Dubai', 'vehicle recovery Dubai'] },
-    updatedAt: '2026-12-04',
+      'Car towing and recovery anywhere in Dubai, day or night. Send your location and destination and we send the nearest available recovery truck to you.',
+    updatedAt: UPDATED,
+  },
+  {
+    ...ref('flatbed-recovery'),
+    h1: 'Flatbed Recovery in Dubai',
+    subline: 'All four wheels off the road',
+    summary: 'A full flatbed deck for cars that must travel with every wheel off the ground.',
+    intro:
+      'A flatbed carries the whole car on its deck, so nothing touches the tarmac on the way. It is the gentlest way to move an automatic, a 4x4, an electric car or anything with damage underneath.',
+    included: [
+      'A tilting deck that lowers to the road for a gradual loading angle',
+      'Four-point wheel straps rather than chains on the bodywork',
+      'Photos of the car before it goes on the deck',
+      'Suitable for automatics, AWD and 4x4 vehicles, EVs and hybrids',
+      'Delivery to any address in Dubai, or further by arrangement',
+    ],
+    typesHeading: 'When a flatbed is the right truck',
+    types: [
+      { title: 'All-wheel-drive and 4x4 vehicles', body: 'Lifting only one axle can strain the transfer box. On a flatbed, the drivetrain stays still.' },
+      { title: 'Electric and hybrid cars', body: 'Turning the drive wheels of an EV can generate current in the motor. A flatbed avoids that completely.' },
+      { title: 'Prestige and collector cars', body: 'Paintwork, wheels and low bodywork are protected when the car rides on soft straps and a level deck.' },
+      { title: 'Non-runners and project cars', body: 'A car with no engine, seized brakes or missing parts can still be winched on and moved.' },
+    ],
+    faqs: [
+      { q: 'What is the difference between a flatbed and a tow?', a: 'A traditional tow lifts one end of the car and lets the other wheels roll. A flatbed carries the entire car on the deck, which is safer for most modern cars.' },
+      { q: 'Can a flatbed carry an SUV or a pickup?', a: 'Yes, most SUVs and pickups fit. For very large or heavy vehicles, tell dispatch the model so we can check the deck before we send it.' },
+      { q: 'Will my car be photographed before loading?', a: 'Tell the driver if you want photos taken together before loading, and keep your own copies too.' },
+      { q: 'Can the flatbed go into a basement?', a: 'It depends on the clearance at the ramp. Send the height sign and we confirm before setting off.' },
+      { q: 'Can you move a car that has no keys?', a: 'If the steering is locked we may need extra equipment. Explain the situation when you call so the right gear comes with the truck.' },
+    ],
+    photo: PHOTOS.isuzuTruck,
+    metaTitle: 'Flatbed Recovery Dubai | 24/7 Flatbed Truck',
+    metaDescription:
+      'Flatbed recovery in Dubai for automatics, 4x4s, electric cars and prestige vehicles. Every wheel rides on the deck. Call or WhatsApp us with your location.',
+    updatedAt: UPDATED,
+  },
+  {
+    ...ref('accident-recovery'),
+    h1: 'Accident Recovery in Dubai',
+    subline: 'After the police report, we take it from there',
+    summary: 'Damaged cars cleared from the scene and taken to the garage or yard you choose.',
+    intro:
+      'After a collision, the car often cannot be driven even when it looks fine. Once the scene is safe and the police have what they need, we load the damaged car and move it where you and your insurer want it.',
+    included: [
+      'Loading of cars with damaged wheels, steering or suspension',
+      'Debris-safe winching onto the deck',
+      'Delivery to your insurer’s approved garage, a body shop or home',
+      'Help planning collection from a police or impound yard',
+      'Phone and WhatsApp updates while the car is on its way',
+    ],
+    typesHeading: 'Accident jobs we handle',
+    types: [
+      { title: 'Minor collisions', body: 'A dented wing or a cracked bumper can hide a bent wheel or a leaking radiator. Moving it on a deck avoids further damage.' },
+      { title: 'Cars that will not roll', body: 'Locked wheels or broken suspension need careful winching. The driver takes it slowly so nothing gets worse.' },
+      { title: 'Insurance garage transfers', body: 'Give us the garage name from your claim and we deliver the car there directly.' },
+      { title: 'Collection after a police report', body: 'If your car was held after the incident, we can collect it once you have the release paperwork.' },
+    ],
+    faqs: [
+      { q: 'Should I call you or the police first?', a: 'If anyone is hurt or the road is blocked, call 999 first. For a minor collision, follow the police instructions, then call us to move the car.' },
+      { q: 'Do I need a police report before you move the car?', a: 'In Dubai the police usually need to record an accident before the car is moved. If you are unsure, ask the officer at the scene, and tell dispatch what they said.' },
+      { q: 'Can you take my car to the insurance garage?', a: 'Yes. Share the garage name or location, and the claim reference if the garage asks for it.' },
+      { q: 'My car is leaking fluid. Can you still load it?', a: 'Tell dispatch what is leaking if you know. The driver checks before loading and handles it on the deck.' },
+      { q: 'Can someone else meet the truck for me?', a: 'Yes. Let us know their name and number so the driver can coordinate with them.' },
+    ],
+    photo: PHOTOS.gClass,
+    metaTitle: 'Accident Recovery Dubai | 24/7 Crash Recovery',
+    metaDescription:
+      'Accident recovery in Dubai: damaged cars loaded safely and taken to your insurer’s garage, a body shop or home. Call or WhatsApp us once the scene is safe.',
+    updatedAt: UPDATED,
+  },
+  {
+    ...ref('motorcycle-recovery'),
+    h1: 'Motorcycle Recovery in Dubai',
+    subline: 'Bikes strapped upright, not laid down',
+    summary: 'Bikes and scooters moved upright with straps, from a breakdown or a garage drop-off.',
+    intro:
+      'A motorcycle that will not start, has a puncture or has been dropped still needs to get home in one piece. We load it upright and secure it so it reaches the address you give us without new scratches.',
+    included: [
+      'Upright loading with soft straps on the frame, not the fairings',
+      'Sports bikes, cruisers, adventure bikes and scooters',
+      'Collection from the roadside, a parking bay or a building basement',
+      'Delivery to your home, a dealer or a bike workshop',
+      'Dispatch by phone or WhatsApp at any hour',
+    ],
+    typesHeading: 'Motorcycle jobs we take on',
+    types: [
+      { title: 'Breakdowns', body: 'Electrical faults, a flat battery or a chain problem that stops the ride. The bike goes straight to your workshop.' },
+      { title: 'Punctures', body: 'Most bikes do not carry a spare. We carry the bike to a tyre shop instead.' },
+      { title: 'After a fall', body: 'Once the rider is safe and the police are satisfied, we collect the bike from the scene.' },
+      { title: 'Dealer and service trips', body: 'Book a collection for a service, a sale or a new owner.' },
+    ],
+    faqs: [
+      { q: 'Do you carry heavy touring bikes?', a: 'Yes for most models. Tell dispatch the make and model so the driver brings the right straps.' },
+      { q: 'Can I ride along with my bike?', a: 'Ask dispatch when you book. If a seat is not available, we agree where you will meet the truck at the drop-off point.' },
+      { q: 'Will the straps mark my bike?', a: 'Straps go on the frame and solid points, not on painted panels. Point out anything delicate before we load.' },
+      { q: 'Can you collect a bike from a basement car park?', a: 'Usually, yes. Bikes can often be wheeled up to street level if the truck cannot reach the parking level.' },
+      { q: 'Do you move scooters and e-scooters?', a: 'Petrol scooters, yes. For electric scooters, tell us the model and we confirm.' },
+    ],
+    photo: PHOTOS.jetourT2,
+    metaTitle: 'Motorcycle Recovery Dubai | 24/7',
+    metaDescription:
+      'Motorcycle recovery in Dubai for sports bikes, cruisers and scooters, loaded upright with soft straps. Call or WhatsApp us with the bike model and location.',
+    updatedAt: UPDATED,
   },
   {
     ...ref('roadside-assistance'),
-    h1Name: 'Roadside assistance',
-    tag: 'Breakdown support',
-    summary: 'Help when your car stops or develops a problem.',
+    h1: 'Roadside Assistance in Dubai',
+    subline: 'Help at the side of the road, wherever you stop',
+    summary: 'Help on the spot when the car stops, warns or will not restart, and recovery if it cannot.',
     intro:
-      'Roadside assistance in Dubai when your car stops, will not start or develops a problem on the road. Describe what happened and dispatch can help determine the next step.',
-    whenHeading: 'When you need roadside assistance',
-    when: [
-      'The car has stopped and you are unsure what help it needs',
-      'A dashboard warning light has appeared',
-      'The engine is overheating or making an unusual noise',
-      'You have a flat tyre or have run out of fuel',
-      'The car will not start where it is parked',
-      'You need help deciding whether the car is safe to drive',
+      'Not every breakdown ends on a truck. Describe what the car is doing and we work out whether it can be fixed where it stands or needs to go to a workshop, then send help to suit.',
+    included: [
+      'A driver who can jump-start, change a wheel or bring fuel on the spot',
+      'An honest call on whether the car is safe to drive on',
+      'Recovery to a garage when the fix cannot happen on the roadside',
+      'Help on highways, city streets, car parks and residential roads',
+      'Clear guidance on where to wait safely until we arrive',
     ],
-    ask: 'what happened, the car model and your location.',
-    whatToTellUs: ['What happened?', 'Make and model', 'Where the car is (pin or landmark)', 'Any warning lights or unusual sounds'],
-    steps: [
-      { title: 'Get to a safe place', body: 'If anyone is hurt or the car is in a live lane, call 999 first. Move away from traffic if it is safe to do so.' },
-      { title: 'Describe the problem', body: 'Tell dispatch what the car is doing, where you are and whether it can be driven safely.' },
-      PRICE_STEP,
-      { title: 'Choose the next step', body: 'Dispatch can arrange the relevant roadside service or discuss recovery if the car cannot be driven.' },
-    ],
-    limits: [
-      'For an emergency or immediate danger, contact the relevant emergency service first.',
-      'If the car is unsafe to drive, do not continue driving it.',
+    typesHeading: 'Roadside problems we help with',
+    types: [
+      { title: 'Warning lights', body: 'An oil or temperature light is a reason to stop. Tell us which symbol is showing and we advise before you go any further.' },
+      { title: 'A car that will not restart', body: 'Clicks, a slow crank or total silence all point to different causes. A description helps us send the right help.' },
+      { title: 'Punctures and blowouts', body: 'We fit your spare where it is safe to work, or take the car to a tyre shop.' },
+      { title: 'Empty tank', body: 'A can of fuel, sized for the short drive to the closest pump.' },
     ],
     faqs: [
-      { q: 'What should I tell dispatch?', a: 'Describe the symptoms, share your location and tell us whether the car can still move.' },
-      { q: 'What if the car cannot be driven?', a: 'Tell dispatch what has happened and where you want the car taken. They can discuss recovery with you.' },
-      { q: 'What if I am in an unsafe place?', a: 'Call 999 if anyone is hurt or there is immediate danger. Move to a safe place only if you can do so safely.' },
+      { q: 'Where should I wait for help?', a: 'Pull as far off the road as you can, put the hazards on and wait behind the barrier, away from traffic. Never stand between the car and moving lanes.' },
+      { q: 'What should I tell dispatch?', a: 'Your location or a map pin, the make and model, what the car is doing and which way you were heading.' },
+      { q: 'What if my car cannot be fixed on the spot?', a: 'We take it to the garage you choose. If you do not have one, dispatch can suggest options near you.' },
+      { q: 'Do you help on highways like the E11 and E311?', a: 'Yes. On a highway, tell us your direction and the last exit you passed so the driver can approach from the right side.' },
+      { q: 'I am not sure what is wrong. Can you still help?', a: 'Yes. Describe what you saw, heard or smelled before the car stopped. That is usually enough for dispatch to decide what to send.' },
+      PRICE_FAQ,
     ],
-    photo: PHOTOS.isuzuTruck,
-    recentJobs: [],
-    related: ['car-towing-recovery', 'battery-jump-start', 'flat-tyre-help', 'fuel-delivery'],
-    metaTitle: 'Roadside Assistance in Dubai',
+    photo: PHOTOS.rangeRoverNight,
+    metaTitle: 'Roadside Assistance Dubai | 24/7 Help',
     metaDescription:
-      'Roadside assistance in Dubai for breakdowns, warning lights and other car problems. Share your location and symptoms to discuss the right next step.',
-    keywords: { primary: 'roadside assistance Dubai', secondary: ['roadside breakdown help Dubai', 'car breakdown assistance Dubai'] },
-    updatedAt: '2026-12-04',
+      'Roadside assistance across Dubai: jump starts, tyre changes, fuel and recovery when the car cannot be fixed on the spot. Call or WhatsApp us with your pin.',
+    updatedAt: UPDATED,
   },
   {
     ...ref('battery-jump-start'),
-    h1Name: 'Battery jump start',
-    tag: 'On the spot',
-    summary: 'Clicking, a dead dash or an engine that will not start.',
+    h1: 'Battery Jump Start in Dubai',
+    subline: 'Flat battery? We come with the leads',
+    summary: 'A jump start where the car stands, with recovery if the battery is beyond saving.',
     intro:
-      'A battery jump start in Dubai for a car that clicks, cranks slowly or shows nothing on the dash. If it still won’t start, dispatch can discuss recovery.',
-    whenHeading: 'When you need a jump start',
-    when: [
-      'The car clicks when you turn the key or press start',
-      'The dashboard is dark or flickers',
-      'The engine turns over slowly and won’t catch',
-      'Lights or a charger were left on overnight',
-      'The car has stood unused for weeks in the heat',
-      'The battery warning light came on while driving',
+      'Dubai heat is hard on batteries, and they often fail without warning. If your car clicks, cranks slowly or shows a dead dashboard, we come to it and try to bring it back to life on the spot.',
+    included: [
+      'A jump start at home, at work, in a mall car park or at the roadside',
+      'A quick check for signs that the battery or alternator is failing',
+      'Advice on whether the car is safe to drive to a garage',
+      'Recovery to a workshop if the car still will not start',
+      'Petrol, diesel and hybrid cars (tell us the model first)',
     ],
-    ask: 'the make, and whether the dash lights come on.',
-    whatToTellUs: ['Make and model', 'Do the dash lights come on?', 'Where the car is parked', 'Parking level, if indoors'],
-    steps: [
-      { title: 'Describe what happens', body: 'Clicking, a slow crank or total silence each point to something different. Tell dispatch what you hear.' },
-      PRICE_STEP,
-      { title: 'Jump start on site', body: 'The driver connects the booster, starts the car and checks it keeps running before leaving.' },
-      { title: 'If it won’t start', body: 'Some faults aren’t the battery. Dispatch can discuss recovery to a garage you choose.' },
-    ],
-    limits: [
-      'A jump start gets the car going; it doesn’t fix a battery that is failing.',
-      'Hybrid and electric cars have their own procedures; tell us the model first.',
+    typesHeading: 'Battery problems we help with',
+    types: [
+      { title: 'A car that only clicks', body: 'A single click when you turn the key usually means the battery cannot turn the starter. A jump often solves it.' },
+      { title: 'A dead dashboard', body: 'No lights at all can mean a fully drained battery or a loose terminal. We check both.' },
+      { title: 'Lights left on', body: 'Interior or headlights left on overnight will flatten most batteries. A jump and a drive normally recover it.' },
+      { title: 'Repeat failures', body: 'If it keeps happening, the battery or charging system may be failing. We tell you honestly.' },
     ],
     faqs: [
-      { q: 'How do I know it’s the battery?', a: 'Clicking, a dim or dead dash and a slow crank usually point to the battery. If the dash is bright but nothing turns, it may be the starter instead.' },
-      { q: 'Can you jump a car in a basement car park?', a: 'Usually, yes. Send the level and the bay number so the driver can find the car quickly.' },
-      { q: 'Should I drive straight away after a jump?', a: 'Drive for a while to let the alternator recharge the battery, and have it tested soon. A battery that went flat in the heat often goes again.' },
+      { q: 'How do I know it is the battery?', a: 'Clicking, a slow crank, dim lights or a blank dashboard are the usual signs. Describe what you see and hear and we advise.' },
+      { q: 'Can you jump-start a hybrid?', a: 'Many hybrids have their own jump points or procedures. Give us the model and the driver comes prepared.' },
+      { q: 'Should I drive straight to a garage after a jump?', a: 'If the car starts, a drive of twenty minutes or more helps recharge the battery. If any warning lights stay on, tell us.' },
+      { q: 'Can you reach my car in a basement car park?', a: 'Usually, yes. A jump start does not need the truck to reach the car, just the driver and the leads.' },
+      { q: 'What if the jump does not work?', a: 'We can take the car to a garage or battery shop of your choice.' },
     ],
     photo: PHOTOS.stockBattery,
-    recentJobs: [],
-    related: ['car-towing-recovery', 'flat-tyre-help', 'fuel-delivery', 'car-lockout'],
-    metaTitle: 'Battery Jump Start in Dubai',
+    metaTitle: 'Battery Jump Start Dubai | 24/7',
     metaDescription:
-      'Battery jump start in Dubai when your car clicks, cranks slowly or will not start. If a jump does not work, ask dispatch about vehicle recovery.',
-    keywords: { primary: 'battery jump start Dubai', secondary: ['car battery dead Dubai', 'car won’t start Dubai'] },
-    updatedAt: '2026-12-04',
+      'Car battery jump start in Dubai at home, work or the roadside. If the car still will not start, we take it to a garage. Call or WhatsApp us with your location.',
+    updatedAt: UPDATED,
   },
   {
-    ...ref('flat-tyre-help'),
-    h1Name: 'Flat tyre change',
-    tag: 'On the spot',
-    summary: 'A spare fitted, or recovery to a tyre shop.',
+    ...ref('flat-tyre'),
+    h1: 'Flat Tyre Change in Dubai',
+    subline: 'Your spare fitted, or a lift to a tyre shop',
+    summary: 'Your spare fitted at the roadside, or the car taken to a tyre shop when there is none.',
     intro:
-      'Flat tyre change in Dubai: we fit your spare where it’s safe to work. No usable spare, or a run-flat that has given up? We can take the car to a tyre shop.',
-    whenHeading: 'When you need a flat tyre change',
-    when: [
-      'A puncture has left the tyre flat or soft',
-      'A tyre has burst on the road',
-      'The spare is there but the wheel nuts won’t move',
-      'You don’t have the locking wheel nut key to hand',
-      'The car has a run-flat tyre that has been driven too far',
-      'There is no spare and the car can’t be driven',
+      'A puncture on a busy road is not the place to wrestle with a jack. We fit your spare where it is safe to work, and if there is no usable spare, we take the car to a tyre shop of your choice.',
+    included: [
+      'Fitting your spare wheel or space-saver',
+      'Wheel nuts tightened in the right order and checked',
+      'Help with locking wheel nuts when you have the key',
+      'Recovery to a tyre shop when there is no spare or it is flat too',
+      'Advice on how far and how fast you can drive on a space-saver',
     ],
-    ask: 'whether you have a spare and the locking wheel nut key.',
-    whatToTellUs: ['Do you have a usable spare?', 'Locking wheel nut key?', 'Which tyre is flat', 'Where the car is'],
-    steps: [
-      { title: 'Get somewhere safe', body: 'On a highway, stay behind the barrier. Never change a wheel on the traffic side of a live road.' },
-      { title: 'Tell us about the spare', body: 'A spare, a space-saver or none at all decides whether we fit it or take the car to a tyre shop.' },
-      PRICE_STEP,
-      { title: 'Fitted or towed', body: 'We fit the spare where it’s safe to work, or load the car and take it to the tyre shop you choose.' },
-    ],
-    limits: [
-      'We don’t repair tyres at the roadside; we fit your spare or take the car to a tyre shop.',
-      'If the car is in a live lane, the police come first.',
+    typesHeading: 'Tyre problems we help with',
+    types: [
+      { title: 'Slow punctures', body: 'If the tyre is losing air but still holds some, stop before it goes flat and damages the wheel.' },
+      { title: 'Blowouts', body: 'After a blowout, check the wheel rim as well as the tyre. We look before fitting the spare.' },
+      { title: 'No spare in the boot', body: 'Many cars carry only a repair kit. If it cannot seal the hole, the car goes to a tyre shop.' },
+      { title: 'Run-flat tyres', body: 'Run-flats let you drive a short distance at low speed. When that distance is used up, we take the car the rest of the way.' },
     ],
     faqs: [
-      { q: 'I don’t have a spare. What happens?', a: 'We can take the car to a tyre shop of your choice. Many newer cars only carry a sealant kit, which won’t fix a sidewall cut.' },
-      { q: 'I can’t find the locking wheel nut key.', a: 'Check the glovebox, the boot floor and the spare wheel well. If it isn’t there, the car may need recovery to a tyre shop.' },
-      { q: 'Can I drive on a run-flat tyre?', a: 'Only for a short, limited distance at reduced speed; your handbook gives the figures. If you’ve gone past that, don’t drive further.' },
+      { q: 'Can you repair the tyre on the spot?', a: 'We do not repair tyres at the roadside. We fit your spare or carry the car to a tyre shop.' },
+      { q: 'I have no locking wheel nut key. What now?', a: 'Without the key, the wheel usually cannot come off safely at the roadside. We can take the car to a workshop that can remove it.' },
+      { q: 'Is it safe to change a tyre on the hard shoulder?', a: 'It can be dangerous on a fast road. If the car is close to traffic, we may move it before working on it.' },
+      { q: 'How far can I drive on a space-saver?', a: 'Follow the speed and distance printed on the wheel, usually around 80 km/h, and get the main tyre replaced soon.' },
+      { q: 'Do you fit new tyres?', a: 'No. We fit your spare or take you to a tyre shop that can supply a new one.' },
     ],
     photo: PHOTOS.stockTyre,
-    recentJobs: [],
-    related: ['car-towing-recovery', 'battery-jump-start', 'fuel-delivery', 'roadside-assistance'],
-    metaTitle: 'Flat Tyre Change in Dubai',
+    metaTitle: 'Flat Tyre Change Dubai | 24/7 Puncture Help',
     metaDescription:
-      'Flat tyre change in Dubai: we fit your spare where it is safe, or take the car to a tyre shop when it cannot be driven. Tell us where you are.',
-    keywords: { primary: 'flat tyre change Dubai', secondary: ['flat tyre roadside help Dubai', 'spare tyre fitting Dubai'] },
-    updatedAt: '2026-12-04',
+      'Flat tyre help in Dubai: we fit your spare where it is safe to work, or take the car to a tyre shop when there is none. Call or WhatsApp us with your location.',
+    updatedAt: UPDATED,
   },
   {
     ...ref('fuel-delivery'),
-    h1Name: 'Fuel delivery',
-    tag: 'On the spot',
-    summary: 'Enough fuel to reach the next station.',
+    h1: 'Fuel Delivery in Dubai',
+    subline: 'Enough to get you to the pump',
+    summary: 'Enough petrol or diesel brought to your car to reach the nearest station.',
     intro:
-      'Emergency fuel delivery in Dubai: enough petrol or diesel to get you to the nearest station. Tell us which fuel the car takes and which way you were heading.',
-    whenHeading: 'When you need fuel brought to you',
-    when: [
-      'The car has run out of petrol or diesel',
-      'The fuel light came on and the car stalled before a station',
-      'You’re stuck on a highway shoulder with an empty tank',
-      'The gauge is faulty and the tank is emptier than it showed',
-      'The car has stood for a long time and the tank is dry',
-      'You aren’t sure it’s fuel and want someone to check',
+      'Running dry happens to everyone sooner or later. Tell us whether the car takes petrol or diesel and where it has stopped, and we bring enough fuel to get you to the nearest station.',
+    included: [
+      'Petrol or diesel brought to your car',
+      'A top-up sized for the trip to the pump, not a full tank',
+      'Help restarting a diesel that needs to prime',
+      'Recovery to a garage if the car still will not start',
+      'Highway, city and car-park call-outs',
     ],
-    ask: 'petrol or diesel, and which direction you were driving.',
-    whatToTellUs: ['Petrol or diesel?', 'Your direction of travel', 'The last exit or landmark you passed', 'Make and model'],
-    steps: [
-      { title: 'Stay safe while you wait', body: 'Hazards on. On a highway, everyone waits behind the barrier, not beside the car.' },
-      { title: 'Tell us the fuel type', body: 'Petrol or diesel, and the grade if it matters for your car. Wrong fuel causes bigger problems.' },
-      PRICE_STEP,
-      { title: 'Fuel added', body: 'We add enough to get you to the next station, then check the car starts before we leave.' },
-    ],
-    limits: [
-      'We bring enough to reach a station, not a full tank.',
-      'If you put the wrong fuel in, don’t start the engine; the car needs recovery to a garage.',
+    typesHeading: 'Fuel situations we help with',
+    types: [
+      { title: 'Out of fuel on the road', body: 'Pull over as far as you can, put the hazards on and wait somewhere safe. We bring the fuel to you.' },
+      { title: 'A misleading fuel gauge', body: 'Sometimes the gauge shows fuel that is not there. Tell us what it reads and we bring fuel anyway.' },
+      { title: 'Diesel that will not restart', body: 'An empty diesel can draw in air. The driver helps you prime it, or recovers it if it will not run.' },
+      { title: 'Wrong fuel in the tank', body: 'Do not start the engine. A car with the wrong fuel needs to go to a garage to be drained.' },
     ],
     faqs: [
-      { q: 'I put the wrong fuel in. Can you help?', a: 'Don’t start the engine or turn the key to on. The tank needs draining at a garage, so the car will need recovery there.' },
-      { q: 'The car still won’t start after the fuel.', a: 'Diesel engines in particular can need the fuel system primed. If it still won’t run, we can arrange recovery.' },
-      { q: 'Can you bring fuel to a highway shoulder?', a: 'Yes, once you’re safely behind the barrier. Give us your direction and the last exit you passed.' },
+      { q: 'How much fuel will you bring?', a: 'A few litres: enough for the drive to the closest pump, where you can fill up yourself.' },
+      { q: 'I put petrol in a diesel car. Can you help?', a: 'Do not start or turn on the engine. We can take the car to a garage to drain the tank.' },
+      { q: 'Do you deliver fuel to a car park?', a: 'Yes, at ground level or in a basement if the driver can reach the car on foot with the can.' },
+      { q: 'My car still will not start after refuelling.', a: 'Tell the driver. Some cars need a few tries, and if it still will not run we can recover it.' },
+      { q: 'Can I pay for the fuel and the call-out together?', a: 'Yes. Dispatch confirms the total and how you would like to pay.' },
     ],
-    photo: PHOTOS.stockSzr,
-    recentJobs: [],
-    related: ['battery-jump-start', 'flat-tyre-help', 'car-towing-recovery', 'car-lockout'],
-    metaTitle: 'Fuel Delivery in Dubai',
+    photo: PHOTOS.gmcSierra,
+    metaTitle: 'Fuel Delivery Dubai | 24/7 Emergency Fuel',
     metaDescription:
-      'Emergency fuel delivery in Dubai when you run out of petrol or diesel. Enough fuel brought to reach the nearest station, including on highway shoulders.',
-    keywords: { primary: 'fuel delivery Dubai', secondary: ['ran out of petrol Dubai', 'emergency fuel Dubai'] },
-    updatedAt: '2026-12-04',
+      'Emergency fuel delivery in Dubai: enough petrol or diesel to reach the nearest station, brought to your car. Call or WhatsApp us with your pin and fuel type.',
+    updatedAt: UPDATED,
   },
   {
     ...ref('car-lockout'),
-    h1Name: 'Car lockout service',
-    tag: 'On the spot',
-    summary: 'Keys inside and the doors locked.',
+    h1: 'Car Lockout Service in Dubai',
+    subline: 'Keys inside? Keep calm and send your pin',
+    summary: 'Help getting back into your car when the keys are locked inside, with proof of ownership.',
     intro:
-      'Car lockout service in Dubai when the keys are inside and the doors are shut. Tell us the make and model and where the keys are, and we’ll talk you through what happens next.',
-    whenHeading: 'When you’re locked out',
-    when: [
-      'The keys are visible inside the locked car',
-      'The car locked itself with the key in the cabin',
-      'The key fob battery has died and the doors won’t open',
-      'The keys are locked in the boot',
-      'A door lock has jammed and the car won’t open',
-      'The key is lost and the car needs moving to a dealer',
+      'Locked doors with the key on the seat is a familiar story. Tell us the make and model and where the key is, and we explain the options. If a child or a pet is inside, call 999 first.',
+    included: [
+      'Advice for your make and model before anyone sets off',
+      'A non-destructive entry attempt where the car allows it',
+      'An ownership check before any door is opened',
+      'Recovery to the dealer when only they can open the car safely',
+      'Help with keys lost entirely: we move the car to the dealer',
     ],
-    ask: 'the make and model, and where the keys are.',
-    whatToTellUs: ['Make and model', 'Where the keys are', 'Proof the car is yours', 'Where the car is parked'],
-    steps: [
-      { title: 'Child or pet inside? Call 999 first', body: 'If a child or pet is inside, call 999 first. Heat inside a closed car rises fast.' },
-      { title: 'Tell us the car and the keys', body: 'Make, model and where the keys are help us decide the right approach before the driver arrives.' },
-      PRICE_STEP,
-      { title: 'Opened, or taken to the dealer', body: 'Where we can open the car safely, we do. If not, we can take the car to the dealer for a new key.' },
-    ],
-    limits: [
-      'We need to see proof that the car is yours before opening it.',
-      'Some cars can only be opened safely by the dealer; we tell you if that’s the case.',
+    typesHeading: 'Lockout situations we help with',
+    types: [
+      { title: 'Keys on the seat', body: 'The most common lockout. We tell you whether entry without damage is realistic for your car.' },
+      { title: 'Keys in the boot', body: 'Some cars lock the boot separately. It can be harder, so we discuss the options first.' },
+      { title: 'Smart key not detected', body: 'A dead key fob battery can leave the car unable to sense the key. There is often a hidden mechanical key.' },
+      { title: 'Lost keys', body: 'If the keys are gone, the dealer usually needs to make a new one. We take the car there.' },
     ],
     faqs: [
-      { q: 'What proof of ownership do you need?', a: 'The registration card (mulkiya) or other documents showing the car is yours. If they’re locked inside, we can check them once the car is open.' },
-      { q: 'Will opening the car damage it?', a: 'We only open a car where it can be done without damage. If that isn’t possible for your model, we say so and offer to take it to the dealer.' },
-      { q: 'I’ve lost the key completely.', a: 'Opening the door won’t start the car without a key. We can take the car to the dealer or a key specialist you choose.' },
+      { q: 'A child or pet is locked inside. What should I do?', a: 'Call 999 straight away. The emergency services come first, and then call us.' },
+      { q: 'Will you damage the car?', a: 'We only attempt entry where it can be done without damage. If your car cannot be opened safely, we say so and suggest the dealer.' },
+      { q: 'What proof of ownership do you need?', a: 'Something that links you to the car, such as the registration card or your ID matching the registration.' },
+      { q: 'Can you make a new key?', a: 'No. A new key is made by the dealer or a specialist. We can take the car to them.' },
+      { q: 'My key fob is dead. Is that a lockout?', a: 'Often not. Most fobs hide a metal key. Check the fob first, and call us if it does not work.' },
     ],
-    safetyNote: 'If a child or pet is inside, call 999 first.',
     photo: PHOTOS.stockLockout,
-    recentJobs: [],
-    related: ['battery-jump-start', 'car-towing-recovery', 'fuel-delivery', 'flat-tyre-help'],
-    metaTitle: 'Car Lockout Service in Dubai',
+    metaTitle: 'Car Lockout Dubai | 24/7 Locked Keys Help',
     metaDescription:
-      'Car lockout service in Dubai when your keys are locked inside. Tell us the make and model; if a child or pet is inside, call 999 first, then call us.',
-    keywords: { primary: 'car lockout Dubai', secondary: ['keys locked in car Dubai'] },
-    updatedAt: '2026-12-04',
+      'Locked your keys in the car in Dubai? Send us the make, model and your pin and we explain the options. Proof of ownership is needed. Call or WhatsApp us.',
+    updatedAt: UPDATED,
   },
   {
-    ...ref('garage-workshop'),
-    h1Name: 'Garage & workshop',
-    tag: 'Repairs & servicing',
-    summary: 'Help arranging repairs or servicing through a workshop.',
+    ...ref('garage-services'),
+    h1: 'Garage & Workshop Support in Dubai',
+    subline: 'From the roadside to the right workshop',
+    summary: 'Help finding and getting to a workshop for repairs or servicing, with the car moved for you.',
     intro:
-      'Garage and workshop support in Dubai for vehicle repairs and servicing. Tell us what the car needs and where you would like the work done.',
-    whenHeading: 'When you need garage or workshop support',
-    when: [
-      'The car needs repairs after a breakdown',
-      'A warning light needs to be checked by a mechanic',
-      'You need routine vehicle servicing',
-      'The car needs a tyre or battery replacement',
-      'You need to arrange a visit to a garage or workshop',
-      'You need recovery to a garage after a fault',
+      'Once the car is off the road, the next question is where it gets fixed. We help you arrange repairs or servicing through a workshop and move the car there, so you are not left searching after a breakdown.',
+    included: [
+      'Help arranging repairs or servicing through a workshop',
+      'Collection from home, work or the roadside',
+      'Delivery to the workshop and, by arrangement, back again',
+      'Your choice of garage, or suggestions if you do not have one',
+      'Updates by phone or WhatsApp while the car is moved',
     ],
-    ask: 'what work the car needs and your preferred workshop or area.',
-    whatToTellUs: ['Make and model', 'What needs attention', 'Your preferred garage or area', 'Whether the car can be driven'],
-    steps: [
-      { title: 'Tell us what the car needs', body: 'Describe the repair or service, the vehicle and its current condition.' },
-      { title: 'Share your preferred location', body: 'Tell dispatch which garage or area suits you so the next step can be discussed.' },
-      PRICE_STEP,
-      { title: 'Arrange the workshop visit', body: 'Confirm the workshop and how the vehicle will get there before any work begins.' },
-    ],
-    limits: [
-      'Mechanical repairs and servicing are carried out by a garage or workshop, not at the roadside.',
-      'If the car cannot be driven safely, tell dispatch so recovery can be discussed.',
+    typesHeading: 'Workshop help we arrange',
+    types: [
+      { title: 'Breakdown repairs', body: 'After a recovery, the car goes straight to a workshop instead of waiting at the roadside.' },
+      { title: 'Routine servicing', body: 'Book a collection, have the car serviced and arrange its return.' },
+      { title: 'Body and paint work', body: 'Damaged panels or paint after a minor knock can go to a body shop of your choice.' },
+      { title: 'Second opinions', body: 'Not sure about a quote? We can move the car to another workshop for a second look.' },
     ],
     faqs: [
-      { q: 'Can you help me arrange a garage visit?', a: 'Tell dispatch what work the car needs and where you would like it taken, and they can discuss the available next steps.' },
-      { q: 'Can the car be recovered to a workshop?', a: 'Yes. Share the workshop location and tell dispatch whether the car rolls and steers.' },
-      { q: 'Do you carry out mechanical repairs at the roadside?', a: 'No. Mechanical repairs and servicing are done at a garage or workshop.' },
+      { q: 'Do you repair cars yourselves?', a: 'Repairs and servicing are carried out by the workshop. We help arrange it and move the car there and back.' },
+      { q: 'Can I choose the garage?', a: 'Always. If you do not have one in mind, dispatch can suggest options near you.' },
+      { q: 'Can you return the car after the work?', a: 'Yes, by arrangement. Book the return trip when the workshop tells you the car is ready.' },
+      { q: 'What if the car can still be driven?', a: 'Then you may not need us. If you are unsure whether it is safe, describe the problem and we advise.' },
+      { q: 'Can you collect from my office car park?', a: 'Yes, if the entrance height allows. Let building security know a truck is coming.' },
     ],
-    photo: PHOTOS.gmcSierra,
-    recentJobs: [],
-    related: ['car-towing-recovery', 'roadside-assistance', 'battery-jump-start', 'flat-tyre-help'],
-    metaTitle: 'Garage & Workshop Support in Dubai',
+    photo: PHOTOS.bmwX5,
+    metaTitle: 'Garage & Workshop Dubai | Repair Transport',
     metaDescription:
-      'Garage and workshop support in Dubai for vehicle repairs and servicing. Share what the car needs and your preferred location to discuss arrangements.',
-    keywords: { primary: 'garage and workshop Dubai', secondary: ['car repair garage Dubai', 'vehicle servicing Dubai'] },
-    updatedAt: '2026-12-04',
+      'Garage and workshop support in Dubai: we help you arrange repairs or servicing and move your car to the workshop and back. Call or WhatsApp us to book.',
+    updatedAt: UPDATED,
   },
 ];
 
-export const findServiceItem = (slug: string): ServiceItem | undefined =>
-  SERVICE_ITEMS.find((s) => s.slug === slug);
+export const findServiceItem = (slug: string): ServiceItem | undefined => SERVICE_ITEMS.find((s) => s.slug === slug);
 
 export const getServiceItem = (slug: ServiceSlug): ServiceItem => {
   const item = findServiceItem(slug);

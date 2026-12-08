@@ -4,8 +4,7 @@ import { ALSO_COVERED, AREA_ITEMS } from '@/lib/areas';
 import { AREA_SLUGS, SERVICE_SLUGS } from '@/lib/catalog';
 import { homeFaqs } from '@/lib/faqs';
 import { GUIDES } from '@/lib/guides';
-import { JOB_PHOTOS } from '@/lib/jobs';
-import { areaDescription, PAGE_META } from '@/lib/seo';
+import { areaDescription, areaTitle, fullTitle, PAGE_META } from '@/lib/seo';
 import { SERVICE_ITEMS } from '@/lib/services';
 
 /** Every sentence of copy an area page renders from its own data. */
@@ -70,40 +69,44 @@ describe('area pages are not doorway pages', () => {
 });
 
 describe('catalogue completeness', () => {
-  test('7 services, 21 areas, 6 guides with matching slugs', () => {
+  test('10 services in the reference order, 21 areas, 6 guides', () => {
     expect(SERVICE_ITEMS.map((s) => s.slug)).toEqual([...SERVICE_SLUGS]);
-    expect(SERVICE_ITEMS.map((s) => s.name)).toEqual([
-      'Car Towing & Recovery',
-      'Roadside Assistance',
-      'Battery Jump Start',
-      'Flat Tyre Change',
-      'Fuel Delivery',
-      'Car Lockout Service',
-      'Garage & Workshop',
+    expect(SERVICE_ITEMS.map((s) => s.slug)).toEqual([
+      'car-towing',
+      'flatbed-recovery',
+      'accident-recovery',
+      'motorcycle-recovery',
+      'roadside-assistance',
+      'battery-jump-start',
+      'flat-tyre',
+      'fuel-delivery',
+      'car-lockout',
+      'garage-services',
     ]);
     expect(AREA_ITEMS.map((a) => a.slug)).toEqual([...AREA_SLUGS]);
     expect(GUIDES).toHaveLength(6);
     expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(6);
   });
 
-  test('service related links and guide references point to active services', () => {
-    const activeSlugs = new Set(SERVICE_SLUGS);
+  test('every service page has a full set of sections', () => {
     for (const service of SERVICE_ITEMS) {
-      for (const relatedSlug of service.related) expect(activeSlugs, service.slug).toContain(relatedSlug);
+      expect(service.included.length, service.slug).toBeGreaterThanOrEqual(5);
+      expect(service.types, service.slug).toHaveLength(4);
+      expect(service.faqs.filter((f) => !f.requires).length, service.slug).toBeGreaterThanOrEqual(5);
     }
+  });
+
+  test('guide references point to active services', () => {
+    const activeSlugs = new Set<string>(SERVICE_SLUGS);
     for (const guide of GUIDES) {
-      for (const relatedSlug of guide.relatedServices) expect(activeSlugs, guide.slug).toContain(relatedSlug);
+      for (const relatedSlug of guide.relatedServices) expect(activeSlugs.has(relatedSlug), guide.slug).toBe(true);
     }
   });
 
-  test('the lockout safety line is word for word', () => {
+  test('the lockout page puts child and pet safety first', () => {
     const lockout = SERVICE_ITEMS.find((s) => s.slug === 'car-lockout');
-    expect(lockout?.safetyNote).toBe('If a child or pet is inside, call 999 first.');
-  });
-
-  test('the jobs carousel holds real photos only', () => {
-    expect(JOB_PHOTOS.length).toBe(9);
-    expect(JOB_PHOTOS.every((p) => !p.stock)).toBe(true);
+    expect(lockout?.intro).toMatch(/If a child or a pet is inside, call 999 first\./);
+    expect(lockout?.faqs[0].a).toMatch(/999/);
   });
 
   test('also-covered list leaves out unconfirmed edge-of-coverage places', () => {
@@ -127,6 +130,22 @@ describe('copy rules', () => {
 
   test('no ETA promises', () => {
     expect(allCopy).not.toMatch(/\b\d+\s*(min|minute|minutes)\b(?! read)/i);
+  });
+});
+
+describe('titles fit in search results', () => {
+  const titles = [
+    ...SERVICE_ITEMS.map((s) => s.metaTitle),
+    ...AREA_ITEMS.map((a) => areaTitle(a.name)),
+    ...Object.values(PAGE_META).map((p) => p.title),
+  ].map(fullTitle);
+
+  test.each(titles.map((t) => [t]))('%s', (title) => {
+    expect(title.length).toBeLessThanOrEqual(65);
+  });
+
+  test('every title is unique', () => {
+    expect(new Set(titles).size).toBe(titles.length);
   });
 });
 

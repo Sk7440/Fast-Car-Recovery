@@ -6,7 +6,8 @@ import { site } from './site';
  */
 export type PolicyKey = keyof typeof site.policies;
 
-export const policy = (key: PolicyKey): boolean => site.policies[key].value;
+/** A policy only shapes the copy once the client has confirmed it in writing. */
+export const policy = (key: PolicyKey): boolean => site.policies[key].confirmed && site.policies[key].value;
 
 export const alwaysOpen = (): boolean => site.hours.twentyFourSeven.value;
 

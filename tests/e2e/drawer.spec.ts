@@ -86,7 +86,7 @@ test.describe('layout chrome', () => {
       'href',
       /^https:\/\/wa\.me\/\d+\?text=/,
     );
-    if ((viewport?.width ?? 0) <= 760) {
+    if ((viewport?.width ?? 0) < 1024) {
       await expect(bar).toBeVisible();
     } else {
       await expect(bar).toBeHidden();

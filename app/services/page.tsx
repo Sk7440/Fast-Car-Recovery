@@ -1,148 +1,114 @@
-import Link from 'next/link';
-import { CallButton } from '@/components/cta/CallButton';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { ServiceTriage } from '@/components/service/ServiceTriage';
-import { Chevron } from '@/components/ui/Chevron';
+import { CtaBand, RoundedPhoto, Section, ServiceCard } from '@/components/ui/Blocks';
+import { CtaPair } from '@/components/ui/CtaButtons';
 import { Icon } from '@/components/ui/Icon';
-import { Img } from '@/components/ui/Img';
-import { imgAttrs } from '@/lib/img';
-import { policy } from '@/lib/claims';
+import { telHref, whatsappHref, WA_LINK_PROPS } from '@/lib/contact';
+import { PHOTOS } from '@/lib/images';
 import { breadcrumbNode, buildGraph, serviceNode, webPageNode, type Crumb } from '@/lib/schema';
 import { buildMetadata, PAGE_META } from '@/lib/seo';
 import { SERVICE_ITEMS } from '@/lib/services';
 import { site } from '@/lib/site';
 
-const PATH = '/services';
-const CRUMBS: Crumb[] = [
-  { name: 'Home', path: '/' },
-  { name: 'Services', path: PATH },
-];
+export const metadata = buildMetadata({ ...PAGE_META.services, path: '/services' });
 
-export const metadata = buildMetadata({
-  title: PAGE_META.services.title,
-  description: PAGE_META.services.description,
-  path: PATH,
-  ogImagePath: '/opengraph-image',
-});
-
-const PRICE_FACTORS = [
-  { letter: 'A', title: 'Distance', body: 'From your pin to where the car is going.' },
-  { letter: 'B', title: 'Vehicle', body: 'Size, weight, and whether it rolls and steers.' },
-  { letter: 'C', title: 'Access', body: 'Basement level, height limit, sand or a tight spot.' },
-  { letter: 'D', title: 'The job', body: 'A jump start is quicker than a full accident recovery.' },
+const REASONS = [
+  'Dispatch explains what will happen before a truck is sent',
+  'Every wheel strapped, and loading angles planned for low cars',
+  'Your car goes where you choose: home, dealer or workshop',
+  'Phone and WhatsApp answered at any hour, weekends included',
+  'Coverage across the whole city and its highways',
 ];
 
 export default function ServicesPage() {
+  const path = '/services';
+  const crumbs: Crumb[] = [
+    { name: 'Home', path: '/' },
+    { name: 'Services', path },
+  ];
   const graph = buildGraph(SERVICE_ITEMS, [
-    webPageNode(PATH, PAGE_META.services.title, PAGE_META.services.description),
-    breadcrumbNode(PATH, CRUMBS),
+    webPageNode(path, PAGE_META.services.title, PAGE_META.services.description),
+    breadcrumbNode(path, crumbs),
     ...SERVICE_ITEMS.map(serviceNode),
   ]);
-  const priceFirst = policy('priceAgreedBeforeLoading');
 
   return (
     <>
       <JsonLd data={graph} />
-      <section className="container-site pt-[clamp(28px,4vw,56px)] pb-[clamp(40px,5vw,64px)]">
-        <Breadcrumbs crumbs={CRUMBS} />
-        <div className="flex flex-wrap items-end justify-between gap-8">
-          <h1 className="h-display m-0 max-w-[820px] text-[clamp(44px,6vw,88px)] leading-[0.92]">
-            Roadside assistance &amp; recovery services in Dubai
-          </h1>
-          <p className="m-0 max-w-[400px] text-lg text-body">
-            Vehicle recovery, roadside help and workshop support from one dispatch line. Not sure which service you need?
-            Describe the problem below, or call and we’ll help work it out.
-          </p>
-        </div>
-      </section>
-
-      <section aria-labelledby="pick-h" className="container-site pb-[clamp(56px,6vw,96px)]">
-        <div className="overflow-hidden rounded-[8px] bg-ink text-concrete">
-          <Chevron height={10} />
-          <ServiceTriage
-            phoneDisplay={site.phone.display}
-            services={SERVICE_ITEMS.map((s) => ({
-              slug: s.slug,
-              name: s.name,
-              waPhrase: s.waPhrase,
-              why: s.intro.split('. ')[0] + '.',
-              ask: s.ask,
-              photo: imgAttrs(s.photo, { sizes: '(min-width: 1024px) 520px, 90vw' }),
-            }))}
-          />
-        </div>
-      </section>
-
-      <section aria-labelledby="all-h" className="border-t border-line bg-white py-[clamp(56px,6vw,96px)]">
-        <div className="container-site">
-          <h2 id="all-h" className="h2 m-0 mb-8">
-            All services
-          </h2>
-          <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-5 p-0">
-            {SERVICE_ITEMS.map((service, i) => (
-              <li key={service.slug} data-reveal>
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="card-lift flex h-full flex-col overflow-hidden rounded-[8px] border border-line bg-concrete text-ink no-underline"
-                >
-                  <span className="card-media relative block aspect-[4/3] overflow-hidden">
-                    <Img photo={service.photo} sizes="(min-width: 1024px) 400px, 92vw" className="object-cover" />
-                  </span>
-                  <span className="flex flex-1 flex-col gap-2.5 px-5 pt-5 pb-6">
-                    <span className="font-mono text-xs font-semibold tracking-[0.06em] text-muted">
-                      {String(i + 1).padStart(2, '0')} · {service.tag.toUpperCase()}
-                    </span>
-                    <span className="font-display text-[26px] leading-[1.05] font-extrabold uppercase [font-stretch:80%]">{service.name}</span>
-                    <span className="text-[15px] text-body">{service.summary}</span>
-                    <span className="mt-auto inline-flex items-center gap-2 pt-2 text-[15px] font-bold">
-                      See how it works
-                      <Icon name="arrow" size={18} />
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section aria-labelledby="price-h" className="container-site py-[clamp(56px,6vw,96px)]">
-        <div className="flex flex-wrap gap-[clamp(32px,5vw,72px)]">
-          <div className="min-w-0 flex-[1_1_360px]">
-            <p className="label mb-3.5 text-muted">Pricing</p>
-            <h2 id="price-h" className="h2 m-0 mb-4">
-              What sets the price
-            </h2>
-            <p className="m-0 max-w-[440px] text-[17px] text-body">
-              We don’t publish a flat rate because two jobs are rarely the same.
-              {priceFirst ? ' You hear the total before we load, and that’s the price you pay.' : ' Dispatch gives you the price when you call.'}
+      <section className="bg-white" aria-labelledby="services-h1">
+        <Breadcrumbs crumbs={crumbs} />
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-8 pb-12 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:pb-16">
+          <div>
+            <h1 id="services-h1" className="max-w-3xl text-4xl leading-[1.05] font-extrabold tracking-tight text-ink sm:text-5xl lg:text-6xl">
+              Recovery and Roadside Services in Dubai
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-600">
+              Whether the car needs carrying away or just a little help where it stands, one of these ten services will
+              cover it. Choose the one that sounds like your situation, or simply call and describe what happened.
             </p>
+            <CtaPair placement="services-hero" className="mt-8" />
           </div>
-          <ol className="m-0 grid min-w-0 flex-[1_1_560px] list-none grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-0.5 overflow-hidden rounded-[8px] border border-line bg-line p-0">
-            {PRICE_FACTORS.map((f) => (
-              <li key={f.letter} className="bg-white p-6">
-                <p className="m-0 font-display text-[40px] leading-none font-extrabold [font-stretch:70%]" aria-hidden="true">
-                  {f.letter}
-                </p>
-                <h3 className="mt-3 mb-1.5 text-[19px] font-bold">{f.title}</h3>
-                <p className="m-0 text-[15px] text-muted">{f.body}</p>
-              </li>
-            ))}
-          </ol>
+          <RoundedPhoto photo={PHOTOS.flatbedRecoveryTruckPickup} sizes="(min-width: 1024px) 50vw, 100vw" aspect="aspect-[16/9]" priority />
         </div>
       </section>
 
-      <section aria-label="Call dispatch" className="on-signal bg-signal">
-        <div className="container-site flex flex-wrap items-center justify-between gap-6 py-[clamp(36px,4vw,56px)]">
-          <p className="h-display m-0 text-[clamp(32px,4vw,56px)] leading-[0.95]">
-            Describe it on the phone.
-            <br />
-            We’ll pick the right truck.
-          </p>
-          <CallButton placement="services_band" variant="dark" />
+      <Section tone="zinc" className="py-14 lg:py-20">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICE_ITEMS.map((s) => (
+            <ServiceCard
+              key={s.slug}
+              href={`/services/${s.slug}`}
+              icon={s.icon}
+              title={s.name}
+              summary={s.summary}
+              headingLevel="h2"
+              cta={`About ${s.name.toLowerCase()}`}
+            />
+          ))}
         </div>
-      </section>
+      </Section>
+
+      <Section labelledBy="rely-h">
+        <div className="grid gap-12 lg:grid-cols-2">
+          <div>
+            <p className="text-sm font-bold tracking-wider text-brand uppercase">Our approach</p>
+            <h2 id="rely-h" className="mt-2 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+              Why drivers rely on {site.name}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-zinc-600">
+              A breakdown is stressful enough. We keep our side of it simple: a clear plan, careful handling and a car
+              delivered where you want it.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {REASONS.map((r) => (
+                <li key={r} className="flex items-start gap-3 text-sm text-zinc-700">
+                  <Icon name="check-circle" size={18} className="mt-0.5 shrink-0 text-brand" />
+                  {r}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-8">
+            <h3 className="text-xl font-bold text-ink">Not sure which service you need?</h3>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-600">
+              Describe what the car is doing and where it is. Dispatch will tell you whether it can be sorted on the spot or
+              needs to go on a truck.
+            </p>
+            <div className="mt-6 flex flex-col gap-3">
+              <a href={telHref()} data-track="call" data-placement="services-help" className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-brand-dark">
+                <Icon name="phone" size={18} />
+                Call {site.phone.display}
+              </a>
+              <a href={whatsappHref()} {...WA_LINK_PROPS} data-track="whatsapp" data-placement="services-help" className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-6 py-3.5 text-base font-semibold text-zinc-800 transition-colors hover:bg-zinc-100">
+                <Icon name="whatsapp" size={18} />
+                Describe it on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <CtaBand title="One call covers all ten services" lead="Tell us what happened and where. We work out the rest." />
     </>
   );
 }

@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
-import { alwaysOpen } from './claims';
 import { site } from './site';
 
-export const BRAND_SUFFIX = ` | ${site.name}`;
+/** "{Title} – Fast Car Recovery". */
+export const BRAND_SUFFIX = ` – ${site.name}`;
+
+/** Longest full title we aim for; longer area titles drop their tail. */
+const TITLE_BUDGET = 62;
 
 /** Absolute URL with no trailing slash (the home page is the bare origin). */
 export function absoluteUrl(path = '/'): string {
@@ -22,82 +25,90 @@ interface BuildMetadataInput {
   modifiedTime?: string;
 }
 
+export const fullTitle = (title: string): string => `${title}${BRAND_SUFFIX}`;
+
 /** One place that builds title, canonical, Open Graph and Twitter for every route. */
 export function buildMetadata({
   title,
   description,
   path,
-  ogImagePath,
+  ogImagePath = '/opengraph-image',
   ogType = 'website',
   publishedTime,
   modifiedTime,
 }: BuildMetadataInput): Metadata {
-  const fullTitle = `${title}${BRAND_SUFFIX}`;
+  const titleText = fullTitle(title);
   const url = absoluteUrl(path);
-  const images = ogImagePath ? [{ url: absoluteUrl(ogImagePath), width: 1200, height: 630, alt: title }] : undefined;
+  const images = [{ url: absoluteUrl(ogImagePath), width: 1200, height: 630, alt: title }];
 
   return {
-    title: { absolute: fullTitle },
+    title: { absolute: titleText },
     description,
     alternates: { canonical: url },
     openGraph: {
       type: ogType,
       url,
       siteName: site.name,
-      title: fullTitle,
+      title: titleText,
       description,
       locale: 'en_AE',
-      ...(images ? { images } : {}),
+      images,
       ...(ogType === 'article' ? { publishedTime, modifiedTime } : {}),
     },
     twitter: {
       card: 'summary_large_image',
-      title: fullTitle,
+      title: titleText,
       description,
-      ...(images ? { images: images.map((i) => i.url) } : {}),
+      images: images.map((i) => i.url),
     },
   };
 }
 
-/** Area titles drop ", Dubai" when the full title would run past ~65 characters. */
+/** "Car Towing {Area} | 24/7 Recovery", trimmed when the full title runs long. */
 export function areaTitle(areaName: string): string {
-  const long = `Car Recovery in ${areaName}, Dubai`;
-  return `${long}${BRAND_SUFFIX}`.length > 65 ? `Car Recovery in ${areaName}` : long;
+  const long = `Car Towing ${areaName} | 24/7 Recovery`;
+  return fullTitle(long).length > TITLE_BUDGET ? `Car Towing ${areaName} | 24/7` : long;
 }
 
-export const homeTitle = (): string =>
-  alwaysOpen() ? 'Car Recovery & Towing in Dubai, 24/7' : 'Car Recovery & Towing in Dubai';
+export const areaDescription = (areaName: string, hook: string): string =>
+  `Car recovery and towing in ${areaName}, Dubai. ${hook}`;
 
 /** Static page copy for metadata, kept with the titles so lengths can be tested. */
 export const PAGE_META = {
   home: {
+    title: 'Car Recovery & Towing Dubai | 24/7',
     description:
-      'Car towing, recovery and roadside assistance across all of Dubai. Call or WhatsApp dispatch, share your location, and we send the nearest available truck.',
+      'Car towing, recovery and roadside help anywhere in Dubai, day or night. Call or WhatsApp with your location and we send the nearest available truck.',
   },
   services: {
-    title: 'Roadside Assistance & Recovery Services in Dubai',
+    title: 'Recovery & Roadside Services in Dubai',
     description:
-      'Seven services in Dubai: car towing and recovery, roadside assistance, battery jump starts, flat tyre changes, fuel delivery, car lockouts and garage support.',
+      'Ten services across Dubai: towing, flatbed and accident recovery, motorcycles, roadside help, jump starts, tyres, fuel, lockouts and workshop support.',
   },
-  areas: {
-    title: 'Car Recovery Across Dubai',
+  locations: {
+    title: 'Car Recovery Locations in Dubai | 24/7',
     description:
-      'Car recovery and towing across all of Dubai, with local pickup tips for 21 busy areas from Bur Dubai to Silicon Oasis. Not listed? We still come to you.',
+      'Car towing and recovery across Dubai, with local pages for 21 busy areas from Bur Dubai to Silicon Oasis. Not on the list? We still come to you anywhere.',
   },
-  guides: {
-    title: 'Driver Guides',
+  dubai: {
+    title: 'Car Towing in All Dubai Areas | 24/7',
     description:
-      'Short, practical driver guides for Dubai roads: breakdowns on Sheikh Zayed Road, basement car parks, dead batteries, flat tyres, accidents and tow prices.',
+      'Car towing and roadside help in every part of Dubai: old town, new districts, highways and villa communities. Send us your pin and we send the nearest truck.',
+  },
+  blog: {
+    title: 'Driver Guides & Recovery Tips Dubai',
+    description:
+      'Practical guides for Dubai drivers: what to do after a breakdown on Sheikh Zayed Road, in a basement car park, with a dead battery, a flat tyre or a bump.',
   },
   about: {
-    title: 'About Us',
+    title: 'About Us | Dubai Car Recovery Team',
     description:
-      'Fast Car Recovery provides car recovery across Dubai. Meet the team, see our work and read the rules we follow on every job, and what to expect.',
+      'Fast Car Recovery helps Dubai drivers who are stuck, with towing, recovery and roadside help around the clock. Read how we work and what we stand for.',
   },
   contact: {
-    title: 'Contact Dispatch',
+    title: 'Contact Us | 24/7 Car Recovery Dubai',
     description:
-      'Contact Fast Car Recovery dispatch in Dubai by phone or WhatsApp. Send your location, vehicle and destination, and we arrange the right truck for the job.',
+      'Contact Fast Car Recovery in Dubai by phone or WhatsApp at any hour. Send your location, vehicle and destination and we arrange the right truck for you.',
   },
   privacy: {
     title: 'Privacy Notice',
@@ -110,6 +121,3 @@ export const PAGE_META = {
       'The terms that apply when Fast Car Recovery tows, recovers or helps with your vehicle in Dubai, including pricing, liability, payment and cancellations.',
   },
 } as const;
-
-export const areaDescription = (areaName: string, hook: string): string =>
-  `Car recovery and towing in ${areaName}, Dubai. ${hook}`;

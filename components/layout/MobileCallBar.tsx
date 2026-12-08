@@ -1,57 +1,44 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { trackAttributes } from '@/lib/analytics';
-import { telHref } from '@/lib/contact';
-import { routeContext } from '@/lib/route-context';
 import { Icon } from '@/components/ui/Icon';
-import { RouteWhatsAppLink } from './RouteWhatsAppLink';
-
-/** Pages mark their hero CTA row with this attribute. */
-export const HERO_CTA_ATTR = 'data-hero-ctas';
+import { telHref, whatsappHref, WA_LINK_PROPS } from '@/lib/contact';
+import { whatsappContextForPath } from '@/lib/route-context';
 
 /**
- * Fixed mobile Call / WhatsApp bar. Always in the DOM and the tab order.
- * On pages with a hero CTA row it slides up once that row leaves the viewport;
- * elsewhere it is visible immediately.
+ * Fixed mobile WhatsApp / Call bar (below lg). <main> carries matching bottom
+ * padding, so the bar never covers content. WhatsApp pre-fills the service
+ * or area of the current page.
  */
 export function MobileCallBar() {
-  const pathname = usePathname();
-  // Keyed by path so a stale "hero visible" never hides the bar on the next page.
-  const [heroOnScreen, setHeroOnScreen] = useState<{ path: string; visible: boolean } | null>(null);
-  const heroVisible = heroOnScreen?.path === pathname && heroOnScreen.visible;
-  const { service, area } = routeContext(pathname);
-
-  useEffect(() => {
-    const hero = document.querySelector(`[${HERO_CTA_ATTR}]`);
-    if (!hero || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(([entry]) =>
-      setHeroOnScreen({ path: pathname, visible: entry.isIntersecting }),
-    );
-    observer.observe(hero);
-    return () => observer.disconnect();
-  }, [pathname]);
-
+  const context = whatsappContextForPath(usePathname());
   return (
     <aside
-      aria-label="Call or WhatsApp dispatch"
-      className="callbar fixed inset-x-0 bottom-0 z-[var(--z-callbar)] grid grid-cols-[1.25fr_1fr] gap-2 border-t-[3px] border-signal bg-ink px-2 pt-2 pb-[calc(8px+env(safe-area-inset-bottom))] desk:hidden"
-      data-hidden={heroOnScreen?.path === pathname ? String(heroVisible) : 'auto'}
+      aria-label="Call or WhatsApp us"
       data-testid="mobile-callbar"
+      className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t border-zinc-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(0,0,0,0.08)] lg:hidden"
     >
       <a
-        href={telHref()}
-        className="btn btn-call min-h-14 text-lg"
-        {...trackAttributes('call', 'mobile_bar', { service: service?.waPhrase, area: area?.name })}
+        href={whatsappHref(context)}
+        {...WA_LINK_PROPS}
+        data-track="whatsapp"
+        data-placement="mobile-bar"
+        data-service={context.service}
+        data-area={context.area}
+        className="flex min-h-[53px] items-center justify-center gap-2 bg-wa py-3.5 font-semibold text-white active:bg-wa-dark"
       >
-        <Icon name="phone" />
-        Call now
-      </a>
-      <RouteWhatsAppLink placement="mobile_bar" className="btn btn-wa min-h-14 text-[17px]">
-        <Icon name="whatsapp" />
+        <Icon name="whatsapp" size={20} />
         WhatsApp
-      </RouteWhatsAppLink>
+      </a>
+      <a
+        href={telHref()}
+        data-track="call"
+        data-placement="mobile-bar"
+        className="flex min-h-[53px] items-center justify-center gap-2 bg-brand py-3.5 font-semibold text-white active:bg-brand-dark"
+      >
+        <Icon name="phone" size={20} />
+        Call Now
+      </a>
     </aside>
   );
 }

@@ -2,32 +2,24 @@ import { expect, test } from '@playwright/test';
 import { AREA_SLUGS, SERVICE_SLUGS } from '../../lib/catalog';
 import { sitemapPaths } from './helpers';
 
-const STATIC_ROUTES = ['/', '/services', '/areas', '/guides', '/about', '/contact', '/privacy', '/terms'];
+const STATIC_ROUTES = ['/', '/services', '/locations', '/locations/dubai', '/blog', '/about', '/contact', '/privacy', '/terms'];
 
-test('sitemap lists every page: 8 static, 7 services, 21 areas, 6 guides', async ({ request }) => {
+test('sitemap lists every page: 9 static, 10 services, 21 areas, 6 posts', async ({ request }) => {
   const paths = await sitemapPaths(request);
-  expect(paths).toHaveLength(42);
+  expect(paths).toHaveLength(46);
   for (const route of STATIC_ROUTES) expect(paths).toContain(route);
   for (const slug of SERVICE_SLUGS) expect(paths).toContain(`/services/${slug}`);
-  for (const slug of AREA_SLUGS) expect(paths).toContain(`/areas/${slug}`);
-  expect(paths.filter((p) => p.startsWith('/guides/'))).toHaveLength(6);
+  for (const slug of AREA_SLUGS) expect(paths).toContain(`/locations/${slug}`);
+  expect(paths.filter((p) => p.startsWith('/blog/'))).toHaveLength(6);
+  expect(paths.some((p) => p.startsWith('/areas') || p.startsWith('/guides'))).toBe(false);
 });
 
-test('services hub lists only the seven requested services', async ({ page }) => {
+test('services hub lists all ten services in order, each with an H2', async ({ page }) => {
   await page.goto('/services');
-  const serviceLinks = page.locator('section[aria-labelledby="all-h"] a[href^="/services/"]');
-  await expect(serviceLinks).toHaveCount(7);
-  for (const name of [
-    'Car Towing & Recovery',
-    'Roadside Assistance',
-    'Battery Jump Start',
-    'Flat Tyre Change',
-    'Fuel Delivery',
-    'Car Lockout Service',
-    'Garage & Workshop',
-  ]) {
-    await expect(serviceLinks.getByText(name, { exact: true })).toBeVisible();
-  }
+  const headings = page.locator('main a[href^="/services/"]:has(h2)');
+  await expect(headings).toHaveCount(10);
+  const hrefs = await headings.evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  expect(hrefs).toEqual(SERVICE_SLUGS.map((s) => `/services/${s}`));
 });
 
 test('every route returns 200, has one H1 and no horizontal overflow', async ({ page, request }) => {
@@ -45,7 +37,7 @@ test('every route returns 200, has one H1 and no horizontal overflow', async ({ 
   expect(problems).toEqual([]);
 });
 
-for (const path of ['/services/not-a-service', '/areas/not-an-area', '/guides/not-a-guide', '/no-such-page']) {
+for (const path of ['/services/not-a-service', '/locations/not-an-area', '/blog/not-a-post', '/no-such-page']) {
   test(`unknown slug ${path} returns a real 404 with Call and WhatsApp`, async ({ page }) => {
     const response = await page.goto(path);
     expect(response?.status()).toBe(404);
@@ -54,19 +46,6 @@ for (const path of ['/services/not-a-service', '/areas/not-an-area', '/guides/no
     await expect(page.locator('main a[href^="https://wa.me/"]').first()).toBeVisible();
   });
 }
-
-test('retired service URLs permanently redirect to the replacement service pages', async ({ request }) => {
-  const redirects = [
-    ['/services/flatbed-towing', '/services/car-towing-recovery'],
-    ['/services/accident-recovery', '/services/roadside-assistance'],
-    ['/services/sports-low-car-recovery', '/services/car-towing-recovery'],
-  ];
-  for (const [source, destination] of redirects) {
-    const response = await request.get(source, { maxRedirects: 0 });
-    expect(response.status(), source).toBe(308);
-    expect(new URL(response.headers().location ?? '', 'http://localhost').pathname).toBe(destination);
-  }
-});
 
 test('robots, llms.txt and the manifest are served', async ({ request }) => {
   const robots = await (await request.get('/robots.txt')).text();
@@ -77,13 +56,15 @@ test('robots, llms.txt and the manifest are served', async ({ request }) => {
   const text = await llms.text();
   expect(text).toContain('## Services');
   expect(text).toContain('## Not offered');
-  expect(text).toContain('All of Dubai');
+  expect(text).toContain('/locations/business-bay');
+  expect(text).toContain('/blog/');
+  expect(text).not.toMatch(/\/areas\/|\/guides\//);
   const manifest = await (await request.get('/manifest.webmanifest')).json();
-  expect(manifest.theme_color).toBe('#121417');
+  expect(manifest.theme_color).toBe('#E11924');
 });
 
 test('OG images render as 1200×630 PNGs', async ({ request }) => {
-  for (const path of ['/opengraph-image', '/services/car-towing-recovery/opengraph-image', '/areas/jlt/opengraph-image']) {
+  for (const path of ['/opengraph-image', '/services/car-towing/opengraph-image', '/locations/jlt/opengraph-image', '/blog/dead-battery-dubai-heat/opengraph-image']) {
     const res = await request.get(path);
     expect(res.status(), path).toBe(200);
     expect(res.headers()['content-type']).toBe('image/png');
