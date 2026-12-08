@@ -48,3 +48,18 @@ next-env.d.ts
 
 # Local SEO audit inputs and deliverables
 /Seo Working/
+
+# Build-kit material (design mocks, duplicate assets, build prompt).
+# Kept on disk for reference; the live site uses public/ and lib/ only.
+/design-reference/
+/MASTER_PROMPT.md
+
+# Local tooling and editor/OS clutter
+/.claude/settings.local.json
+/.vscode/
+/.idea/
+Thumbs.db
+desktop.ini
+*.log
+/blob-report/
+/playwright/.cache/
