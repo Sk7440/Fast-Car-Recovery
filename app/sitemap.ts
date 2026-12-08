@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { AREA_ITEMS } from '@/lib/areas';
-import { enforceGuard } from '@/lib/guard';
+import { enforceGuard, resolveSiteEnv } from '@/lib/guard';
 import { GUARD_SOURCES } from '@/lib/guard-sources';
 import { GUIDES } from '@/lib/guides';
 import { absoluteUrl } from '@/lib/seo';
@@ -8,7 +8,7 @@ import { SERVICE_ITEMS } from '@/lib/services';
 
 // Launch guard, content half: every build renders the sitemap once, so a
 // SITE_ENV=production build fails here if any content placeholder remains.
-enforceGuard(GUARD_SOURCES, process.env.SITE_ENV);
+enforceGuard(GUARD_SOURCES, resolveSiteEnv());
 
 /** Date the static pages' copy last changed. Update when you edit them. */
 const PAGES_UPDATED = '2026-11-30';

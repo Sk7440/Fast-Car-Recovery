@@ -1,5 +1,6 @@
 import { describe, expect, test, vi } from 'vitest';
-import { enforceGuard, LaunchBlockedError, scanSources, scanValue } from '@/lib/guard';
+import { enforceGuard, LaunchBlockedError, resolveSiteEnv, scanSources, scanValue } from '@/lib/guard';
+import { site } from '@/lib/site';
 import { GUARD_SOURCES } from '@/lib/guard-sources';
 
 const confirmedClaim = <T,>(value: T) => ({ value, confirmed: true, ask: 'x' });
@@ -27,7 +28,7 @@ describe('scanValue', () => {
       { open: { value: true, confirmed: false, ask: 'Is it 24/7?' }, price: confirmedClaim(true) },
       's',
     );
-    expect(issues).toEqual([{ path: 's.open', reason: 'not confirmed: Is it 24/7?' }]);
+    expect(issues).toEqual([{ path: 's.open', reason: 'not confirmed: Is it 24/7?', severity: 'warning' }]);
   });
 
   test('scans inside a confirmed claim value too', () => {
@@ -65,6 +66,25 @@ describe('enforceGuard', () => {
     expect(warn).toHaveBeenCalledOnce();
   });
 
+  test('unconfirmed claims warn but never block a production build', () => {
+    const warn = vi.fn();
+    const claims = [{ name: 'site', value: { open: { value: true, confirmed: false, ask: '24/7?' } } }];
+    expect(() => enforceGuard(claims, 'production', warn)).not.toThrow();
+    expect(warn).toHaveBeenCalledOnce();
+  });
+
+  test('only placeholders are listed in the production error', () => {
+    const mixed = [
+      { name: 'site', value: { url: 'https://www.example.ae', open: { value: true, confirmed: false, ask: 'x' } } },
+    ];
+    try {
+      enforceGuard(mixed, 'production');
+      expect.unreachable();
+    } catch (error) {
+      expect((error as LaunchBlockedError).issues.map((i) => i.path)).toEqual(['site.url']);
+    }
+  });
+
   test('passes silently when nothing is missing', () => {
     const warn = vi.fn();
     expect(enforceGuard([{ name: 'ok', value: { a: 'fine' } }], 'production', warn)).toEqual([]);
@@ -72,10 +92,26 @@ describe('enforceGuard', () => {
   });
 });
 
+describe('resolveSiteEnv', () => {
+  test('an explicit SITE_ENV wins', () => {
+    expect(resolveSiteEnv({ SITE_ENV: 'preview', VERCEL_ENV: 'production' })).toBe('preview');
+  });
+  test('a Vercel production deployment counts as production', () => {
+    expect(resolveSiteEnv({ VERCEL_ENV: 'production' })).toBe('production');
+  });
+  test('Vercel previews and local builds are not production', () => {
+    expect(resolveSiteEnv({ VERCEL_ENV: 'preview' })).toBeUndefined();
+    expect(resolveSiteEnv({})).toBeUndefined();
+  });
+});
+
 describe('current site config', () => {
-  test('is still blocked for launch until the client fills it in', () => {
-    const paths = scanSources(GUARD_SOURCES).map((i) => i.path);
-    expect(paths).not.toContain('site.phone.e164');
-    expect(paths).toContain('site.hours.twentyFourSeven');
+  test('uses the real canonical domain', () => {
+    expect(site.url).toBe('https://www.fastcarrecovery.ae');
+  });
+
+  test('has no placeholders, so a production build can run', () => {
+    const blockers = scanSources(GUARD_SOURCES).filter((i) => i.severity === 'blocker');
+    expect(blockers).toEqual([]);
   });
 });

@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "build:production": "cross-env SITE_ENV=production next build",
+    "build": "next build && node scripts/check-build-output.mjs",
+    "build:production": "cross-env SITE_ENV=production pnpm build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

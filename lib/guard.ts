@@ -1,21 +1,34 @@
 /**
- * Placeholder guard.
+ * Launch guard.
  *
  * Walks the site config and content data looking for anything the client has
- * not supplied or confirmed. Development warns; `SITE_ENV=production` throws at
- * build time with a readable list (wired in next.config.ts).
+ * not supplied or confirmed. Issues come in two levels:
+ *
+ *  - `blocker`: a placeholder that must never reach a live page (the
+ *    example.ae domain, the 050 000 0000 phone, `[CLIENT …]` or `TODO`).
+ *    `SITE_ENV=production` builds throw on these.
+ *  - `warning`: a business claim the client has not confirmed in writing, or
+ *    an area whose operational facts are unverified. These are reported on
+ *    every build but never stop a deploy; copy that depends on an
+ *    unconfirmed claim is switched off in lib/claims.ts instead.
  */
+
+export type GuardSeverity = 'blocker' | 'warning';
 
 export interface GuardIssue {
   /** Dotted path to the offending value, e.g. "site.phone.e164". */
   path: string;
   reason: string;
+  severity: GuardSeverity;
 }
 
 export interface GuardSource {
   name: string;
   value: unknown;
 }
+
+/** Strings that must never appear on a production page. Shared with scripts/check-build-output.mjs. */
+export const FORBIDDEN_OUTPUT = ['example.ae', '050 000 0000', '+971500000000', '[CLIENT', 'TODO'] as const;
 
 const STRING_MARKERS: ReadonlyArray<{ test: (s: string) => boolean; reason: string }> = [
   { test: (s) => s.includes('[CLIENT'), reason: 'contains a [CLIENT …] placeholder' },
@@ -36,6 +49,7 @@ function scanString(value: string, path: string): GuardIssue[] {
   return STRING_MARKERS.filter((marker) => marker.test(value)).map((marker) => ({
     path,
     reason: `${marker.reason}: "${value.length > 60 ? `${value.slice(0, 57)}…` : value}"`,
+    severity: 'blocker' as const,
   }));
 }
 
@@ -47,14 +61,22 @@ export function scanValue(value: unknown, path: string): GuardIssue[] {
 
   if (isClaim(value)) {
     const own: GuardIssue[] =
-      value.confirmed === true ? [] : [{ path, reason: `not confirmed: ${String(value.ask)}` }];
+      value.confirmed === true
+        ? []
+        : [{ path, reason: `not confirmed: ${String(value.ask)}`, severity: 'warning' }];
     return [...own, ...scanValue(value.value, `${path}.value`)];
   }
 
   const verification = value.verification;
   const unverified: GuardIssue[] =
     isRecord(verification) && verification.operational === false
-      ? [{ path, reason: 'verification.operational is false (client has not confirmed the facts)' }]
+      ? [
+          {
+            path,
+            reason: 'verification.operational is false (client has not confirmed the facts)',
+            severity: 'warning',
+          },
+        ]
       : [];
 
   const nested = Object.entries(value).flatMap(([key, child]) =>
@@ -67,23 +89,33 @@ export function scanSources(sources: readonly GuardSource[]): GuardIssue[] {
   return sources.flatMap((source) => scanValue(source.value, source.name));
 }
 
-export function formatIssues(issues: readonly GuardIssue[]): string {
+export function formatIssues(issues: readonly GuardIssue[], label = 'issue(s)'): string {
   const lines = issues.map((issue) => `  • ${issue.path} — ${issue.reason}`);
-  return [`${issues.length} launch blocker(s) found:`, ...lines].join('\n');
+  return [`${issues.length} ${label} found:`, ...lines].join('\n');
 }
 
 export class LaunchBlockedError extends Error {
   constructor(readonly issues: readonly GuardIssue[]) {
     super(
-      `SITE_ENV=production build refused.\n${formatIssues(issues)}\n\nFill these in lib/site.ts and lib/*.ts, then rebuild.`,
+      `SITE_ENV=production build refused.\n${formatIssues(issues, 'launch blocker(s)')}\n\nReplace these placeholders in lib/site.ts and lib/*.ts, then rebuild.`,
     );
     this.name = 'LaunchBlockedError';
   }
 }
 
 /**
- * Throw in production, warn otherwise. Returns the issues for callers that
- * want to report them.
+ * Resolve the guard environment. An explicit SITE_ENV wins; otherwise a
+ * Vercel production deployment counts as production, so the live site can
+ * never be built without the guard.
+ */
+export function resolveSiteEnv(env: Record<string, string | undefined> = process.env): string | undefined {
+  if (env.SITE_ENV) return env.SITE_ENV;
+  return env.VERCEL_ENV === 'production' ? 'production' : undefined;
+}
+
+/**
+ * Throw on blockers in production; warn about everything else. Returns all
+ * issues for callers that want to report them.
  */
 export function enforceGuard(
   sources: readonly GuardSource[],
@@ -92,7 +124,15 @@ export function enforceGuard(
 ): readonly GuardIssue[] {
   const issues = scanSources(sources);
   if (issues.length === 0) return issues;
-  if (env === 'production') throw new LaunchBlockedError(issues);
-  warn(`[site guard] ${formatIssues(issues)}\n(Warning only. SITE_ENV=production builds will fail.)`);
+
+  const blockers = issues.filter((issue) => issue.severity === 'blocker');
+  if (env === 'production' && blockers.length > 0) throw new LaunchBlockedError(blockers);
+
+  const warnings = issues.filter((issue) => issue.severity === 'warning');
+  const parts = [
+    blockers.length > 0 ? formatIssues(blockers, 'placeholder(s)') : '',
+    warnings.length > 0 ? formatIssues(warnings, 'unconfirmed fact(s)') : '',
+  ].filter(Boolean);
+  warn(`[site guard] ${parts.join('\n')}\n(Placeholders fail SITE_ENV=production builds; unconfirmed facts only warn.)`);
   return issues;
 }

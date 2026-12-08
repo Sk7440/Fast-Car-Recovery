@@ -13,9 +13,6 @@ export function LegalPage({ title, crumbs, doc }: LegalPageProps) {
     <section className="container-site pt-[clamp(28px,4vw,56px)] pb-[clamp(56px,6vw,96px)]">
       <Breadcrumbs crumbs={crumbs} />
       <h1 className="h-display m-0 text-[clamp(44px,6vw,88px)]">{title}</h1>
-      <p role="note" className="mt-6 mb-0 max-w-[760px] rounded-[8px] border-l-[6px] border-signal bg-white p-4 font-mono text-sm font-semibold">
-        {doc.reviewNote}
-      </p>
       <p className="mt-4 mb-10 text-sm text-muted">
         Last updated <time dateTime={doc.updatedAt}>{doc.updatedAt}</time>
       </p>

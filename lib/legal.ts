@@ -1,10 +1,10 @@
-import { site } from './site';
+import { site, type Claim } from './site';
 
 /**
- * Plain-language legal templates. Every section is marked for the client's
- * legal review; the launch guard blocks production until the markers go.
+ * Plain-language legal templates. The legal review is tracked as a claim:
+ * the launch guard reports it until the client's adviser signs off, but the
+ * note is internal and never rendered on the page.
  */
-export const LEGAL_REVIEW_MARKER = '[CLIENT LEGAL REVIEW]';
 
 export interface LegalSection {
   heading: string;
@@ -12,13 +12,17 @@ export interface LegalSection {
 }
 
 export interface LegalDoc {
-  reviewNote: string;
+  legalReview: Claim<boolean>;
   updatedAt: string;
   sections: readonly LegalSection[];
 }
 
 export const PRIVACY: LegalDoc = {
-  reviewNote: `${LEGAL_REVIEW_MARKER} This template must be reviewed against UAE data protection law before launch.`,
+  legalReview: {
+    value: true,
+    confirmed: false,
+    ask: 'Privacy notice reviewed against UAE data protection law by the client’s adviser?',
+  },
   updatedAt: '2026-11-30',
   sections: [
     {
@@ -63,7 +67,11 @@ export const PRIVACY: LegalDoc = {
 };
 
 export const TERMS: LegalDoc = {
-  reviewNote: `${LEGAL_REVIEW_MARKER} These terms are a plain-language starting point and must be reviewed by the client’s legal adviser before launch.`,
+  legalReview: {
+    value: true,
+    confirmed: false,
+    ask: 'Terms of service reviewed by the client’s legal adviser?',
+  },
   updatedAt: '2026-11-30',
   sections: [
     {

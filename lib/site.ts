@@ -118,7 +118,7 @@ export const PLACEHOLDER = {
 export const site: SiteConfig = {
   name: SITE_PUBLIC.name,
   legalName: undefined,
-  url: 'https://www.example.ae',
+  url: 'https://www.fastcarrecovery.ae',
   locale: 'en-AE',
   phone: { ...SITE_PUBLIC.phone },
   email: 'charsal214@gmail.com',

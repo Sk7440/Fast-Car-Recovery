@@ -1,12 +1,12 @@
 import type { NextConfig } from 'next';
-import { enforceGuard } from './lib/guard';
+import { enforceGuard, resolveSiteEnv } from './lib/guard';
 import { SITE_GUARD_SOURCES } from './lib/guard-site';
 import { securityHeaders } from './lib/security';
 import { site } from './lib/site';
 
 // Launch guard, config half: warns in development, throws when
 // SITE_ENV=production. Content data is checked in app/sitemap.ts.
-enforceGuard(SITE_GUARD_SOURCES, process.env.SITE_ENV);
+enforceGuard(SITE_GUARD_SOURCES, resolveSiteEnv());
 
 const nextConfig: NextConfig = {
   // Cache Components is off on purpose: this is a fully static site and the

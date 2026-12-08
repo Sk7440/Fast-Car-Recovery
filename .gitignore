@@ -63,3 +63,6 @@ desktop.ini
 *.log
 /blob-report/
 /playwright/.cache/
+
+# Fast Track design reference + before/after screenshots (local only)
+/.reference/
