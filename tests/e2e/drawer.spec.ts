@@ -24,6 +24,29 @@ test.describe('mobile drawer', () => {
     await expect(button).toHaveAttribute('aria-expanded', 'true');
   });
 
+  test('covers the full viewport height and every link is reachable', async ({ page, viewport }) => {
+    await menuButton(page).click();
+    const dialog = page.getByRole('dialog', { name: 'Menu' });
+    const box = await dialog.boundingBox();
+    expect(box?.y).toBe(0);
+    expect(Math.round(box?.height ?? 0)).toBe(viewport?.height);
+    // The drawer must not be clipped by the sticky header (backdrop-filter containing block).
+    const contact = dialog.getByRole('link', { name: 'Contact', exact: true });
+    await contact.scrollIntoViewIfNeeded();
+    await expect(contact).toBeInViewport();
+    await dialog.getByText('Services', { exact: true }).click();
+    await expect(dialog.getByRole('link', { name: 'Garage & Workshop' })).toBeVisible();
+    await expect(dialog.getByRole('link', { name: /WhatsApp Us/ })).toBeVisible();
+  });
+
+  test('scrolled down the page, the drawer still opens full screen', async ({ page, viewport }) => {
+    await page.evaluate(() => window.scrollTo(0, 2000));
+    await menuButton(page).click();
+    const box = await page.getByRole('dialog', { name: 'Menu' }).boundingBox();
+    expect(box?.y).toBe(0);
+    expect(Math.round(box?.height ?? 0)).toBe(viewport?.height);
+  });
+
   test('moves focus inside and traps Tab and Shift+Tab', async ({ page }) => {
     await menuButton(page).click();
     const dialog = page.getByRole('dialog', { name: 'Menu' });

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Icon } from '@/components/ui/Icon';
 import { AREA_MENU, SERVICE_MENU, type NavLink } from '@/lib/catalog';
 import { telHref, whatsappHref, WA_LINK_PROPS } from '@/lib/contact';
@@ -107,7 +108,13 @@ export function MobileDrawer({ phoneDisplay }: { phoneDisplay: string }) {
         <Icon name="menu" size={24} />
       </button>
 
-      {isOpen && (
+      {/*
+        Portalled to <body>: the sticky header uses backdrop-filter, which makes
+        it the containing block for fixed descendants. Rendered inside it, the
+        drawer was clipped to the header strip on mobile.
+      */}
+      {isOpen &&
+        createPortal(
         <div className="fixed inset-0 z-[60] lg:hidden">
           <div aria-hidden="true" className="absolute inset-0 bg-ink/60" onClick={close} />
           <div
@@ -165,8 +172,9 @@ export function MobileDrawer({ phoneDisplay }: { phoneDisplay: string }) {
               </a>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </>
   );
 }
