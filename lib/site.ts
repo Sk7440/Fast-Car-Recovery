@@ -121,7 +121,7 @@ export const site: SiteConfig = {
   url: 'https://www.fastcarrecovery.ae',
   locale: 'en-AE',
   phone: { ...SITE_PUBLIC.phone },
-  email: 'charsal214@gmail.com',
+  email: 'fastcarrecovery24@gmail.com',
   serviceAreaBusiness: {
     value: true,
     confirmed: true,
