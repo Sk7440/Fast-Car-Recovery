@@ -23,7 +23,7 @@ export const PRIVACY: LegalDoc = {
     confirmed: false,
     ask: 'Privacy notice reviewed against UAE data protection law by the client’s adviser?',
   },
-  updatedAt: '2026-11-30',
+  updatedAt: '2026-12-23',
   sections: [
     {
       heading: 'Who we are',
@@ -48,7 +48,7 @@ export const PRIVACY: LegalDoc = {
     {
       heading: 'Website analytics',
       paragraphs: [
-        'If analytics are switched on, we count which buttons are used (for example “call” or “WhatsApp” and where on the page). We never send message text, phone numbers or locations to analytics.',
+        'We use Google Analytics to see how many people visit, which pages they open and which buttons they use (for example “call” or “WhatsApp” and where on the page). Google Analytics sets its own cookies to do this. We never send message text, phone numbers or the location you share to analytics.',
       ],
     },
     {

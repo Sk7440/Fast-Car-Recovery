@@ -1,5 +1,5 @@
 /**
- * dataLayer events. Only placement and page context are sent — never message
+ * GA4 events. Only placement and page context are sent — never message
  * text, phone numbers or location (§12.3).
  */
 
@@ -14,10 +14,19 @@ declare global {
   }
 }
 
-export function track(payload: TrackEvent): void {
+/**
+ * Queue a gtag command. gtag.js only reads Arguments objects from the
+ * dataLayer (plain objects are for Tag Manager), so rest args won't do.
+ */
+const gtag: (command: 'event', name: TrackEvent['event'], params: Record<string, string>) => void = function () {
+  // eslint-disable-next-line prefer-rest-params
+  window.dataLayer?.push(arguments);
+};
+
+export function track({ event, ...params }: TrackEvent): void {
   if (typeof window === 'undefined') return;
   window.dataLayer = window.dataLayer ?? [];
-  window.dataLayer.push(payload);
+  gtag('event', event, params);
 }
 
 /** Data attributes that CTA anchors carry; read by AnalyticsListener. */

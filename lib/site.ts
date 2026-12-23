@@ -209,7 +209,7 @@ export const site: SiteConfig = {
     },
   },
   social: {},
-  analytics: {},
+  analytics: { ga4Id: 'G-GGXGGR7WES' },
   verification: {},
 };
 
