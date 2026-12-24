@@ -10,7 +10,7 @@ import { Icon, type IconName } from '@/components/ui/Icon';
 import { MapFacade } from '@/components/ui/MapFacade';
 import { AREAS, ALL_DUBAI } from '@/lib/catalog';
 import { allowed } from '@/lib/claims';
-import { homeFaqs } from '@/lib/faqs';
+import { homeAnswers, homeFaqs } from '@/lib/faqs';
 import { GUIDES } from '@/lib/guides';
 import { PHOTOS } from '@/lib/images';
 import { buildGraph, faqNode, webPageNode } from '@/lib/schema';
@@ -42,7 +42,7 @@ const VEHICLES: readonly { icon: IconName; label: string }[] = [
 ];
 
 const OPTIONS: readonly Feature[] = [
-  { icon: 'flatbed', title: 'Flatbed or tow: which one?', body: 'A flatbed carries the whole car. It is the safe choice for automatics, 4x4s and electric cars.' },
+  { icon: 'flatbed', title: 'Carried to a workshop', body: 'If the car cannot be driven, it rides on the deck to the garage, dealer or home address you choose.' },
   { icon: 'wrench', title: 'Fix it where it stands', body: 'Flat batteries, punctures and empty tanks can often be sorted at the roadside, with no tow needed.' },
   { icon: 'parking', title: 'Basements and car parks', body: 'Send the height limit from the ramp sign and we check the truck fits before it sets off.' },
   { icon: 'route', title: 'Planned transfers', body: 'Cars going to a buyer, body shop or storage can be booked ahead at a time that suits you.' },
@@ -57,7 +57,7 @@ const WHY: readonly Feature[] = [
 
 const STEPS: readonly Feature[] = [
   { icon: 'phone', title: 'Call or message', body: 'Phone or WhatsApp us. A map pin, the car model and a quick description are all we need to start.' },
-  { icon: 'truck', title: 'We send help', body: 'Dispatch picks the right truck or roadside kit for the job and sends the nearest one available.' },
+  { icon: 'truck', title: 'We send help', body: 'Dispatch works out whether the job needs the recovery truck or a roadside kit, then sends the driver to you.' },
   { icon: 'check-circle', title: 'Sorted on the spot or delivered', body: 'We fix the problem where the car stands, or load it and deliver it to the address you chose.' },
 ];
 
@@ -68,8 +68,9 @@ const HANDLING: readonly Feature[] = [
 ];
 
 export default function HomePage() {
+  const answers = homeAnswers();
   const faqs = allowed(homeFaqs());
-  const graph = buildGraph(SERVICE_ITEMS, [webPageNode('/', PAGE_META.home.title, PAGE_META.home.description, false), faqNode('/', faqs)]);
+  const graph = buildGraph(SERVICE_ITEMS, [webPageNode('/', PAGE_META.home.title, PAGE_META.home.description, false), faqNode('/', [...Object.values(answers), ...faqs])]);
 
   return (
     <>
@@ -78,12 +79,10 @@ export default function HomePage() {
 
       <Section className="py-16 lg:py-20" labelledBy="intro-h">
         <h2 id="intro-h" className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-          A car towing service in Dubai that answers at any hour
+          {answers.service.q}
         </h2>
         <p className="mt-5 max-w-4xl text-lg leading-relaxed text-zinc-600">
-          Fast Car Recovery moves cars that cannot move themselves and gets stranded drivers going again. From a dead
-          battery in a Deira car park to a damaged SUV on Sheikh Zayed Road, we listen first, explain what we will send,
-          and then send it. Ten services cover nearly every way a journey can stop, and our trucks travel to all of Dubai.
+          {answers.service.a}
         </p>
       </Section>
 
@@ -154,7 +153,8 @@ export default function HomePage() {
           ))}
         </div>
         <div className="mt-12">
-          <h3 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Choosing the right kind of help</h3>
+          <h3 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{answers.flatbed.q}</h3>
+          <p className="mt-4 max-w-4xl text-lg leading-relaxed text-zinc-600">{answers.flatbed.a}</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {OPTIONS.map((o) => (
               <article key={o.title} className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5">
@@ -197,13 +197,9 @@ export default function HomePage() {
         <AccentPhoto photo={PHOTOS.stockSzr} sizes="(min-width: 1024px) 45vw, 100vw" className="order-last lg:order-first" />
         <div>
           <h2 id="coverage-h" className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-            Wherever you stop in Dubai, we can reach you
+            {answers.coverage.q}
           </h2>
-          <p className="mt-4 text-lg text-zinc-600">
-            From the old lanes of Bur Dubai and Deira to the towers of the Marina and the quiet villa streets of Mirdif, we
-            work the whole city. That includes the main highways: Sheikh Zayed Road (E11), Al Khail Road (E44) and Mohammed
-            Bin Zayed Road (E311). These are some of the areas we serve most often:
-          </p>
+          <p className="mt-4 text-lg leading-relaxed text-zinc-600">{answers.coverage.a}</p>
           <ul className="mt-7 flex flex-wrap gap-2.5">
             <li>
               <AreaChip href={ALL_DUBAI.href} label="All of Dubai" />
@@ -218,7 +214,7 @@ export default function HomePage() {
       </Section>
 
       <Section tone="zinc" labelledBy="steps-h">
-        <SectionHeading id="steps-h" eyebrow="Three steps" title="From the first message to the drop-off" />
+        <SectionHeading id="steps-h" eyebrow="Three steps" title={answers.process.q} lead={answers.process.a} className="max-w-4xl" />
         <ol className="mt-12 grid gap-6 md:grid-cols-3">
           {STEPS.map((step, index) => (
             <li key={step.title} className="relative overflow-hidden rounded-2xl border border-zinc-200 bg-white p-7 shadow-sm">
@@ -233,14 +229,23 @@ export default function HomePage() {
         </ol>
       </Section>
 
+      <Section labelledBy="cost-h">
+        <SectionHeading id="cost-h" eyebrow="Prices" title={answers.cost.q} lead={answers.cost.a} className="max-w-4xl" />
+        <Link href="/blog/car-towing-cost-dubai" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-brand hover:underline">
+          What decides the price of a tow
+          <Icon name="arrow" size={16} />
+        </Link>
+      </Section>
+
       {/* Testimonials render only once real, consented reviews exist in the data. None yet. */}
 
       <Section id="vehicle-handling" labelledBy="handling-h">
         <SectionHeading
           id="handling-h"
           eyebrow="Special care"
-          title="Vehicles that need a lighter touch"
-          lead="Some cars need more planning than others. Tell us what you drive and we prepare before we arrive."
+          title={answers.handling.q}
+          lead={answers.handling.a}
+          className="max-w-4xl"
         />
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {HANDLING.map((h) => (
@@ -260,7 +265,7 @@ export default function HomePage() {
             <ContactRows />
             <CtaPair placement="home-contact" />
           </div>
-          <MapFacade query="Dubai" title="We cover the whole of Dubai" note="No office to visit. Our trucks come to wherever your car is." />
+          <MapFacade query="Dubai" title="We cover the whole of Dubai" note="No office to visit. Our recovery truck comes to wherever your car is." />
         </div>
       </Section>
 

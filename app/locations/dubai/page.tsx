@@ -52,7 +52,7 @@ export default function DubaiPage() {
         name="All of Dubai"
         waArea="Dubai"
         crumbs={crumbs}
-        intro="Our trucks are not tied to one district. From the Creek to the Marina and out to the newer communities along the E311, we go where the car is. Share your location and we send the nearest available truck."
+        intro="Our recovery truck is not tied to one district. From the Creek to the Marina and out to the newer communities along the E311, we go where the car is. Share your location and we send the truck to you."
         photo={PHOTOS.camaroResidential}
         placesLead="A sample of the districts, communities and roads we work in. If yours is missing, it is still covered."
         places={places}

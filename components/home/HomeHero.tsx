@@ -17,7 +17,7 @@ export function HomeHero() {
             Car Recovery & Towing in Dubai, Around the Clock
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-zinc-600">
-            Broken down, run flat or stuck in a car park? Send us your location and we send the nearest available truck,
+            Broken down, run flat or stuck in a car park? Send us your location and we come to you,
             whether you need a tow, a jump start, a tyre change or fuel.
           </p>
           <CtaPair placement="hero" className="mt-8" />
@@ -39,7 +39,7 @@ export function HomeHero() {
               className="absolute bottom-3 left-3 rounded-xl border border-sky-line bg-white px-3.5 py-2.5 shadow-lg sm:bottom-5 sm:left-5"
             >
               <p className="text-lg leading-tight font-extrabold text-navy-ink">Every Dubai district</p>
-              <p className="mt-0.5 text-xs font-medium text-navy-ink">Nearest truck sent to you</p>
+              <p className="mt-0.5 text-xs font-medium text-navy-ink">We come to your location</p>
             </div>
           </div>
         </div>

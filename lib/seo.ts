@@ -78,7 +78,7 @@ export const PAGE_META = {
   home: {
     title: 'Car Recovery & Towing Dubai | 24/7',
     description:
-      'Car towing, recovery and roadside help anywhere in Dubai, day or night. Call or WhatsApp with your location and we send the nearest available truck.',
+      'Car towing, recovery and roadside help anywhere in Dubai, day or night. Call or WhatsApp us with your location and our recovery truck comes to you.',
   },
   services: {
     title: 'Recovery & Roadside Services in Dubai',
@@ -93,7 +93,7 @@ export const PAGE_META = {
   dubai: {
     title: 'Car Towing in All Dubai Areas | 24/7',
     description:
-      'Car towing and roadside help in every part of Dubai: old town, new districts, highways and villa communities. Send us your pin and we send the nearest truck.',
+      'Car towing and roadside help in every part of Dubai: old town, new districts, highways and villa communities. Send us your pin and our truck comes to you.',
   },
   blog: {
     title: 'Driver Guides & Recovery Tips Dubai',

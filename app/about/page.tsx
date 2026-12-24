@@ -38,7 +38,7 @@ export default function AboutPage() {
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-zinc-600">
               We are a Dubai recovery team that comes to wherever your car has stopped. No showroom, no counter, just a phone
-              that is answered and trucks that go out to help.
+              that is answered and a recovery truck that goes out to help.
             </p>
             <CtaPair placement="about-hero" className="mt-8" />
           </div>
