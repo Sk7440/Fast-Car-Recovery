@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "seo/**"]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, typecheck, unit tests, build, e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # pnpm version comes from the "packageManager" field in package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      # Build before typecheck: next build generates next-env.d.ts and the
+      # route types that tsc reads. The build script also runs
+      # scripts/check-build-output.mjs.
+      - name: Build (production)
+        run: pnpm build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Duplicate-copy check
+        run: pnpm check:copy
+
+      # All Playwright projects are Chromium-based (Desktop Chrome device),
+      # so only Chromium is installed. Tests run against the production
+      # build via the webServer block in playwright.config.ts.
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: E2E tests
+        run: pnpm test:e2e
+
+      - name: Upload Playwright traces on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  lighthouse:
+    name: Lighthouse (report-only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Thresholds in lighthouserc.json are strict (performance >= 0.90,
+    # accessibility/best-practices/SEO = 1.00, LCP <= 2.0s, CLS <= 0.05,
+    # TBT <= 150ms, median of 3 mobile runs). Lab scores on shared CI
+    # runners vary, so this job reports but never blocks a merge. Tighten
+    # to blocking only after several stable green runs on main.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Build (production)
+        run: pnpm build
+
+      - name: Lighthouse CI (collect + assert, report-only)
+        run: pnpm exec lhci autorun
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          if-no-files-found: ignore
+          retention-days: 7
