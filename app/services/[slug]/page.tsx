@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -95,6 +96,61 @@ export default async function ServicePage({ params }: Props) {
           ))}
         </div>
       </Section>
+
+      {service.steps ? (
+        <Section tone="sky" labelledBy="steps-h">
+          <SectionHeading id="steps-h" title={`How ${service.name.toLowerCase()} works`} />
+          <ol className="mt-8 grid gap-4 sm:grid-cols-2">
+            {service.steps.map((step, i) => (
+              <li key={step.title} className="rounded-2xl border border-zinc-200 bg-white p-6">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-base font-extrabold text-white" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 text-lg font-bold text-ink">{step.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-zinc-600">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </Section>
+      ) : null}
+
+      {service.priceFactors ? (
+        <Section labelledBy="price-h" inner="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            id="price-h"
+            title={`What decides the price of ${service.name.toLowerCase()}?`}
+            lead="There is no fixed price list: every job is quoted on its own facts, and dispatch tells you the price for your job when you contact us. These are the things that move it up or down."
+            className="max-w-none"
+          />
+          <ul className="mt-8 space-y-3">
+            {service.priceFactors.map((factor) => (
+              <li key={factor} className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-5">
+                <Icon name="check-circle" size={20} className="mt-0.5 shrink-0 text-brand" />
+                <span className="text-[15px] leading-relaxed text-zinc-700">{factor}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-[15px] leading-relaxed text-zinc-600">
+            Send your location pin, the car model and where it should go, and dispatch quotes for that exact job. Payment is cash or online, before or after the job.
+          </p>
+        </Section>
+      ) : null}
+
+      {service.relatedLinks ? (
+        <Section tone="zinc" labelledBy="related-h">
+          <SectionHeading id="related-h" title="Related help, areas and guides" />
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {service.relatedLinks.map((link) => (
+              <li key={link.href} className="rounded-2xl border border-zinc-200 bg-white p-6">
+                <Link href={link.href} className="text-base font-bold text-brand hover:underline">
+                  {link.label}
+                </Link>
+                <p className="mt-2 text-[15px] leading-relaxed text-zinc-600">{link.blurb}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
 
       <Section tone="zinc" labelledBy="faq-h" inner="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <SectionHeading id="faq-h" title={`${service.name}: your questions`} className="max-w-none" />

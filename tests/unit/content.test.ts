@@ -2,10 +2,12 @@ import { describe, expect, test } from 'vitest';
 import { AREA_META_HOOK } from '@/lib/area-meta';
 import { ALSO_COVERED, AREA_ITEMS } from '@/lib/areas';
 import { AREA_SLUGS, SERVICE_SLUGS } from '@/lib/catalog';
+import { areaPlaces } from '@/lib/areas';
 import { homeFaqs } from '@/lib/faqs';
 import { GUIDES } from '@/lib/guides';
 import { areaDescription, areaTitle, fullTitle, PAGE_META } from '@/lib/seo';
 import { SERVICE_ITEMS } from '@/lib/services';
+import sitemap from '@/app/sitemap';
 
 /** Every sentence of copy an area page renders from its own data. */
 function areaSentences(area: (typeof AREA_ITEMS)[number]): string[] {
@@ -63,6 +65,52 @@ describe('area pages are not doorway pages', () => {
     }
   });
 
+
+  test('every intro is answer-first: service, area, Dubai, 24 hours, phone', () => {
+    for (const area of AREA_ITEMS) {
+      const first = area.intro.split(/(?<=[.!?])\s+/)[0];
+      expect(first, area.slug).toMatch(/car recovery/i);
+      expect(first, area.slug).toContain(area.name.split(' & ')[0]);
+      expect(first, area.slug).toContain('Dubai');
+      expect(first, area.slug).toContain('24 hours');
+      expect(first, area.slug).toContain('+971 50 164 5421');
+      expect(area.updatedAt, area.slug).toBe('2026-12-26');
+    }
+  });
+
+  test('pairwise similarity of area copy stays under 30% (8-word shingles)', () => {
+    const body = (area: (typeof AREA_ITEMS)[number]) =>
+      [area.intro, ...area.accessNotes.map((n) => n.body), ...area.faqs.map((f) => f.a)].join(' ');
+    const sentencesOf = (text: string) =>
+      text.split(/(?<=[.!?])\s+/).map((x) => x.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const sets = AREA_ITEMS.map((a) => new Set(sentencesOf(body(a)).flatMap((x) => shingles(x, 8))));
+    let worst = 0;
+    let pair = '';
+    for (let i = 0; i < AREA_ITEMS.length; i++) {
+      for (let j = i + 1; j < AREA_ITEMS.length; j++) {
+        const shared = [...sets[i]].filter((x) => sets[j].has(x)).length;
+        const sim = shared / Math.min(sets[i].size, sets[j].size);
+        if (sim > worst) { worst = sim; pair = `${AREA_ITEMS[i].slug} vs ${AREA_ITEMS[j].slug}`; }
+      }
+    }
+    expect(worst, pair).toBeLessThan(0.3);
+  });
+
+  test('priority services, guide and places are real, with no placeholder spots', () => {
+    const guideSlugs = new Set(GUIDES.map((g) => g.slug));
+    for (const area of AREA_ITEMS) {
+      expect(area.priorityServices, area.slug).toHaveLength(3);
+      for (const slug of area.priorityServices) expect(SERVICE_SLUGS, area.slug).toContain(slug);
+      expect(new Set(area.priorityServices).size, area.slug).toBe(3);
+      expect(guideSlugs, area.slug).toContain(area.guideSlug);
+      for (const place of areaPlaces(area)) {
+        expect(place, area.slug).not.toMatch(/somewhere else|another tower/i);
+      }
+    }
+    const businessBay = AREA_ITEMS.find((a) => a.slug === 'business-bay');
+    expect(businessBay && areaPlaces(businessBay)).toContain('Bay Avenue');
+  });
+
   test('operational facts stay unverified until the client confirms', () => {
     expect(AREA_ITEMS.every((a) => a.verification.operational === false)).toBe(true);
   });
@@ -94,6 +142,68 @@ describe('catalogue completeness', () => {
       expect(service.types, service.slug).toHaveLength(4);
       expect(service.faqs.filter((f) => !f.requires).length, service.slug).toBeGreaterThanOrEqual(5);
     }
+  });
+
+  test('all ten service pages answer first and carry steps, price factors and links', () => {
+    const priority = [...SERVICE_SLUGS];
+    const validHrefs = new Set([
+      ...SERVICE_ITEMS.map((s) => `/services/${s.slug}`),
+      ...AREA_ITEMS.map((a) => `/locations/${a.slug}`),
+      '/locations/dubai',
+      ...GUIDES.map((g) => `/blog/${g.slug}`),
+    ]);
+    for (const slug of priority) {
+      const service = SERVICE_ITEMS.find((s) => s.slug === slug);
+      expect(service, slug).toBeDefined();
+      if (!service) continue;
+      expect(service.intro, slug).toContain('+971 50 164 5421');
+      expect(service.intro, slug).toContain('Dubai');
+      expect(service.intro, slug).toContain('24 hours');
+      expect(service.steps?.length, slug).toBeGreaterThanOrEqual(4);
+      expect(service.priceFactors?.length, slug).toBeGreaterThanOrEqual(4);
+      expect(service.relatedLinks?.length, slug).toBeGreaterThanOrEqual(4);
+      for (const link of service.relatedLinks ?? []) {
+        expect(validHrefs.has(link.href), `${slug} -> ${link.href}`).toBe(true);
+        expect(link.label.length, `${slug} -> ${link.href}`).toBeGreaterThan(15);
+      }
+      expect(service.updatedAt, slug).toBe('2026-12-26');
+    }
+  });
+
+  test('sitemap lastmod dates are honest per page', () => {
+    const byPath = new Map(sitemap().map((entry) => [new URL(entry.url).pathname, String(entry.lastModified)]));
+    expect(byPath.get('/services/car-towing')).toBe('2026-12-26');
+    expect(byPath.get('/services/motorcycle-recovery')).toBe('2026-12-26');
+    expect(byPath.get('/blog/car-towing-cost-dubai')).toBe('2026-12-26');
+    expect(byPath.get('/blog/dead-battery-dubai-heat')).toBe('2026-11-30');
+    expect(byPath.get('/about')).toBe('2026-12-24');
+    expect(byPath.get('/contact')).toBe('2026-12-22');
+    expect(byPath.get('/privacy')).toBe('2026-12-23');
+    expect(byPath.get('/terms')).toBe('2026-11-30');
+  });
+
+  test('the towing-cost guide is a full answer: 800+ words, factor table, FAQs', () => {
+    const guide = GUIDES.find((g) => g.slug === 'car-towing-cost-dubai');
+    expect(guide).toBeDefined();
+    if (!guide) return;
+    const text = [
+      guide.standfirst,
+      ...guide.blocks.flatMap((b) =>
+        b.type === 'p' || b.type === 'h2'
+          ? [b.text]
+          : b.type === 'ul' || b.type === 'dont'
+            ? [...b.items]
+            : b.type === 'note'
+              ? [b.lead, b.text]
+              : [b.caption, ...b.head, ...b.rows.flat()],
+      ),
+      ...(guide.faqs ?? []).flatMap((f) => [f.q, f.a]),
+    ].join(' ');
+    expect(text.split(/\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(800);
+    expect(guide.blocks.some((b) => b.type === 'table')).toBe(true);
+    expect(guide.faqs?.length).toBeGreaterThanOrEqual(4);
+    expect(guide.updatedAt).toBe('2026-12-26');
+    expect(text).not.toMatch(/\b(AED|dirhams?)\s*\d/i);
   });
 
   test('guide references point to active services', () => {

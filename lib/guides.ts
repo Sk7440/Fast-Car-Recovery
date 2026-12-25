@@ -22,7 +22,8 @@ export type GuideBlock =
   | { type: 'h2'; id: string; text: string }
   | { type: 'ul'; items: readonly string[] }
   | { type: 'note'; lead: string; text: string }
-  | { type: 'dont'; title: string; items: readonly string[] };
+  | { type: 'dont'; title: string; items: readonly string[] }
+  | { type: 'table'; caption: string; head: readonly [string, string]; rows: readonly (readonly [string, string])[] };
 
 export interface GuideItem {
   slug: string;
@@ -42,6 +43,8 @@ export interface GuideItem {
   blocks: readonly GuideBlock[];
   /** Interactive "at the roadside now?" checklist, when the guide has one. */
   checklist?: readonly string[];
+  /** Visible FAQs under the article; also emitted as FAQ schema. */
+  faqs?: readonly { q: string; a: string }[];
   relatedServices: readonly ServiceSlug[];
   relatedAreas: readonly AreaSlug[];
   /** WhatsApp context for this guide's CTA. */
@@ -154,27 +157,65 @@ export const GUIDES: readonly GuideItem[] = [
     short: 'Price of a tow',
     category: 'costs',
     excerpt: 'Distance, vehicle, access and the job, and the one question to ask before loading.',
-    standfirst: 'Two tows are rarely the same job, which is why most recovery services quote per call. Here is what goes into the number.',
-    minutes: 4,
+    standfirst:
+      'Quick answer: there is no single fixed price for a tow in Dubai, because no two jobs are the same. The quote follows the distance, the vehicle, the access and the work involved, and it is agreed per job before the car is loaded. Here is how each part moves the number, and how to get a quote you can trust.',
+    minutes: 5,
     image: PHOTOS.rangeRoverDay,
     author: AUTHOR,
     publishedAt: PUBLISHED,
-    updatedAt: PUBLISHED,
+    updatedAt: '2026-12-26',
     blocks: [
-      { type: 'h2', id: 'distance', text: 'Distance' },
-      { type: 'p', text: 'The distance from where the car is to where it is going makes up much of the cost. Give an exact destination, not just an area, so the quote is accurate.' },
-      { type: 'h2', id: 'vehicle', text: 'The vehicle' },
-      { type: 'p', text: 'Size and weight matter, and so does whether the car rolls, steers and brakes. A car with a locked wheel or no steering takes longer to load.' },
-      { type: 'h2', id: 'access', text: 'Access' },
-      { type: 'p', text: 'A car on a quiet street is simpler than one three levels underground, on a highway shoulder or on sand. Low-clearance cars need more care on the ramp.' },
-      { type: 'h2', id: 'job', text: 'The job itself' },
-      { type: 'p', text: 'A jump start or fuel delivery is a shorter job than a full accident recovery. Some roadside jobs end in a tow anyway if the fix doesn’t work, so ask what happens in that case.' },
-      { type: 'h2', id: 'ask', text: 'The question to ask before loading' },
-      { type: 'p', text: 'Ask for the total price, including any extras, before the car goes on the deck. Confirm where it is going and how you will pay. If the answer is vague, ask again.' },
-      { type: 'ul', items: ['Exact pickup point and destination', 'Make, model and whether it rolls', 'Parking level or highway position', 'The total price, agreed before loading'] },
+      { type: 'h2', id: 'no-fixed-price', text: 'Why there is no fixed price list' },
+      { type: 'p', text: 'A short move across one neighbourhood and a cross-city recovery from a highway shoulder are both called a tow, but they are very different amounts of work. One takes a driver and a truck for a short round trip. The other can mean a long drive to reach you, careful loading in a difficult spot, and a long carry to the garage. A single published price would either overcharge the easy jobs or fall apart on the hard ones, so honest recovery services quote per job instead.' },
+      { type: 'p', text: 'That does not mean the price should be a surprise. With the right details, dispatch can quote for your exact job on the call, before the truck sets off. The sections below explain what goes into that quote, so you can see why two quotes for what sounds like the same tow can differ, and what to tell dispatch so your quote is accurate the first time.' },
+      { type: 'h2', id: 'distance', text: 'Distance: both legs of the trip' },
+      { type: 'p', text: 'Distance is usually the biggest part of the price, and it has two legs. The first is the carry itself, from where the car sits to where it is going. The second is the drive to reach you, because the truck starts from wherever it finished its last job. A car two streets from the garage is a smaller job than the same car carried from one end of Dubai to the other.' },
+      { type: 'p', text: 'This is why an exact destination matters more than a rough area. Telling dispatch the garage name, a map pin or a building name lets them measure the real trip instead of guessing. If you have not chosen a garage yet, say so. The quote can be given for the likely options, and you can decide before anything is loaded.' },
+      { type: 'h2', id: 'vehicle', text: 'The vehicle: size, weight and condition' },
+      { type: 'p', text: 'A small saloon and a large SUV do not load the same way. Size and weight decide which truck is sent and how much deck the car takes. Condition matters just as much. A car that rolls, steers and brakes can be driven or winched on smoothly. A car with a locked wheel, broken steering, no keys or damage underneath needs slower, more careful work, and sometimes extra equipment.' },
+      { type: 'p', text: 'The drivetrain counts too. Automatics, four-wheel-drives, electric and hybrid cars should travel with every wheel off the road, which means a flatbed rather than a lift-and-roll tow. Low sports cars need a gentler loading angle so the front splitter and sills clear the ramp. None of this is a reason for a vague price. It is a reason to give dispatch the make and model, so the right truck comes first time.' },
+      { type: 'h2', id: 'access', text: 'Access: where the car is sitting' },
+      { type: 'p', text: 'A car on a quiet street with room around it is the simplest job there is. The same car three levels underground, in a tight tower car park, on a highway hard shoulder or on soft sand takes longer and needs more care. Basement height limits can decide whether the truck can reach the car at all, which is why the height sign at the ramp entrance is worth a photo.' },
+      { type: 'p', text: 'Access at the drop-off end counts as well. A workshop with a yard is easy. A villa driveway on a narrow street, a dealer with a busy forecourt or a building that needs security clearance all add time. When you call, describe both ends of the trip honestly. Surprises at either end are what turn a firm quote into an argument.' },
+      { type: 'h2', id: 'job', text: 'The job itself: fix, carry, or both' },
+      { type: 'p', text: 'Not every call ends with a car on a deck. A jump start, a spare wheel fitted or a can of fuel is a shorter job than a full recovery, and it is priced as one. The honest question to ask is what happens if the fix does not work. If a jump start fails and the car then needs carrying to a garage, you should know how that changes the price before the driver starts, not after.' },
+      { type: 'p', text: 'Accident recovery sits at the other end. Damaged wheels, leaking fluids, a police report to wait for or a car held in a yard all add work before the carry even begins. That is not padding. It is the difference between loading a healthy car and moving one that has to be handled slowly so the damage does not get worse.' },
+      { type: 'h2', id: 'time', text: 'Time of day and availability' },
+      { type: 'p', text: 'Recovery runs around the clock, including nights, weekends and public holidays, and a call at three in the morning is a different job from one in the middle of the working day. How far the nearest available truck has to travel also plays a part. You cannot control either of these, but you are entitled to hear the full price that follows from them before you agree to anything.' },
+      { type: 'h2', id: 'factors-table', text: 'The price factors at a glance' },
+      {
+        type: 'table',
+        caption: 'What moves a towing quote up or down in Dubai. Prices are quoted per job, so there are no fixed amounts to list.',
+        head: ['Factor', 'What dispatch is weighing'],
+        rows: [
+          ['Distance to reach you', 'How far the truck travels before the job even starts'],
+          ['Carry distance', 'Pickup point to the exact drop-off address'],
+          ['Vehicle size and weight', 'Small saloon, large SUV, pickup or van, and which truck it needs'],
+          ['Vehicle condition', 'Rolls and steers, or locked wheels, no keys and damage underneath'],
+          ['Drivetrain and ride height', 'Automatics, 4x4s, EVs and low cars that need a flatbed and a gentle angle'],
+          ['Access at pickup', 'Street, basement level, highway shoulder, tight car park or sand'],
+          ['Access at drop-off', 'Workshop yard, villa driveway, dealer forecourt or building security'],
+          ['The job itself', 'Roadside fix, full carry, or a fix that may turn into a carry'],
+          ['Accident complications', 'Damage, leaks, police paperwork or a yard release'],
+          ['Time of day', 'Nights, weekends and public holidays, and truck availability'],
+        ],
+      },
+      { type: 'h2', id: 'get-a-quote', text: 'How to get an accurate quote' },
+      { type: 'p', text: 'A good quote takes a short call or a WhatsApp message with the right details. Send these five things and dispatch can price the real job instead of a guess:' },
+      { type: 'ul', items: ['A map pin for the car, plus the parking level and height limit if it is underground', 'The make and model, and whether it rolls, steers and has keys', 'What happened: breakdown, puncture, flat battery, accident or locked keys', 'The exact destination: garage name, dealer, home address or a pin', 'Anything unusual: leaking fluid, a locked wheel, a low splitter, no spare'] },
+      { type: 'p', text: 'Then ask the one question that protects you: what is the total price, agreed before loading, and how do I pay? Cash or online payment, before or after the job, should be confirmed on the same call. If the answer is vague, ask again. A service that will not name its price before the car goes on the deck is telling you something.' },
+      { type: 'note', lead: 'Comparing quotes?', text: 'Compare the total for the same job: same pickup, same destination, same truck type. A low number that grows on arrival is not cheaper than a firm quote given on the call.' },
+      { type: 'dont', title: 'Don’t', items: ['Accept a price with no destination agreed', 'Let the car be loaded before the total is confirmed', 'Hide damage or access problems to get a lower quote; they surface on site anyway'] },
     ],
-    relatedServices: ['car-towing', 'roadside-assistance', 'garage-services'],
-    relatedAreas: ['business-bay', 'deira', 'jvc'],
+    faqs: [
+      { q: 'How much does car recovery cost in Dubai?', a: 'It depends on the job: the distance, the vehicle, the access and the work involved. That is why quotes are given per job. Send your pin, the car model and the destination, and dispatch quotes for that exact trip before the truck sets off.' },
+      { q: 'Why will nobody give me a fixed price list?', a: 'Because a short neighbourhood move and a cross-city accident recovery are different amounts of work. A single list price would overcharge easy jobs or collapse on hard ones. A per-job quote, agreed before loading, is the honest version.' },
+      { q: 'When do I find out the total price?', a: 'On the call, before anything is loaded, once dispatch has your pin, the car model and the destination. Confirm the total and how you will pay before the car goes on the deck.' },
+      { q: 'Does a roadside fix cost the same as a tow?', a: 'No. A jump start, a spare wheel or fuel is a shorter job than carrying the car. Ask what happens to the price if the fix does not work and the car needs a garage after all.' },
+      { q: 'How can I keep the price down honestly?', a: 'Give exact details first time, choose a destination before the truck arrives, and have the keys and access ready. Accurate information prevents wasted trips, which is where extra cost creeps in.' },
+    ],
+    relatedServices: ['car-towing', 'flatbed-recovery', 'roadside-assistance', 'garage-services'],
+    relatedAreas: ['business-bay', 'deira', 'jvc', 'sheikh-zayed-road'],
     metaDescription:
       'What decides the cost of car towing in Dubai: distance, vehicle, access and the job itself, plus the one question to ask before your car is loaded.',
   },

@@ -1,4 +1,4 @@
-import { AREAS, ZONES, type AreaRef, type AreaSlug, type ZoneKey } from './catalog';
+import { AREAS, ZONES, type AreaRef, type AreaSlug, type ServiceSlug, type ZoneKey } from './catalog';
 import { PHOTOS, type SitePhoto } from './images';
 
 /**
@@ -24,6 +24,10 @@ export interface AreaItem extends AreaRef {
   spots: readonly string[];
   accessNotes: readonly [AccessNote, AccessNote, AccessNote];
   nearby: readonly AreaSlug[];
+  /** Services most relevant to this area's breakdown pattern, linked descriptively. */
+  priorityServices: readonly [ServiceSlug, ServiceSlug, ServiceSlug];
+  /** Driver guide most relevant to this area. */
+  guideSlug: string;
   faqs: ReadonlyArray<{ q: string; a: string }>;
   heroImage?: SitePhoto;
   verification: { geography: boolean; operational: boolean; reviewedAt?: string };
@@ -33,12 +37,13 @@ export interface AreaItem extends AreaRef {
 type AreaContent = Omit<AreaItem, keyof AreaRef | 'verification' | 'updatedAt'>;
 
 const UNVERIFIED = { geography: false, operational: false } as const;
-const UPDATED = '2026-11-30';
+/** Area copy rewritten in the 26 Dec 2026 course-application pass (Bundle 3). */
+const UPDATED = '2026-12-26';
 
 const CONTENT: Record<AreaSlug, AreaContent> = {
   'bur-dubai': {
     intro:
-      'Bur Dubai packs old souks, narrow lanes and busy main roads into a small patch beside the Creek. Pickups here are mostly about finding a spot where the truck can stop without blocking a one-way street. Name the nearest landmark, such as Al Fahidi or a BurJuman entrance, and the driver can plan the approach.',
+      'Car recovery in Bur Dubai, Dubai, runs 24 hours a day — call or WhatsApp +971 50 164 5421 with your pin and nearest landmark. Around Al Fahidi, Khalid Bin Al Waleed Road and the Creek-side souks, one-way lanes and paid-parking streets decide where the truck can load, so naming a wider side road helps. Flat batteries and cars boxed in by evening parking are everyday jobs here.',
     anchors: ['Khalid Bin Al Waleed Road', 'Al Fahidi', 'Creek side'],
     spots: ['Al Fahidi', 'Khalid Bin Al Waleed Road', 'Creek side', 'Near BurJuman', 'Somewhere else'],
     accessNotes: [
@@ -47,6 +52,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · KHALID BIN AL WALEED RD', title: 'Wait on the pavement', body: 'If the car stops on Khalid Bin Al Waleed Road, switch on the hazards and wait on the pavement rather than beside the car.' },
     ],
     nearby: ['al-mankhool', 'deira', 'al-jaddaf', 'trade-centre'],
+    priorityServices: ['battery-jump-start', 'flat-tyre', 'car-towing'],
+    guideSlug: 'dead-battery-dubai-heat',
     faqs: [
       { q: 'Can the recovery truck get into the lanes near Al Fahidi?', a: 'Some of the old lanes are too tight for a recovery truck. Dispatch will suggest the closest road it can reach and work out the rest with you.' },
       { q: 'Can you collect from a building car park in Bur Dubai?', a: 'Yes, when the entrance is tall enough for the truck. Send the height shown at the entrance.' },
@@ -55,7 +62,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   'al-mankhool': {
     intro:
-      'Al Mankhool is mostly mid-rise apartment blocks set around Al Mankhool Road, a short walk from BurJuman. Breakdowns here tend to happen in building car parks or on side streets lined with parked cars. Give us the building name and whether the car is underground.',
+      'Car recovery in Al Mankhool, Dubai, answers 24 hours a day on +971 50 164 5421, by call or WhatsApp. Mid-rise blocks around Al Mankhool Road, a short walk from BurJuman, mean most pickups start in covered building parking or on side streets lined with parked cars. Send the building name, parking level and ramp height so dispatch can judge access before setting off.',
     anchors: ['Al Mankhool Road', 'BurJuman'],
     spots: ['Al Mankhool Road', 'Near BurJuman', 'Apartment building', 'Side street', 'Somewhere else'],
     accessNotes: [
@@ -64,6 +71,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · AL MANKHOOL ROAD', title: 'Side street if it rolls', body: 'If the car still moves, a quieter side street is safer than the main road for loading.' },
     ],
     nearby: ['bur-dubai', 'trade-centre', 'deira', 'jumeirah'],
+    priorityServices: ['battery-jump-start', 'car-lockout', 'car-towing'],
+    guideSlug: 'basement-car-park-breakdown',
     faqs: [
       { q: 'My car is in covered parking under my building. Can you get it out?', a: 'Send the height limit and the level. When the truck can’t fit, the car may first need to come up to street level.' },
       { q: 'I don’t know the building number.', a: 'After your first WhatsApp message, share your live location. The driver can find you from that.' },
@@ -72,7 +81,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   deira: {
     intro:
-      'Deira runs from the souks on Baniyas Road out through Al Rigga, with heavy traffic funnelling onto the Al Maktoum and Garhoud bridges. Loading on a main road here needs care, so a side street or car park helps. Near a bridge, say which side of the Creek you are on.',
+      'Deira, Dubai car recovery is available 24 hours a day: phone or WhatsApp +971 50 164 5421 and say which side of the Creek you are on. From Baniyas Road souks through Al Rigga, traffic funnels onto the Al Maktoum and Garhoud bridges, so loading usually works better from a side street or car park. Bridge stops, hotel car parks and no-starts near the souks are common calls.',
     anchors: ['Al Rigga', 'Baniyas Road', 'Al Maktoum Bridge', 'Garhoud Bridge'],
     spots: ['Al Rigga', 'Baniyas Road', 'Al Maktoum Bridge', 'Garhoud Bridge', 'Somewhere else'],
     accessNotes: [
@@ -81,6 +90,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · BANIYAS ROAD', title: 'Busy kerbs by the Creek', body: 'Loading bays along Baniyas Road are often full of trade vehicles. A nearby side street or car park is usually easier for loading.' },
     ],
     nearby: ['bur-dubai', 'dubai-festival-city', 'al-mankhool', 'mirdif'],
+    priorityServices: ['accident-recovery', 'car-towing', 'battery-jump-start'],
+    guideSlug: 'minor-accident-moving-your-car',
     faqs: [
       { q: 'The car has stopped on one of the bridges. What do I do?', a: 'In a live lane, call 999 first. Once the police have made it safe, call us with your direction of travel.' },
       { q: 'Can you collect from a car park near the souks?', a: 'If its entrance is tall enough for the truck, yes. Send the car park name and the height limit.' },
@@ -89,7 +100,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   'downtown-dubai': {
     intro:
-      'Downtown Dubai is towers, deep basements and the loop of Sheikh Mohammed bin Rashid Boulevard. Most calls here start in a residential car park several levels down. Send the tower name, the level and the height limit so we know what we are dealing with before we set off.',
+      'For car recovery in Downtown Dubai, Dubai, call or WhatsApp +971 50 164 5421 at any hour — cover runs 24 hours a day. Towers around Sheikh Mohammed bin Rashid Boulevard and Financial Centre Road park cars several basement levels down, so the tower name, level, bay and height limit matter more than a street address. Valet handovers and flat batteries after long office days are frequent here.',
     anchors: ['Sheikh Mohammed bin Rashid Boulevard', 'Financial Centre Road', 'Tower basements'],
     spots: ['The Boulevard', 'Financial Centre Road', 'Tower basement', 'Mall car park', 'Somewhere else'],
     accessNotes: [
@@ -98,6 +109,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · VALET & SECURITY', title: 'Tell building security', body: 'Many towers manage access through security or valet. Let them know a recovery truck is coming so the barrier can be opened.' },
     ],
     nearby: ['business-bay', 'trade-centre', 'sheikh-zayed-road', 'al-jaddaf'],
+    priorityServices: ['flatbed-recovery', 'battery-jump-start', 'car-lockout'],
+    guideSlug: 'basement-car-park-breakdown',
     faqs: [
       { q: 'The car is three levels down. Can a recovery truck reach it?', a: 'It depends on the ramp height and turning space. Send a photo of the height sign; if the truck can’t go down, we talk through getting the car up to a level it can reach.' },
       { q: 'Can I arrange collection while I’m at work?', a: 'Yes, as long as someone can hand over the keys and building security expects us.' },
@@ -106,15 +119,17 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   'business-bay': {
     intro:
-      'Business Bay mixes office and residential towers along the canal, with Marasi Drive on the water and Al Khail Road along the edge. Tower basements and drop-off lanes are where most pickups happen. Tell us the building and the parking level and the driver comes prepared.',
-    anchors: ['Al Khail Road (E44)', 'Marasi Drive', 'Tower basements'],
-    spots: ['Marasi Drive', 'Al Khail Road (E44)', 'Tower basement', 'Canal side', 'Another tower'],
+      'Business Bay, Dubai car recovery, 24 hours a day: call +971 50 164 5421 or WhatsApp your building name and parking level. Office and residential towers line Marasi Drive along the canal, with Al Khail Road (E44) on the district edge and Bay Avenue between them. Basement height limits, security barriers and drop-off lanes shape most pickups, alongside no-starts after work.',
+    anchors: ['Al Khail Road (E44)', 'Marasi Drive', 'Bay Avenue', 'Dubai Canal'],
+    spots: ['Marasi Drive', 'Al Khail Road (E44)', 'Bay Avenue', 'Dubai Canal boardwalk', 'Tower basement'],
     accessNotes: [
       { label: '01 · TOWER CAR PARKS', title: 'Send the height limit', body: 'The maximum height is usually printed at the top of the ramp. A photo of it shows straight away whether the recovery truck fits or the car must come up first.' },
       { label: '02 · BUILDING ACCESS', title: 'Tell security we’re coming', body: 'Some buildings ask for the recovery truck’s plate before opening the barrier. Let the concierge know and we share it once a truck is assigned.' },
       { label: '03 · AL KHAIL ROAD (E44)', title: 'Barrier first, then call', body: 'Stopped on the E44? Switch on hazards and get behind the barrier. Then send your direction and the last exit you passed.' },
     ],
     nearby: ['downtown-dubai', 'trade-centre', 'al-jaddaf', 'sheikh-zayed-road'],
+    priorityServices: ['flatbed-recovery', 'battery-jump-start', 'car-towing'],
+    guideSlug: 'basement-car-park-breakdown',
     faqs: [
       { q: 'Can you collect from a tower basement in Business Bay?', a: 'Often, yes. Send the level and the height limit and we confirm before setting off.' },
       { q: 'Can you take my car to a workshop in Al Quoz?', a: 'Yes, or anywhere else in Dubai. The workshop name helps us price the full trip.' },
@@ -124,7 +139,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   'trade-centre': {
     intro:
-      'Trade Centre sits at the city end of Sheikh Zayed Road, around the Dubai World Trade Centre halls and the towers beside them. Event days bring heavy traffic and closed lanes. Tell us whether you are on the main road, a service road or inside a car park.',
+      'Car recovery near Trade Centre, Dubai, is on call 24 hours a day — ring or WhatsApp +971 50 164 5421 and say whether you are on Sheikh Zayed Road, a service road or in a car park. The Dubai World Trade Centre halls bring event-day closures and heavy traffic to the towers around them. Exhibition car park no-starts and service-road loading are the usual jobs.',
     anchors: ['Dubai World Trade Centre', 'Sheikh Zayed Road'],
     spots: ['Exhibition halls', 'Service road', 'Sheikh Zayed Road', 'Office tower', 'Somewhere else'],
     accessNotes: [
@@ -133,6 +148,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · SHEIKH ZAYED ROAD', title: 'Direction matters', body: 'On the main road, say whether you were heading towards Abu Dhabi or towards Deira, and the last interchange you passed.' },
     ],
     nearby: ['sheikh-zayed-road', 'downtown-dubai', 'al-mankhool', 'business-bay'],
+    priorityServices: ['roadside-assistance', 'battery-jump-start', 'fuel-delivery'],
+    guideSlug: 'sheikh-zayed-road-breakdown-what-to-do',
     faqs: [
       { q: 'My car broke down in the exhibition car park.', a: 'Send the car park name, the zone and the nearest hall number. When entry is controlled, you may need to meet the driver at the gate.' },
       { q: 'Can you reach me on the service road by the towers?', a: 'Yes. Service roads are the easiest place to load here; give us the nearest tower name.' },
@@ -141,7 +158,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   'sheikh-zayed-road': {
     intro:
-      'Sheikh Zayed Road (E11) is the main artery through Dubai, with many lanes each way and numbered interchanges along its length. A breakdown here is about safety first and an exact position second. Get behind the barrier, then tell us your direction and the last interchange.',
+      'Car recovery on Sheikh Zayed Road, Dubai, runs 24 hours a day — get behind the barrier, then call or WhatsApp +971 50 164 5421 with your direction and last interchange. The E11 carries many lanes each way past numbered interchanges, so that direction-and-interchange pair locates you better than a district name. Hard-shoulder stops, fuel run-outs and accident moves are typical here.',
     anchors: ['E11', 'Numbered interchanges'],
     spots: ['Towards Abu Dhabi', 'Towards Deira / Sharjah', 'Service road', 'Interchange slip road', 'Somewhere else'],
     accessNotes: [
@@ -150,6 +167,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · LIVE LANES', title: 'Stopped in a lane? Call 999', body: 'If the car stopped in a live lane and you can’t move it, call 999 first. Recovery comes after the police have made the lane safe.' },
     ],
     nearby: ['trade-centre', 'downtown-dubai', 'al-barsha', 'jlt'],
+    priorityServices: ['accident-recovery', 'flatbed-recovery', 'fuel-delivery'],
+    guideSlug: 'sheikh-zayed-road-breakdown-what-to-do',
     faqs: [
       { q: 'Can you pick up from the hard shoulder?', a: 'Yes, once you are safely behind the barrier. Send your direction, the last interchange and a landmark you can see.' },
       { q: 'I don’t know which interchange I passed.', a: 'Share your live location on WhatsApp, or name a tower, metro station or bridge in view.' },
@@ -158,25 +177,26 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   'dubai-marina-jbr': {
     intro:
-      'Dubai Marina and JBR are towers packed around the water, with The Walk along the beach and Al Sufouh Road behind. Many residents park several levels underground, and weekends bring slow traffic and busy drop-off lanes. Give us the tower name and level and we plan around it.',
-    anchors: ['Al Sufouh Road', 'The Walk, JBR', 'Marina basements'],
-    spots: ['Marina tower', 'The Walk, JBR', 'Al Sufouh Road', 'Marina basement', 'Another tower'],
+      'Dubai Marina and JBR, Dubai car recovery answers 24 hours a day on +971 50 164 5421 — call or WhatsApp with your tower name and parking level. Towers crowd the marina water and The Walk at JBR, with Al Sufouh Road behind them and residents parking several levels underground. Weekend drop-off traffic, basement height limits and valet handovers are the regular complications.',
+    anchors: ['Al Sufouh Road', 'The Walk, JBR', 'Marina Walk', 'Dubai Marina Mall'],
+    spots: ['Marina Walk', 'The Walk, JBR', 'Dubai Marina Mall', 'Al Sufouh Road', 'Marina basement'],
     accessNotes: [
       { label: '01 · MARINA BASEMENTS', title: 'Measure twice', body: 'Basement entrances here vary a lot in height. Send the figure from the sign at the ramp; it decides whether the truck can go in.' },
       { label: '02 · THE WALK', title: 'Weekend crowds', body: 'Around The Walk, traffic is slow and loading spots are scarce at weekends. A building’s service entrance is often the better pickup point.' },
       { label: '03 · AL SUFOUH ROAD', title: 'Use a side road', body: 'If the car fails on Al Sufouh Road, try to turn into a side road or a building entrance before calling.' },
     ],
     nearby: ['jlt', 'al-barsha', 'emirates-hills', 'jumeirah'],
+    priorityServices: ['flatbed-recovery', 'battery-jump-start', 'car-lockout'],
+    guideSlug: 'basement-car-park-breakdown',
     faqs: [
       { q: 'Can you get to a car parked under a Marina tower?', a: 'If the ramp height allows it. Send the tower name, level and height limit, and dispatch confirms first.' },
       { q: 'Where should the truck stop at JBR?', a: 'Tell us your building and we suggest a service or drop-off entrance rather than The Walk itself.' },
       { q: 'My building’s security won’t let trucks in. What now?', a: 'Ask them where recovery vehicles usually load. We can meet you there if the car can be moved to it.' },
     ],
-    heroImage: PHOTOS.camaroResidential,
   },
   jlt: {
     intro:
-      'Jumeirah Lakes Towers is a grid of lettered clusters around artificial lakes, beside Sheikh Zayed Road. The cluster letter is the most useful thing you can give us. Most pickups are from podium or basement car parks.',
+      'Car recovery in JLT, Dubai, 24 hours a day: give your cluster letter first when you WhatsApp or call +971 50 164 5421. Lettered clusters ring the lakes beside Sheikh Zayed Road, and most cars sit in podium or basement car parks rather than on the street. Cluster, tower, level and bay together get the driver to the right ramp without circling.',
     anchors: ['Clusters A–Z', 'E11 access'],
     spots: ['Cluster A–H', 'Cluster I–P', 'Cluster Q–Z', 'Podium parking', 'Somewhere else'],
     accessNotes: [
@@ -185,6 +205,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · E11 ACCESS', title: 'Leaving Sheikh Zayed Road', body: 'If the car fails on the slip road into JLT, put the hazards on and get clear of the traffic. Tell us which exit you took.' },
     ],
     nearby: ['dubai-marina-jbr', 'emirates-hills', 'al-barsha', 'jvc'],
+    priorityServices: ['battery-jump-start', 'flat-tyre', 'roadside-assistance'],
+    guideSlug: 'dead-battery-dubai-heat',
     faqs: [
       { q: 'Which details help the driver find me in JLT?', a: 'The cluster letter, the tower name, the parking level and the bay number.' },
       { q: 'Can you jump-start a car on a podium level?', a: 'Usually, yes. Send the level and bay; if it still won’t start, we can arrange recovery.' },
@@ -193,7 +215,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   jumeirah: {
     intro:
-      'Jumeirah is low-rise villas and beach-side streets between Jumeirah Beach Road and Al Wasl Road. Most cars break down at a villa gate or on a residential street, where there is usually room for the truck. Give us the villa number or the nearest landmark.',
+      'Jumeirah, Dubai car recovery, 24 hours a day — WhatsApp your villa number or nearest landmark to +971 50 164 5421, or phone dispatch. Low-rise villas and beach streets sit between Jumeirah Beach Road and Al Wasl Road, so most pickups happen at a gate, on a residential street or by a beach car park. Flat tyres after beach trips and driveway no-starts are common.',
     anchors: ['Jumeirah Beach Road', 'Al Wasl Road'],
     spots: ['Jumeirah Beach Road', 'Al Wasl Road', 'Villa street', 'Beach car park', 'Somewhere else'],
     accessNotes: [
@@ -202,6 +224,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · AL WASL ROAD', title: 'Pull off if you can', body: 'On Al Wasl Road, turn into a side street before stopping if the car still moves.' },
     ],
     nearby: ['al-mankhool', 'al-barsha', 'downtown-dubai', 'trade-centre'],
+    priorityServices: ['flat-tyre', 'battery-jump-start', 'flatbed-recovery'],
+    guideSlug: 'flat-tyre-no-spare',
     faqs: [
       { q: 'Can a recovery truck load from inside a villa compound?', a: 'Often, if the gate is wide enough and the driveway is level. Mention any slope or tight turn.' },
       { q: 'My car has stopped near a beach car park.', a: 'Send the beach or car park name and your live location; beach car parks are hard to describe.' },
@@ -210,7 +234,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   'al-barsha': {
     intro:
-      'Al Barsha spreads across numbered sub-districts, from Mall of the Emirates to the villa streets behind it. The sub-district number and nearest landmark get the driver to you. Mall and hotel car parks are common pickup points.',
+      'For car recovery in Al Barsha, Dubai, call or WhatsApp +971 50 164 5421 any time — help runs 24 hours a day. Numbered sub-districts spread from Mall of the Emirates to the villa streets behind it, so your sub-district number plus a landmark pins the spot. Mall car park batteries, locked keys and villa-street collections make up most calls.',
     anchors: ['Al Barsha 1–3', 'Mall of the Emirates'],
     spots: ['Al Barsha 1', 'Al Barsha 2', 'Al Barsha 3', 'Mall of the Emirates', 'Somewhere else'],
     accessNotes: [
@@ -219,6 +243,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · VILLA STREETS', title: 'Room to load', body: 'Villa streets usually have space for the recovery truck, but check that no cars are parked across your gate.' },
     ],
     nearby: ['jlt', 'jumeirah', 'dubai-hills', 'sheikh-zayed-road'],
+    priorityServices: ['battery-jump-start', 'car-lockout', 'car-towing'],
+    guideSlug: 'dead-battery-dubai-heat',
     faqs: [
       { q: 'My car won’t start in the mall car park.', a: 'Send the zone and level. Many no-start problems are batteries, which can often be jumped where the car stands.' },
       { q: 'Can you reach a villa in Al Barsha 3?', a: 'Yes. Share your location pin on WhatsApp after the first message.' },
@@ -227,7 +253,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   jvc: {
     intro:
-      'Jumeirah Village Circle is a ring of numbered districts between Hessa Street and Al Khail Road. The circular layout makes directions confusing, so a district number or building name helps. Many buildings have basement or podium parking.',
+      'JVC, Dubai car recovery, 24 hours a day: WhatsApp your district number and building name to +971 50 164 5421, or call dispatch. Numbered districts ring the circle between Hessa Street and Al Khail Road, and the circular roads make verbal directions unreliable. Basement and podium parking, new-build roadworks and morning no-starts are what dispatch hears about most.',
     anchors: ['Hessa Street', 'Al Khail Road'],
     spots: ['Hessa Street side', 'Al Khail Road side', 'Apartment building', 'Villa street', 'Somewhere else'],
     accessNotes: [
@@ -236,6 +262,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · MAIN ROADS', title: 'Coming off Hessa Street', body: 'If the car fails on Hessa Street or Al Khail Road, get to the shoulder, switch on hazards and note the last exit.' },
     ],
     nearby: ['dubai-hills', 'al-barsha', 'jlt', 'emirates-hills'],
+    priorityServices: ['battery-jump-start', 'flat-tyre', 'fuel-delivery'],
+    guideSlug: 'flat-tyre-no-spare',
     faqs: [
       { q: 'Directions in JVC are confusing. What should I send?', a: 'Your district number, building name and a live location pin. That is usually enough.' },
       { q: 'Can you get into my building’s basement in JVC?', a: 'When the ramp height allows. Send a photo of the height sign.' },
@@ -244,7 +272,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   'emirates-hills': {
     intro:
-      'Emirates Hills is a gated villa community, so the first step is getting the truck past security. Tell the gate the recovery truck is coming, or give us a contact who can authorise it. Inside, wide roads and driveways usually leave room to load.',
+      'Car recovery in Emirates Hills, Dubai, 24 hours a day — WhatsApp or call +971 50 164 5421, then warn the gate a truck is coming. This gated villa community checks visitors at security, so authorising the visit in advance is the step that saves waiting. Wide internal roads and driveways usually leave room to load, including low sports cars with the right ramp angle.',
     anchors: ['Gated villa community', 'Gate pass and security'],
     spots: ['Main gate', 'Villa driveway', 'Community road', 'Somewhere else'],
     accessNotes: [
@@ -253,6 +281,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · HOUSE STAFF', title: 'Who hands over the keys?', body: 'If you won’t be home, tell us which member of staff or neighbour will meet the driver.' },
     ],
     nearby: ['jlt', 'dubai-marina-jbr', 'jvc', 'dubai-hills'],
+    priorityServices: ['flatbed-recovery', 'battery-jump-start', 'car-towing'],
+    guideSlug: 'car-towing-cost-dubai',
     faqs: [
       { q: 'Will security let a recovery truck in?', a: 'Usually, once a resident authorises the visit. Give us your villa number and tell the gate in advance.' },
       { q: 'Can you collect a car while I’m travelling?', a: 'Yes, if someone can hand over the keys and security has approved the visit.' },
@@ -261,7 +291,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   'dubai-hills': {
     intro:
-      'Dubai Hills mixes villa communities, apartment buildings and Dubai Hills Mall, between Al Khail Road and Umm Suqeim Street. Gated sections need security approval and the mall has large multi-level car parks. Say which cluster or building you are near.',
+      'Dubai Hills, Dubai car recovery, 24 hours a day: WhatsApp your cluster, building or mall zone to +971 50 164 5421, or call. Villa communities and apartments sit between Al Khail Road and Umm Suqeim Street, with Dubai Hills Mall and its multi-level car parks in the middle. Gated-cluster approvals and mall no-starts are the two patterns dispatch plans around.',
     anchors: ['Al Khail Road', 'Umm Suqeim Street', 'Dubai Hills Mall'],
     spots: ['Dubai Hills Mall', 'Villa cluster', 'Apartment building', 'Umm Suqeim Street', 'Somewhere else'],
     accessNotes: [
@@ -270,6 +300,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · UMM SUQEIM STREET', title: 'Stop where it’s safe', body: 'If the car fails on Umm Suqeim Street or Al Khail Road, get onto the shoulder and note the last junction.' },
     ],
     nearby: ['al-barsha', 'jvc', 'emirates-hills', 'nad-al-sheba'],
+    priorityServices: ['battery-jump-start', 'car-lockout', 'flat-tyre'],
+    guideSlug: 'dead-battery-dubai-heat',
     faqs: [
       { q: 'My car broke down in Dubai Hills Mall car park.', a: 'Send the zone, level and entrance. A flat battery can often be jumped right there.' },
       { q: 'Do I need to arrange access to my villa cluster?', a: 'If your cluster is gated, yes. Let security know a recovery truck is on its way.' },
@@ -278,7 +310,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   mirdif: {
     intro:
-      'Mirdif is a villa district near the airport, crossed by Algeria Road and Tripoli Street, with City Centre Mirdif at one edge. Streets are residential and usually have room for a recovery truck. A villa number, or the nearest mosque or school, is the quickest way to find you.',
+      'Car recovery in Mirdif, Dubai, 24 hours a day: send a villa number or location pin by WhatsApp to +971 50 164 5421, or ring dispatch. Algeria Road and Tripoli Street cross this villa district near the airport, with City Centre Mirdif at one edge. Residential streets usually leave room for the truck, and home no-starts plus mall car park batteries are everyday work.',
     anchors: ['Algeria Road', 'Tripoli Street', 'City Centre Mirdif'],
     spots: ['City Centre Mirdif', 'Algeria Road', 'Tripoli Street', 'Villa street', 'Somewhere else'],
     accessNotes: [
@@ -287,6 +319,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · TRIPOLI STREET', title: 'Busy main road', body: 'If the car stops on Tripoli Street or Algeria Road, get it to the shoulder if you can and wait clear of traffic.' },
     ],
     nearby: ['al-mizhar', 'deira', 'dubai-festival-city', 'dubai-silicon-oasis'],
+    priorityServices: ['battery-jump-start', 'flat-tyre', 'car-towing'],
+    guideSlug: 'dead-battery-dubai-heat',
     faqs: [
       { q: 'Can you load from outside my villa in Mirdif?', a: 'Usually, yes. Make sure nothing is parked across your gate.' },
       { q: 'My car won’t start at City Centre Mirdif.', a: 'Send the zone and level. A dead battery can often be jumped in the bay.' },
@@ -295,7 +329,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   'al-mizhar': {
     intro:
-      'Al Mizhar is a quiet residential area of villas, split into numbered sections near Al Khawaneej Road. Streets are wide but similar, so a location pin matters more than a street name. Let us know which section you are in.',
+      'Al Mizhar, Dubai car recovery, 24 hours a day: send your section number and a live pin to +971 50 164 5421 on WhatsApp, or call. Numbered villa sections near Al Khawaneej Road have wide but lookalike streets, so the pin matters more than a street name. Driveway jump-starts and quiet-street collections are the typical jobs in this part of east Dubai.',
     anchors: ['Al Mizhar 1–4', 'Al Khawaneej Road'],
     spots: ['Al Mizhar 1', 'Al Mizhar 2', 'Al Mizhar 3–4', 'Al Khawaneej Road', 'Somewhere else'],
     accessNotes: [
@@ -304,6 +338,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · AL KHAWANEEJ ROAD', title: 'Shoulder, then call', body: 'If you stop on Al Khawaneej Road, switch on hazards and get the car onto the shoulder if it still rolls.' },
     ],
     nearby: ['mirdif', 'deira', 'dubai-silicon-oasis'],
+    priorityServices: ['battery-jump-start', 'fuel-delivery', 'roadside-assistance'],
+    guideSlug: 'dead-battery-dubai-heat',
     faqs: [
       { q: 'The driver can’t find my villa.', a: 'Send a live location pin on WhatsApp and keep your phone on.' },
       { q: 'Can you jump-start my car at home in Al Mizhar?', a: 'Yes. Tell us the make and whether the dash lights come on.' },
@@ -312,7 +348,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   'dubai-festival-city': {
     intro:
-      'Dubai Festival City sits on the Creek near the Garhoud Bridge, with Festival City Mall, hotels and residential towers. Mall car parks, hotel entrances and the bridge approaches are the usual pickup points. Tell us whether you are in a car park or on the road.',
+      'Car recovery in Dubai Festival City, Dubai, 24 hours a day: WhatsApp +971 50 164 5421 or call dispatch at any hour. Festival City Mall, hotels and residential towers sit on the Creek near the Garhoud Bridge approaches. Mall car park zones, hotel entrances and bridge-approach stops are where pickups usually happen, so say which of those you are in.',
     anchors: ['Festival City Mall', 'Garhoud Bridge side'],
     spots: ['Festival City Mall', 'Hotel entrance', 'Residential tower', 'Garhoud Bridge approach', 'Somewhere else'],
     accessNotes: [
@@ -321,6 +357,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · HOTELS', title: 'Ask the concierge', body: 'At a hotel, the concierge can often tell the driver where trucks are allowed to stop.' },
     ],
     nearby: ['deira', 'al-jaddaf', 'dubai-creek-harbour', 'mirdif'],
+    priorityServices: ['battery-jump-start', 'car-lockout', 'accident-recovery'],
+    guideSlug: 'basement-car-park-breakdown',
     faqs: [
       { q: 'My car is in the Festival City Mall car park.', a: 'Send the zone, level and entrance. If it’s a flat battery, we may be able to jump it there.' },
       { q: 'Can you collect from a hotel entrance?', a: 'Yes. Let the hotel know a recovery truck is due so it can be waved through.' },
@@ -329,7 +367,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   'al-jaddaf': {
     intro:
-      'Al Jaddaf runs along the Creek, with Culture Village, the waterfront and a growing number of new towers and hotels. Construction can change which roads are open. Give us the building or hotel name and the entrance you can reach.',
+      'Car recovery in Al Jaddaf, Dubai, runs 24 hours a day — phone or WhatsApp +971 50 164 5421 with the building or hotel name. Culture Village and the waterfront line this Creek-side district, where new towers keep opening and construction still moves access roads. Basement height limits and finding the open entrance are the details dispatch asks about first.',
     anchors: ['Culture Village', 'Al Jaddaf waterfront'],
     spots: ['Culture Village', 'Waterfront', 'Hotel', 'New tower', 'Somewhere else'],
     accessNotes: [
@@ -338,6 +376,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · CULTURE VILLAGE', title: 'Name the building', body: 'In Culture Village, the building or hotel name is more useful to the driver than the street.' },
     ],
     nearby: ['dubai-creek-harbour', 'dubai-festival-city', 'business-bay', 'bur-dubai'],
+    priorityServices: ['flatbed-recovery', 'battery-jump-start', 'car-towing'],
+    guideSlug: 'basement-car-park-breakdown',
     faqs: [
       { q: 'Can you collect from a new tower in Al Jaddaf?', a: 'Yes, if the car park entrance is tall enough. Send the height limit.' },
       { q: 'The road to my building is closed.', a: 'Tell us the nearest open road or entrance and we meet you there.' },
@@ -346,7 +386,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   'dubai-creek-harbour': {
     intro:
-      'Dubai Creek Harbour is a newer district of towers beside the Ras Al Khor wildlife sanctuary, reached from Ras Al Khor Road. Basement parking and ongoing construction shape most pickups. Tell us the tower name and the access road you used.',
+      'Dubai Creek Harbour, Dubai car recovery, 24 hours a day: send your tower name and access road by WhatsApp to +971 50 164 5421, or call. Newer residential towers stand beside the Ras Al Khor wildlife sanctuary, reached from Ras Al Khor Road. Underground parking and shifting construction entrances shape most collections, along with stops on the busy approach road.',
     anchors: ['Ras Al Khor Road'],
     spots: ['Residential tower', 'Creek promenade', 'Ras Al Khor Road', 'Somewhere else'],
     accessNotes: [
@@ -355,6 +395,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · RAS AL KHOR ROAD', title: 'Busy approach', body: 'If the car stops on Ras Al Khor Road, get to the shoulder, put the hazards on and note the last exit.' },
     ],
     nearby: ['al-jaddaf', 'dubai-festival-city', 'nad-al-sheba'],
+    priorityServices: ['battery-jump-start', 'flatbed-recovery', 'roadside-assistance'],
+    guideSlug: 'basement-car-park-breakdown',
     faqs: [
       { q: 'Can you collect from a Creek Harbour basement?', a: 'If the ramp allows. A photo of the height sign settles it.' },
       { q: 'I’m on Ras Al Khor Road and the car has stopped.', a: 'In a live lane, call 999 first. Otherwise get behind a barrier and send your direction.' },
@@ -363,7 +405,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   'nad-al-sheba': {
     intro:
-      'Nad Al Sheba covers villa neighbourhoods in numbered sections and the Meydan area with its racecourse and towers. Villa streets are spacious, while the Meydan buildings have basement parking. Tell us which section, or which Meydan building, you are in.',
+      'Car recovery in Nad Al Sheba, Dubai, is available 24 hours a day: WhatsApp your section number or Meydan building to +971 50 164 5421, or call. Numbered villa sections sit beside the Meydan racecourse and its towers, so villa gates and basement car parks are the two pickup settings. Race-night traffic around Meydan is the one timing detail worth mentioning.',
     anchors: ['Meydan', 'Nad Al Sheba 1–4'],
     spots: ['Nad Al Sheba villas', 'Meydan', 'Apartment building', 'Somewhere else'],
     accessNotes: [
@@ -372,6 +414,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · VILLA GATES', title: 'Gate and driveway', body: 'Make sure the gate opens fully and nothing is blocking it before the truck arrives.' },
     ],
     nearby: ['dubai-creek-harbour', 'dubai-hills', 'business-bay', 'dubai-silicon-oasis'],
+    priorityServices: ['flatbed-recovery', 'battery-jump-start', 'motorcycle-recovery'],
+    guideSlug: 'car-towing-cost-dubai',
     faqs: [
       { q: 'Can you reach a villa in Nad Al Sheba?', a: 'Yes. Send your section number and a live location pin.' },
       { q: 'My car is in a Meydan building car park.', a: 'Send the building, the level and the height limit.' },
@@ -380,7 +424,7 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
   },
   'dubai-silicon-oasis': {
     intro:
-      'Dubai Silicon Oasis is a mix of offices, apartments and villas, with Sheikh Mohammed bin Zayed Road (E311) along one side. Most pickups are from building car parks or internal roads. On the E311, safety comes before anything else.',
+      'Dubai Silicon Oasis, Dubai car recovery: WhatsApp or call +971 50 164 5421, 24 hours a day, and name your building. Offices, apartments and villas fill the district, with Sheikh Mohammed bin Zayed Road (E311) along one side. Barrier-gated car parks, internal-road speed bumps and E311 shoulder stops are the situations dispatch plans for here.',
     anchors: ['Sheikh Mohammed bin Zayed Road (E311)'],
     spots: ['Office building', 'Apartment building', 'Villa', 'E311', 'Somewhere else'],
     accessNotes: [
@@ -389,6 +433,8 @@ const CONTENT: Record<AreaSlug, AreaContent> = {
       { label: '03 · INTERNAL ROADS', title: 'Speed bumps and low cars', body: 'Speed bumps on internal roads are hard on very low cars. Tell us if your car sits low.' },
     ],
     nearby: ['mirdif', 'nad-al-sheba', 'al-mizhar'],
+    priorityServices: ['fuel-delivery', 'accident-recovery', 'battery-jump-start'],
+    guideSlug: 'sheikh-zayed-road-breakdown-what-to-do',
     faqs: [
       { q: 'I’m on the E311 near Silicon Oasis.', a: 'Get behind the barrier, then send your direction and the last exit you passed.' },
       { q: 'Can you collect from an office car park in Silicon Oasis?', a: 'Yes, if the entrance height allows. Let building security know we are coming.' },
@@ -415,7 +461,7 @@ export const getAreaItem = (slug: AreaSlug): AreaItem => {
 
 /** Places named on an area page ("Areas we cover in …"): pickup spots plus anchor roads, no catch-all. */
 export function areaPlaces(area: AreaItem): string[] {
-  const named = [...area.spots, ...area.anchors].filter((s) => !/^somewhere else$/i.test(s.trim()));
+  const named = [...area.spots, ...area.anchors].filter((s) => !/^(somewhere else|another tower)$/i.test(s.trim()));
   return [...new Set(named)];
 }
 
