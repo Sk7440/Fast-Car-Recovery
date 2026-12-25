@@ -43,6 +43,33 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+      <section className="bg-white py-14 lg:py-20" aria-labelledby="dispatch-h">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <h2 id="dispatch-h" className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            What to send dispatch
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-zinc-600">
+            Five details on the call or WhatsApp let dispatch quote the real job and send the right truck first time.
+            We cover Dubai 24 hours a day as a mobile service, with no office to visit. Pricing is quoted per job and
+            agreed before loading; payment is cash or online, before or after the job.
+          </p>
+          <ol className="mt-6 space-y-2.5 text-lg leading-relaxed text-zinc-600">
+            {[
+              'A map pin for the car, plus the parking level and height limit if it is underground',
+              'The make and model, and whether it rolls, steers and has keys',
+              'What happened: breakdown, puncture, flat battery, accident or locked keys',
+              'The exact destination: garage name, dealer, home address or a pin',
+              'Anything unusual: leaking fluid, a locked wheel, a low splitter, no spare',
+            ].map((item, i) => (
+              <li key={item} className="flex gap-3">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">{i + 1}</span>
+                {item}
+              </li>
+            ))}
+          </ol>
+          <CtaPair placement="contact-dispatch" className="mt-8" />
+        </div>
+      </section>
     </>
   );
 }

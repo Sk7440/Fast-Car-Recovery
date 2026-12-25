@@ -3,6 +3,7 @@ import { formatDate } from '@/components/blog/BlogCard';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { AreaChip, CtaBand, ServiceCard } from '@/components/ui/Blocks';
+import { CtaPair } from '@/components/ui/CtaButtons';
 import { Icon } from '@/components/ui/Icon';
 import { Img } from '@/components/ui/Img';
 import { AREAS } from '@/lib/catalog';
@@ -95,6 +96,15 @@ function Block({ block }: { block: GuideBlock }) {
           </table>
         </div>
       );
+    case 'link':
+      return (
+        <p className={`mt-5 ${BODY}`}>
+          <strong className="text-ink">{block.lead}</strong> {block.text}{' '}
+          <a href={block.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand underline underline-offset-4">
+            {block.label}
+          </a>
+        </p>
+      );
     case 'dont':
       return (
         <section aria-label={block.title} className="mt-8 rounded-2xl bg-ink p-6 text-zinc-200 sm:p-7">
@@ -159,6 +169,7 @@ export default async function ArticlePage({ params }: Props) {
             By {guide.author.name}
             {guide.reviewedBy ? ` · Reviewed by ${guide.reviewedBy}` : ''}
           </p>
+          <CtaPair placement="guide-hero" context={guide.waContext} className="mt-6" />
         </header>
         <div className="mx-auto mt-8 max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="relative aspect-[16/9] overflow-hidden rounded-2xl shadow-lg ring-1 ring-zinc-900/5">
@@ -166,6 +177,20 @@ export default async function ArticlePage({ params }: Props) {
           </div>
         </div>
         <div className={`${narrow} py-12`}>
+          <nav aria-label="In this guide" className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6">
+            <h2 className="text-lg font-bold text-ink">In this guide</h2>
+            <ol className="mt-3 space-y-2">
+              {guide.blocks
+                .filter((b): b is Extract<GuideBlock, { type: 'h2' }> => b.type === 'h2')
+                .map((b) => (
+                  <li key={b.id}>
+                    <a href={`#${b.id}`} className="text-[16px] font-medium text-brand underline-offset-4 hover:underline">
+                      {b.text}
+                    </a>
+                  </li>
+                ))}
+            </ol>
+          </nav>
           {guide.blocks.map((block, i) => (
             <Block key={i} block={block} />
           ))}

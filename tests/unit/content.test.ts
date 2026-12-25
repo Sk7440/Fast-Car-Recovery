@@ -175,9 +175,9 @@ describe('catalogue completeness', () => {
     expect(byPath.get('/services/car-towing')).toBe('2026-12-26');
     expect(byPath.get('/services/motorcycle-recovery')).toBe('2026-12-26');
     expect(byPath.get('/blog/car-towing-cost-dubai')).toBe('2026-12-26');
-    expect(byPath.get('/blog/dead-battery-dubai-heat')).toBe('2026-11-30');
-    expect(byPath.get('/about')).toBe('2026-12-24');
-    expect(byPath.get('/contact')).toBe('2026-12-22');
+    expect(byPath.get('/blog/dead-battery-dubai-heat')).toBe('2026-12-26');
+    expect(byPath.get('/about')).toBe('2026-12-26');
+    expect(byPath.get('/contact')).toBe('2026-12-26');
     expect(byPath.get('/privacy')).toBe('2026-12-23');
     expect(byPath.get('/terms')).toBe('2026-11-30');
   });
@@ -193,7 +193,7 @@ describe('catalogue completeness', () => {
           ? [b.text]
           : b.type === 'ul' || b.type === 'dont'
             ? [...b.items]
-            : b.type === 'note'
+            : b.type === 'note' || b.type === 'link'
               ? [b.lead, b.text]
               : [b.caption, ...b.head, ...b.rows.flat()],
       ),
@@ -204,6 +204,35 @@ describe('catalogue completeness', () => {
     expect(guide.faqs?.length).toBeGreaterThanOrEqual(4);
     expect(guide.updatedAt).toBe('2026-12-26');
     expect(text).not.toMatch(/\b(AED|dirhams?)\s*\d/i);
+  });
+
+  test('every guide is a full answer: quick answer, 800+ words, FAQs, links, fresh date', () => {
+    for (const guide of GUIDES) {
+      expect(guide.standfirst, guide.slug).toMatch(/^Quick answer:/);
+      expect(guide.standfirst, guide.slug).toContain('+971 50 164 5421');
+      const text = [
+        guide.standfirst,
+        ...guide.blocks.flatMap((b) =>
+          b.type === 'p' || b.type === 'h2'
+            ? [b.text]
+            : b.type === 'ul' || b.type === 'dont'
+              ? [...b.items]
+              : b.type === 'note' || b.type === 'link'
+                ? [b.lead, b.text]
+                : [b.caption, ...b.head, ...b.rows.flat()],
+        ),
+        ...(guide.faqs ?? []).flatMap((f) => [f.q, f.a]),
+      ].join(' ');
+      expect(text.split(/\s+/).filter(Boolean).length, guide.slug).toBeGreaterThanOrEqual(800);
+      expect(text, guide.slug).not.toMatch(/\b(AED|dirhams?)\s*\d/i);
+      expect(guide.faqs?.length, guide.slug).toBeGreaterThanOrEqual(4);
+      expect(guide.blocks.filter((b) => b.type === 'h2').length, guide.slug).toBeGreaterThanOrEqual(5);
+      const h2ids = guide.blocks.flatMap((b) => (b.type === 'h2' ? [b.id] : []));
+      expect(new Set(h2ids).size, guide.slug).toBe(h2ids.length);
+      expect(guide.relatedServices.length, guide.slug).toBeGreaterThanOrEqual(2);
+      expect(guide.relatedAreas.length, guide.slug).toBeGreaterThanOrEqual(3);
+      expect(guide.updatedAt, guide.slug).toBe('2026-12-26');
+    }
   });
 
   test('guide references point to active services', () => {
@@ -246,6 +275,7 @@ describe('copy rules', () => {
 describe('titles fit in search results', () => {
   const titles = [
     ...SERVICE_ITEMS.map((s) => s.metaTitle),
+    ...GUIDES.map((g) => g.title),
     ...AREA_ITEMS.map((a) => areaTitle(a.name)),
     ...Object.values(PAGE_META).map((p) => p.title),
   ].map(fullTitle);
