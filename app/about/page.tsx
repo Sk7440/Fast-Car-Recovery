@@ -85,6 +85,43 @@ export default function AboutPage() {
         </div>
       </Section>
 
+      <Section labelledBy="facts-h" inner="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <h2 id="facts-h" className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          The facts, plainly
+        </h2>
+        <div className="mt-6 space-y-5 text-lg leading-relaxed text-zinc-600">
+          <p>
+            {site.name} is a mobile, service-area business covering Dubai, 24 hours a day, including public holidays.
+            There is no office or counter to visit: you call or WhatsApp <strong className="text-ink">{site.phone.display}</strong>,
+            or email {site.email}, and the recovery truck comes to your car.
+          </p>
+          <p>
+            We recover and tow saloons, SUVs and 4x4s, low and sports cars, vans and pickups, motorcycles and scooters,
+            and electric and hybrid cars, with flatbed recovery where the vehicle needs every wheel off the road. Trips
+            beyond Dubai: ask dispatch first.
+          </p>
+          <p>
+            Pricing is quoted per job, because distance, vehicle, access and the work involved decide it. The total is
+            agreed before loading, and payment is cash or online, before or after the job.
+          </p>
+        </div>
+        <h3 className="mt-10 text-2xl font-bold tracking-tight text-ink">What to send dispatch</h3>
+        <ol className="mt-4 space-y-2.5 text-lg leading-relaxed text-zinc-600">
+          {[
+            'A map pin for the car, plus the parking level and height limit if it is underground',
+            'The make and model, and whether it rolls, steers and has keys',
+            'What happened: breakdown, puncture, flat battery, accident or locked keys',
+            'The exact destination: garage name, dealer, home address or a pin',
+            'Anything unusual: leaking fluid, a locked wheel, a low splitter, no spare',
+          ].map((item, i) => (
+            <li key={item} className="flex gap-3">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">{i + 1}</span>
+              {item}
+            </li>
+          ))}
+        </ol>
+      </Section>
+
       <CtaBand title="Save our number before you need it" lead="Then, when the day comes, you will know exactly who to call." />
     </>
   );

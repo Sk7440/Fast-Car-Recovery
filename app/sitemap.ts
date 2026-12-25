@@ -19,8 +19,9 @@ enforceGuard(GUARD_SOURCES, resolveSiteEnv());
 const PAGES_UPDATED = '2026-12-08';
 /** Homepage FAQs plus truck-wording corrections on About and All-Dubai. */
 const HOME_UPDATED = '2026-12-24';
-/** Contact email changed to the business Gmail address. */
-const CONTACT_UPDATED = '2026-12-22';
+/** About/Contact trust sections and dispatch checklist added (Bundle 4). */
+const ABOUT_UPDATED = '2026-12-26';
+const CONTACT_UPDATED = '2026-12-26';
 
 const newest = (dates: readonly string[]): string => [...dates].sort().at(-1) ?? PAGES_UPDATED;
 
@@ -40,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...AREA_ITEMS.map((a) => page(`/locations/${a.slug}`, newest([PAGES_UPDATED, a.updatedAt]), 0.8)),
     page('/blog', newest(GUIDES.map((g) => g.updatedAt)), 0.6),
     ...GUIDES.map((g) => page(`/blog/${g.slug}`, g.updatedAt, 0.6)),
-    page('/about', HOME_UPDATED, 0.5),
+    page('/about', ABOUT_UPDATED, 0.5),
     page('/contact', CONTACT_UPDATED, 0.7),
     page('/privacy', PRIVACY.updatedAt, 0.2),
     page('/terms', TERMS.updatedAt, 0.2),

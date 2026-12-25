@@ -131,8 +131,8 @@ export const PHOTOS = {
   },
   stockSkyline: {
     src: stockSkyline,
-    alt: '',
-    caption: '',
+    alt: 'Dubai skyline at night',
+    caption: 'DUBAI AT NIGHT',
     stock: true,
     path: '/images/stock/stock-dubai-skyline-night.jpg',
   },
