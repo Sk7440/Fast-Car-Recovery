@@ -6,6 +6,7 @@ import { homeFaqs } from '@/lib/faqs';
 import { GUIDES } from '@/lib/guides';
 import { areaDescription, areaTitle, fullTitle, PAGE_META } from '@/lib/seo';
 import { SERVICE_ITEMS } from '@/lib/services';
+import sitemap from '@/app/sitemap';
 
 /** Every sentence of copy an area page renders from its own data. */
 function areaSentences(area: (typeof AREA_ITEMS)[number]): string[] {
@@ -94,6 +95,42 @@ describe('catalogue completeness', () => {
       expect(service.types, service.slug).toHaveLength(4);
       expect(service.faqs.filter((f) => !f.requires).length, service.slug).toBeGreaterThanOrEqual(5);
     }
+  });
+
+  test('the five priority service pages answer first and carry steps, price factors and links', () => {
+    const priority = ['car-towing', 'flatbed-recovery', 'accident-recovery', 'roadside-assistance', 'battery-jump-start'];
+    const validHrefs = new Set([
+      ...SERVICE_ITEMS.map((s) => `/services/${s.slug}`),
+      ...AREA_ITEMS.map((a) => `/locations/${a.slug}`),
+      '/locations/dubai',
+      ...GUIDES.map((g) => `/blog/${g.slug}`),
+    ]);
+    for (const slug of priority) {
+      const service = SERVICE_ITEMS.find((s) => s.slug === slug);
+      expect(service, slug).toBeDefined();
+      if (!service) continue;
+      expect(service.intro, slug).toContain('+971 50 164 5421');
+      expect(service.intro, slug).toContain('Dubai');
+      expect(service.intro, slug).toContain('24 hours');
+      expect(service.steps?.length, slug).toBeGreaterThanOrEqual(4);
+      expect(service.priceFactors?.length, slug).toBeGreaterThanOrEqual(4);
+      expect(service.relatedLinks?.length, slug).toBeGreaterThanOrEqual(4);
+      for (const link of service.relatedLinks ?? []) {
+        expect(validHrefs.has(link.href), `${slug} -> ${link.href}`).toBe(true);
+        expect(link.label.length, `${slug} -> ${link.href}`).toBeGreaterThan(15);
+      }
+      expect(service.updatedAt, slug).toBe('2026-12-26');
+    }
+  });
+
+  test('sitemap lastmod dates are honest per page', () => {
+    const byPath = new Map(sitemap().map((entry) => [new URL(entry.url).pathname, String(entry.lastModified)]));
+    expect(byPath.get('/services/car-towing')).toBe('2026-12-26');
+    expect(byPath.get('/services/motorcycle-recovery')).toBe('2026-12-08');
+    expect(byPath.get('/about')).toBe('2026-12-24');
+    expect(byPath.get('/contact')).toBe('2026-12-22');
+    expect(byPath.get('/privacy')).toBe('2026-12-23');
+    expect(byPath.get('/terms')).toBe('2026-11-30');
   });
 
   test('guide references point to active services', () => {
