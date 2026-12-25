@@ -47,7 +47,7 @@ function AreaServiceCard({ slug, area }: { slug: string; area: string }) {
       <p className="mt-1.5 flex-1 text-sm leading-relaxed text-zinc-600">{service.summary}</p>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
         <Link href={`/services/${service.slug}`} className="inline-flex min-h-8 items-center gap-1.5 text-sm font-semibold text-brand">
-          Learn more<span className="sr-only"> about {service.name}</span>
+          About {service.name.toLowerCase()}
           <Icon name="arrow" size={16} className="transition-transform group-hover:translate-x-1" />
         </Link>
         <a

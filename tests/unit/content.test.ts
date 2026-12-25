@@ -97,8 +97,8 @@ describe('catalogue completeness', () => {
     }
   });
 
-  test('the five priority service pages answer first and carry steps, price factors and links', () => {
-    const priority = ['car-towing', 'flatbed-recovery', 'accident-recovery', 'roadside-assistance', 'battery-jump-start'];
+  test('all ten service pages answer first and carry steps, price factors and links', () => {
+    const priority = [...SERVICE_SLUGS];
     const validHrefs = new Set([
       ...SERVICE_ITEMS.map((s) => `/services/${s.slug}`),
       ...AREA_ITEMS.map((a) => `/locations/${a.slug}`),
@@ -126,11 +126,37 @@ describe('catalogue completeness', () => {
   test('sitemap lastmod dates are honest per page', () => {
     const byPath = new Map(sitemap().map((entry) => [new URL(entry.url).pathname, String(entry.lastModified)]));
     expect(byPath.get('/services/car-towing')).toBe('2026-12-26');
-    expect(byPath.get('/services/motorcycle-recovery')).toBe('2026-12-08');
+    expect(byPath.get('/services/motorcycle-recovery')).toBe('2026-12-26');
+    expect(byPath.get('/blog/car-towing-cost-dubai')).toBe('2026-12-26');
+    expect(byPath.get('/blog/dead-battery-dubai-heat')).toBe('2026-11-30');
     expect(byPath.get('/about')).toBe('2026-12-24');
     expect(byPath.get('/contact')).toBe('2026-12-22');
     expect(byPath.get('/privacy')).toBe('2026-12-23');
     expect(byPath.get('/terms')).toBe('2026-11-30');
+  });
+
+  test('the towing-cost guide is a full answer: 800+ words, factor table, FAQs', () => {
+    const guide = GUIDES.find((g) => g.slug === 'car-towing-cost-dubai');
+    expect(guide).toBeDefined();
+    if (!guide) return;
+    const text = [
+      guide.standfirst,
+      ...guide.blocks.flatMap((b) =>
+        b.type === 'p' || b.type === 'h2'
+          ? [b.text]
+          : b.type === 'ul' || b.type === 'dont'
+            ? [...b.items]
+            : b.type === 'note'
+              ? [b.lead, b.text]
+              : [b.caption, ...b.head, ...b.rows.flat()],
+      ),
+      ...(guide.faqs ?? []).flatMap((f) => [f.q, f.a]),
+    ].join(' ');
+    expect(text.split(/\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(800);
+    expect(guide.blocks.some((b) => b.type === 'table')).toBe(true);
+    expect(guide.faqs?.length).toBeGreaterThanOrEqual(4);
+    expect(guide.updatedAt).toBe('2026-12-26');
+    expect(text).not.toMatch(/\b(AED|dirhams?)\s*\d/i);
   });
 
   test('guide references point to active services', () => {
