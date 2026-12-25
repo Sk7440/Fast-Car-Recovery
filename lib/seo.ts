@@ -81,9 +81,9 @@ export const PAGE_META = {
       'Car towing, recovery and roadside help anywhere in Dubai, day or night. Call or WhatsApp us with your location and our recovery truck comes to you.',
   },
   services: {
-    title: 'Recovery & Roadside Services in Dubai',
+    title: '24/7 Recovery & Roadside Services in Dubai',
     description:
-      'Ten services across Dubai: towing, flatbed and accident recovery, motorcycles, roadside help, jump starts, tyres, fuel, lockouts and workshop support.',
+      'Call 050 164 5421 any hour: towing, flatbed and accident recovery, motorcycles, jump starts, tyres, fuel, lockouts and roadside help across Dubai.',
   },
   locations: {
     title: 'Car Recovery Locations in Dubai | 24/7',

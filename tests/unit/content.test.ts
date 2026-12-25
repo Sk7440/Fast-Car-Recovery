@@ -247,6 +247,17 @@ describe('catalogue completeness', () => {
     }
   });
 
+  test('guide related-guide links are valid, varied and never self-links', () => {
+    const slugs = new Set(GUIDES.map((g) => g.slug));
+    for (const guide of GUIDES) {
+      expect(guide.relatedGuides?.length ?? 0, guide.slug).toBeGreaterThanOrEqual(2);
+      for (const slug of guide.relatedGuides ?? []) {
+        expect(slugs.has(slug), guide.slug).toBe(true);
+        expect(slug, guide.slug).not.toBe(guide.slug);
+      }
+    }
+  });
+
   test('the lockout page puts child and pet safety first', () => {
     const lockout = SERVICE_ITEMS.find((s) => s.slug === 'car-lockout');
     expect(lockout?.intro).toMatch(/If a child or a pet is inside, call 999 first\./);

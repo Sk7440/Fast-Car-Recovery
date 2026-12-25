@@ -48,6 +48,8 @@ export interface GuideItem {
   faqs?: readonly { q: string; a: string }[];
   relatedServices: readonly ServiceSlug[];
   relatedAreas: readonly AreaSlug[];
+  /** Other guides worth reading next; descriptive title anchors, no stuffing. */
+  relatedGuides?: readonly string[];
   /** WhatsApp context for this guide's CTA. */
   waContext?: { service?: string; area?: string; issue?: string };
   metaDescription: string;
@@ -108,6 +110,7 @@ export const GUIDES: readonly GuideItem[] = [
     checklist: ['Off the live lanes', 'Hazards on', 'Everyone behind the barrier', 'Triangle out (if safe)', 'Direction and last exit noted', 'Called recovery'],
     relatedServices: ['car-towing', 'fuel-delivery', 'flat-tyre'],
     relatedAreas: ['sheikh-zayed-road', 'trade-centre', 'jlt'],
+    relatedGuides: ['minor-accident-moving-your-car', 'car-towing-cost-dubai'],
     waContext: { area: 'Sheikh Zayed Road', issue: 'Broken down. Direction: … Last exit passed: …' },
     metaDescription:
       'Broken down on Sheikh Zayed Road? Six safety steps in the right order: leave the lanes, hazards on, get behind the barrier, then call recovery in Dubai.',
@@ -158,6 +161,7 @@ export const GUIDES: readonly GuideItem[] = [
     ],
     relatedServices: ['car-towing', 'battery-jump-start', 'roadside-assistance'],
     relatedAreas: ['business-bay', 'downtown-dubai', 'dubai-marina-jbr'],
+    relatedGuides: ['flatbed-vs-wheel-lift-towing', 'keys-locked-in-car-dubai'],
     waContext: { issue: 'Car stuck in a basement car park' },
     metaDescription:
       'Car stuck in a Dubai basement car park? Send the height limit, level, bay and building name so dispatch knows whether a recovery truck can reach the car.',
@@ -207,6 +211,7 @@ export const GUIDES: readonly GuideItem[] = [
     ],
     relatedServices: ['battery-jump-start', 'car-towing'],
     relatedAreas: ['al-barsha', 'mirdif', 'jlt'],
+    relatedGuides: ['car-wont-start-dubai-checks', 'flat-tyre-no-spare'],
     waContext: { service: 'a battery jump start', issue: 'Car won’t start' },
     metaDescription:
       'Dead car battery in the Dubai heat? The warning signs, how to tell if it is really the battery, what to do now and what to expect after a jump start.',
@@ -276,6 +281,7 @@ export const GUIDES: readonly GuideItem[] = [
     ],
     relatedServices: ['car-towing', 'flatbed-recovery', 'roadside-assistance', 'garage-services'],
     relatedAreas: ['business-bay', 'deira', 'jvc', 'sheikh-zayed-road'],
+    relatedGuides: ['flatbed-vs-wheel-lift-towing', 'motorcycle-transport-dubai'],
     metaDescription:
       'What decides the cost of car towing in Dubai: distance, vehicle, access and the job itself, plus the one question to ask before your car is loaded.',
   },
@@ -326,6 +332,7 @@ export const GUIDES: readonly GuideItem[] = [
     ],
     relatedServices: ['accident-recovery', 'car-towing', 'roadside-assistance'],
     relatedAreas: ['sheikh-zayed-road', 'deira', 'business-bay'],
+    relatedGuides: ['flatbed-vs-wheel-lift-towing', 'sheikh-zayed-road-breakdown-what-to-do'],
     waContext: { service: 'accident recovery' },
     metaDescription:
       'After a minor accident in Dubai: make the scene safe, report it, collect details and decide whether the car can be driven or needs recovery.',
@@ -376,6 +383,7 @@ export const GUIDES: readonly GuideItem[] = [
     ],
     relatedServices: ['flat-tyre', 'car-towing'],
     relatedAreas: ['jvc', 'al-barsha', 'mirdif'],
+    relatedGuides: ['car-wont-start-dubai-checks', 'dead-battery-dubai-heat'],
     waContext: { service: 'help with a flat tyre', issue: 'Flat tyre, no spare' },
     metaDescription:
       'Flat tyre in Dubai and no spare wheel? What sealant kits and run-flat tyres can and can’t do, and when to arrange a safe recovery to a tyre shop.',
@@ -423,6 +431,7 @@ export const GUIDES: readonly GuideItem[] = [
     checklist: ['Two attempts maximum', 'Gear in Park, brake pressed', 'Key fob and fuel checked', 'Symptoms noted exactly', 'Called with the description'],
     relatedServices: ['battery-jump-start', 'roadside-assistance', 'car-towing'],
     relatedAreas: ['al-barsha', 'jvc', 'mirdif'],
+    relatedGuides: ['dead-battery-dubai-heat', 'car-towing-cost-dubai'],
     waContext: { issue: 'Car won’t start. What happens when I try: …' },
     metaDescription:
       'Car will not start in Dubai? Read the clicks, crank and dashboard signs, run the simple checks, and know when a jump start helps and when it cannot.',
@@ -467,6 +476,7 @@ export const GUIDES: readonly GuideItem[] = [
     ],
     relatedServices: ['flatbed-recovery', 'car-towing', 'accident-recovery'],
     relatedAreas: ['downtown-dubai', 'dubai-marina-jbr', 'business-bay'],
+    relatedGuides: ['car-towing-cost-dubai', 'basement-car-park-breakdown'],
     waContext: { service: 'a flatbed recovery truck', issue: 'Please confirm the right truck for my car' },
     metaDescription:
       'Flatbed or wheel-lift towing in Dubai? How each method works, which cars must travel with all wheels off the road, and questions to ask before loading.',
@@ -515,6 +525,7 @@ export const GUIDES: readonly GuideItem[] = [
     checklist: ['Nobody inside, or 999 called', 'Every door and boot tried', 'Spare key and app checked', 'Make, model and pin ready', 'Ownership proof ready'],
     relatedServices: ['car-lockout', 'roadside-assistance', 'car-towing'],
     relatedAreas: ['downtown-dubai', 'business-bay', 'dubai-marina-jbr'],
+    relatedGuides: ['car-wont-start-dubai-checks', 'basement-car-park-breakdown'],
     waContext: { service: 'help with a car lockout', issue: 'Keys locked inside. Make and model: …' },
     metaDescription:
       'Keys locked in your car in Dubai? Child or pet inside means 999 first. Otherwise the checks to run, what not to force, and the honest options by model.',
@@ -559,6 +570,7 @@ export const GUIDES: readonly GuideItem[] = [
     ],
     relatedServices: ['motorcycle-recovery', 'roadside-assistance', 'garage-services'],
     relatedAreas: ['jlt', 'sheikh-zayed-road', 'al-barsha'],
+    relatedGuides: ['car-towing-cost-dubai', 'flatbed-vs-wheel-lift-towing'],
     waContext: { service: 'motorcycle recovery', issue: 'Bike model: … It rolls / does not roll.' },
     metaDescription:
       'Motorcycle transport in Dubai done safely: why a bike never travels on a rope, how it is loaded upright and strapped, and what to tell dispatch first.',
