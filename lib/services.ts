@@ -166,6 +166,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
       { href: '/services/car-towing', label: 'Car towing and recovery across Dubai', blurb: 'The everyday tow, when a flatbed is more than you need.' },
       { href: '/services/accident-recovery', label: 'Accident recovery after a collision', blurb: 'Damaged cars carried, not dragged, to the garage.' },
       { href: '/locations/downtown-dubai', label: 'Flatbed recovery in Downtown Dubai', blurb: 'Tower car parks and podium levels around the Boulevard.' },
+      { href: '/blog/flatbed-vs-wheel-lift-towing', label: 'Flatbed or wheel-lift: which truck is safer?', blurb: 'Automatics, 4x4s, EVs and low cars explained.' },
       { href: '/blog/basement-car-park-breakdown', label: 'Stuck in a basement car park: what to tell the driver', blurb: 'Height limit, level and bay details that save a wasted trip.' },
       { href: '/locations/dubai-marina-jbr', label: 'Car recovery in Dubai Marina and JBR', blurb: 'Marina towers, podium parking and tight ramps.' },
     ],
@@ -273,6 +274,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     relatedLinks: [
       { href: '/services/roadside-assistance', label: 'Roadside assistance across Dubai', blurb: 'Help on the spot first, recovery when the ride cannot continue.' },
       { href: '/services/garage-services', label: 'Garage and workshop support', blurb: 'Getting the bike to a workshop and arranging the repair.' },
+      { href: '/blog/motorcycle-transport-dubai', label: 'Motorcycle transport done safely', blurb: 'Upright, strapped at solid points, never on a rope.' },
       { href: '/blog/minor-accident-moving-your-car', label: 'After a minor accident: the right order', blurb: 'Safety and reporting before anything is moved.' },
       { href: '/locations/sheikh-zayed-road', label: 'Recovery on Sheikh Zayed Road', blurb: 'Direction, last exit and a safe place to wait.' },
       { href: '/locations/jlt', label: 'Motorcycle recovery in JLT', blurb: 'Cluster car parks and lakeside roads.' },
@@ -381,6 +383,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     ],
     relatedLinks: [
       { href: '/blog/dead-battery-dubai-heat', label: 'Dead battery in the Dubai heat: signs and fixes', blurb: 'Slow crank, clicking, or a battery that is finished.' },
+      { href: '/blog/car-wont-start-dubai-checks', label: 'Car will not start: read the symptoms first', blurb: 'Clicks, slow crank, or a strong crank that never fires.' },
       { href: '/services/roadside-assistance', label: 'Roadside assistance across Dubai', blurb: 'When you are not sure the battery is the problem.' },
       { href: '/services/car-towing', label: 'Car towing if the car still will not start', blurb: 'Recovery to your garage or a battery shop.' },
       { href: '/locations/jvc', label: 'Jump starts and recovery in JVC', blurb: 'Apartment car parks and villa streets in the circle.' },
@@ -545,6 +548,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
       { href: '/services/roadside-assistance', label: 'Roadside assistance across Dubai', blurb: 'Locked out and something else wrong as well.' },
       { href: '/services/car-towing', label: 'Car towing to the dealer', blurb: 'When the keys are lost and a new one must be made.' },
       { href: '/services/battery-jump-start', label: 'Battery jump start where the car stands', blurb: 'A flat car battery can look like a key problem.' },
+      { href: '/blog/keys-locked-in-car-dubai', label: 'Keys locked in your car: what to do first', blurb: 'Doors, boot, spare key, then honest options.' },
       { href: '/blog/basement-car-park-breakdown', label: 'Stuck in a basement car park: what to tell the driver', blurb: 'Level, bay and height details that save a wasted trip.' },
       { href: '/locations/downtown-dubai', label: 'Lockout help in Downtown Dubai', blurb: 'Tower car parks and podium levels around the Boulevard.' },
     ],

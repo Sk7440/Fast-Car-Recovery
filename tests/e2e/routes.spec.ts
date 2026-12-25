@@ -4,13 +4,13 @@ import { sitemapPaths } from './helpers';
 
 const STATIC_ROUTES = ['/', '/services', '/locations', '/locations/dubai', '/blog', '/about', '/contact', '/privacy', '/terms'];
 
-test('sitemap lists every page: 9 static, 10 services, 21 areas, 6 posts', async ({ request }) => {
+test('sitemap lists every page: 9 static, 10 services, 21 areas, 10 posts', async ({ request }) => {
   const paths = await sitemapPaths(request);
-  expect(paths).toHaveLength(46);
+  expect(paths).toHaveLength(50);
   for (const route of STATIC_ROUTES) expect(paths).toContain(route);
   for (const slug of SERVICE_SLUGS) expect(paths).toContain(`/services/${slug}`);
   for (const slug of AREA_SLUGS) expect(paths).toContain(`/locations/${slug}`);
-  expect(paths.filter((p) => p.startsWith('/blog/'))).toHaveLength(6);
+  expect(paths.filter((p) => p.startsWith('/blog/'))).toHaveLength(10);
   expect(paths.some((p) => p.startsWith('/areas') || p.startsWith('/guides'))).toBe(false);
 });
 
