@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { AREA_META_HOOK } from '@/lib/area-meta';
 import { ALSO_COVERED, AREA_ITEMS } from '@/lib/areas';
 import { AREA_SLUGS, SERVICE_SLUGS } from '@/lib/catalog';
+import { areaPlaces } from '@/lib/areas';
 import { homeFaqs } from '@/lib/faqs';
 import { GUIDES } from '@/lib/guides';
 import { areaDescription, areaTitle, fullTitle, PAGE_META } from '@/lib/seo';
@@ -62,6 +63,52 @@ describe('area pages are not doorway pages', () => {
         expect(slug).not.toBe(area.slug);
       }
     }
+  });
+
+
+  test('every intro is answer-first: service, area, Dubai, 24 hours, phone', () => {
+    for (const area of AREA_ITEMS) {
+      const first = area.intro.split(/(?<=[.!?])\s+/)[0];
+      expect(first, area.slug).toMatch(/car recovery/i);
+      expect(first, area.slug).toContain(area.name.split(' & ')[0]);
+      expect(first, area.slug).toContain('Dubai');
+      expect(first, area.slug).toContain('24 hours');
+      expect(first, area.slug).toContain('+971 50 164 5421');
+      expect(area.updatedAt, area.slug).toBe('2026-12-26');
+    }
+  });
+
+  test('pairwise similarity of area copy stays under 30% (8-word shingles)', () => {
+    const body = (area: (typeof AREA_ITEMS)[number]) =>
+      [area.intro, ...area.accessNotes.map((n) => n.body), ...area.faqs.map((f) => f.a)].join(' ');
+    const sentencesOf = (text: string) =>
+      text.split(/(?<=[.!?])\s+/).map((x) => x.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const sets = AREA_ITEMS.map((a) => new Set(sentencesOf(body(a)).flatMap((x) => shingles(x, 8))));
+    let worst = 0;
+    let pair = '';
+    for (let i = 0; i < AREA_ITEMS.length; i++) {
+      for (let j = i + 1; j < AREA_ITEMS.length; j++) {
+        const shared = [...sets[i]].filter((x) => sets[j].has(x)).length;
+        const sim = shared / Math.min(sets[i].size, sets[j].size);
+        if (sim > worst) { worst = sim; pair = `${AREA_ITEMS[i].slug} vs ${AREA_ITEMS[j].slug}`; }
+      }
+    }
+    expect(worst, pair).toBeLessThan(0.3);
+  });
+
+  test('priority services, guide and places are real, with no placeholder spots', () => {
+    const guideSlugs = new Set(GUIDES.map((g) => g.slug));
+    for (const area of AREA_ITEMS) {
+      expect(area.priorityServices, area.slug).toHaveLength(3);
+      for (const slug of area.priorityServices) expect(SERVICE_SLUGS, area.slug).toContain(slug);
+      expect(new Set(area.priorityServices).size, area.slug).toBe(3);
+      expect(guideSlugs, area.slug).toContain(area.guideSlug);
+      for (const place of areaPlaces(area)) {
+        expect(place, area.slug).not.toMatch(/somewhere else|another tower/i);
+      }
+    }
+    const businessBay = AREA_ITEMS.find((a) => a.slug === 'business-bay');
+    expect(businessBay && areaPlaces(businessBay)).toContain('Bay Avenue');
   });
 
   test('operational facts stay unverified until the client confirms', () => {

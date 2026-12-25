@@ -29,6 +29,8 @@ export interface LocationTemplateProps {
   notes: readonly LocationNote[];
   faqs: ReadonlyArray<{ q: string; a: string }>;
   otherAreas: readonly NavLink[];
+  /** Descriptive links to priority services, neighbouring areas and a guide. */
+  relatedLinks?: readonly NavLink[];
 }
 
 function AreaServiceCard({ slug, area }: { slug: string; area: string }) {
@@ -69,7 +71,7 @@ function AreaServiceCard({ slug, area }: { slug: string; area: string }) {
 }
 
 export function LocationTemplate(props: LocationTemplateProps) {
-  const { name, waArea, crumbs, intro, photo, placesLead, places, notesIntro, notes, faqs, otherAreas } = props;
+  const { name, waArea, crumbs, intro, photo, placesLead, places, notesIntro, notes, faqs, otherAreas, relatedLinks } = props;
   const context = { area: waArea };
 
   return (
@@ -133,6 +135,25 @@ export function LocationTemplate(props: LocationTemplateProps) {
         <Section labelledBy="faq-h" inner="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <SectionHeading id="faq-h" title={`Questions from drivers in ${name}`} className="max-w-none" />
           <Faq items={faqs} />
+        </Section>
+      ) : null}
+
+
+      {relatedLinks && relatedLinks.length > 0 ? (
+        <Section inner="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8" labelledBy="related-h">
+          <h2 id="related-h" className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+            Helpful next steps in {name}
+          </h2>
+          <ul className="mt-5 space-y-2.5">
+            {relatedLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="inline-flex min-h-8 items-center gap-1.5 font-semibold text-brand hover:underline">
+                  {l.label}
+                  <Icon name="arrow" size={16} />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Section>
       ) : null}
 

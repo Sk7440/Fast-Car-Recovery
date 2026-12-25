@@ -6,6 +6,7 @@ import { AREA_ITEMS, areaPhoto, areaPlaces, findAreaItem } from '@/lib/areas';
 import { ALL_DUBAI, AREAS, type NavLink } from '@/lib/catalog';
 import { areaServiceNodes, breadcrumbNode, buildGraph, faqNode, webPageNode, type Crumb } from '@/lib/schema';
 import { areaDescription, areaTitle, buildMetadata } from '@/lib/seo';
+import { findGuide } from '@/lib/guides';
 import { SERVICE_ITEMS } from '@/lib/services';
 
 export const dynamicParams = false;
@@ -57,6 +58,16 @@ export default async function LocationPage({ params }: Props) {
     ...[...nearby, ...rest].map((a) => ({ href: `/locations/${a.slug}`, label: a.name })),
   ];
 
+  const guide = findGuide(area.guideSlug);
+  const relatedLinks: NavLink[] = [
+    ...area.priorityServices.flatMap((slug) => {
+      const service = SERVICE_ITEMS.find((x) => x.slug === slug);
+      return service ? [{ href: `/services/${service.slug}`, label: `${service.name} in ${area.name}` }] : [];
+    }),
+    ...nearby.slice(0, 2).map((a) => ({ href: `/locations/${a.slug}`, label: `Car recovery in ${a.name}` })),
+    ...(guide ? [{ href: `/blog/${guide.slug}`, label: guide.title }] : []),
+  ];
+
   return (
     <>
       <JsonLd data={graph} />
@@ -72,6 +83,7 @@ export default async function LocationPage({ params }: Props) {
         notes={area.accessNotes.map((n) => ({ title: n.title, body: n.body }))}
         faqs={area.faqs}
         otherAreas={otherAreas}
+        relatedLinks={relatedLinks}
       />
     </>
   );
