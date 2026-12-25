@@ -7,7 +7,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Img } from '@/components/ui/Img';
 import { AREAS } from '@/lib/catalog';
 import { findGuide, GUIDES, type GuideBlock } from '@/lib/guides';
-import { articleNode, breadcrumbNode, buildGraph, webPageNode, type Crumb } from '@/lib/schema';
+import { articleNode, breadcrumbNode, buildGraph, faqNode, webPageNode, type Crumb } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 import { SERVICE_ITEMS } from '@/lib/services';
 
@@ -68,6 +68,33 @@ function Block({ block }: { block: GuideBlock }) {
           </p>
         </div>
       );
+    case 'table':
+      return (
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-zinc-200">
+          <table className="w-full text-left text-[15px] leading-relaxed">
+            <caption className="px-5 pt-4 pb-2 text-left text-sm text-zinc-600">{block.caption}</caption>
+            <thead>
+              <tr className="bg-zinc-50">
+                {block.head.map((h) => (
+                  <th key={h} scope="col" className="px-5 py-3 font-bold text-ink">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row) => (
+                <tr key={row[0]} className="border-t border-zinc-200">
+                  <th scope="row" className="px-5 py-3 align-top font-semibold text-ink">
+                    {row[0]}
+                  </th>
+                  <td className="px-5 py-3 align-top text-zinc-700">{row[1]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
     case 'dont':
       return (
         <section aria-label={block.title} className="mt-8 rounded-2xl bg-ink p-6 text-zinc-200 sm:p-7">
@@ -96,7 +123,12 @@ export default async function ArticlePage({ params }: Props) {
     { name: 'Blog', path: '/blog' },
     { name: guide.short, path },
   ];
-  const graph = buildGraph(SERVICE_ITEMS, [webPageNode(path, guide.title, guide.metaDescription), breadcrumbNode(path, crumbs), articleNode(guide)]);
+  const graph = buildGraph(SERVICE_ITEMS, [
+    webPageNode(path, guide.title, guide.metaDescription),
+    breadcrumbNode(path, crumbs),
+    articleNode(guide),
+    ...(guide.faqs && guide.faqs.length > 0 ? [faqNode(path, guide.faqs)] : []),
+  ]);
   const services = SERVICE_ITEMS.filter((s) => guide.relatedServices.includes(s.slug));
   const areas = AREAS.filter((a) => guide.relatedAreas.includes(a.slug));
   const narrow = 'mx-auto max-w-3xl px-4 sm:px-6 lg:px-8';
@@ -109,6 +141,11 @@ export default async function ArticlePage({ params }: Props) {
         <header className={`${narrow} pt-8`}>
           <div className="flex items-center gap-3 text-sm text-zinc-600">
             <time dateTime={guide.publishedAt}>{formatDate(guide.publishedAt)}</time>
+            {guide.updatedAt !== guide.publishedAt ? (
+              <span>
+                Updated <time dateTime={guide.updatedAt}>{formatDate(guide.updatedAt)}</time>
+              </span>
+            ) : null}
             <span className="flex items-center gap-1">
               <Icon name="clock" size={14} />
               {guide.minutes} min read
@@ -148,6 +185,22 @@ export default async function ArticlePage({ params }: Props) {
             </section>
           ) : null}
 
+          {guide.faqs && guide.faqs.length > 0 ? (
+            <section aria-labelledby="guide-faq-h" className="mt-12">
+              <h2 id="guide-faq-h" className="text-2xl font-bold tracking-tight text-ink">
+                Common questions
+              </h2>
+              <div className="mt-5 space-y-6">
+                {guide.faqs.map((faq) => (
+                  <div key={faq.q}>
+                    <h3 className="text-lg font-bold text-ink">{faq.q}</h3>
+                    <p className={`mt-2 ${BODY}`}>{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
           {services.length > 0 ? (
             <section aria-labelledby="related-services-h" className="mt-12">
               <h2 id="related-services-h" className="text-2xl font-bold tracking-tight text-ink">
@@ -155,7 +208,7 @@ export default async function ArticlePage({ params }: Props) {
               </h2>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {services.map((s) => (
-                  <ServiceCard key={s.slug} href={`/services/${s.slug}`} icon={s.icon} title={s.name} summary={s.summary} compact />
+                  <ServiceCard key={s.slug} href={`/services/${s.slug}`} icon={s.icon} title={s.name} summary={s.summary} compact cta={`About ${s.name.toLowerCase()}`} />
                 ))}
               </div>
             </section>

@@ -62,8 +62,7 @@ const ref = (slug: ServiceSlug): ServiceRef => {
   return found;
 };
 
-const UPDATED = '2026-12-08';
-/** Pages whose copy changed in the 26 Dec 2026 service-page pass. */
+/** Pages whose copy changed in the 26 Dec 2026 service-page passes (Bundles 1–2). */
 const UPDATED_SERVICE_PASS = '2026-12-26';
 
 /** Shared, policy-gated FAQ: only renders once the price policy is confirmed. */
@@ -243,7 +242,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     subline: 'Bikes strapped upright, not laid down',
     summary: 'Bikes and scooters moved upright with straps, from a breakdown or a garage drop-off.',
     intro:
-      'A motorcycle that will not start, has a puncture or has been dropped still needs to get home in one piece. We load it upright and secure it so it reaches the address you give us without new scratches.',
+      'Motorcycle recovery in Dubai, 24 hours a day: call or WhatsApp +971 50 164 5421 with your location pin and the bike model, and dispatch sends help to load it upright and strap it securely. Sports bikes, cruisers, adventure bikes and scooters travel to your home, a dealer or a bike workshop without being laid down.',
     included: [
       'Upright loading with soft straps on the frame, not the fairings',
       'Sports bikes, cruisers, adventure bikes and scooters',
@@ -258,6 +257,26 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
       { title: 'After a fall', body: 'Once the rider is safe and the police are satisfied, we collect the bike from the scene.' },
       { title: 'Dealer and service trips', body: 'Book a collection for a service, a sale or a new owner.' },
     ],
+    steps: [
+      { title: 'Send your pin and the bike model', body: 'Call or WhatsApp dispatch with where the bike is, what it is, and what stopped the ride: a puncture, a flat battery, a fall or a fault.' },
+      { title: 'Hear the plan and the quote', body: 'Dispatch confirms the bike can be carried upright and quotes for the job, based on the distance, the bike and where it is parked.' },
+      { title: 'Loaded upright and strapped', body: 'Soft straps go on the frame and solid points, not on painted fairings, so the bike stays upright for the whole trip.' },
+      { title: 'Delivered to your address', body: 'Home, a dealer or your bike workshop. You pay by cash or online payment, before or after the job.' },
+    ],
+    priceFactors: [
+      'Distance from where the bike stands to the drop-off address',
+      'Bike size and weight, from a small scooter to a heavy touring bike',
+      'Access: a basement level, a tight parking bay or a highway shoulder takes longer to load from',
+      'The bike’s condition after a fall: bent bars, a locked wheel or leaking fuel all add care and time',
+      'Time of day and how far the truck travels to reach you',
+    ],
+    relatedLinks: [
+      { href: '/services/roadside-assistance', label: 'Roadside assistance across Dubai', blurb: 'Help on the spot first, recovery when the ride cannot continue.' },
+      { href: '/services/garage-services', label: 'Garage and workshop support', blurb: 'Getting the bike to a workshop and arranging the repair.' },
+      { href: '/blog/minor-accident-moving-your-car', label: 'After a minor accident: the right order', blurb: 'Safety and reporting before anything is moved.' },
+      { href: '/locations/sheikh-zayed-road', label: 'Recovery on Sheikh Zayed Road', blurb: 'Direction, last exit and a safe place to wait.' },
+      { href: '/locations/jlt', label: 'Motorcycle recovery in JLT', blurb: 'Cluster car parks and lakeside roads.' },
+    ],
     faqs: [
       { q: 'Do you carry heavy touring bikes?', a: 'Yes for most models. Tell dispatch the make and model so the driver brings the right straps.' },
       { q: 'Can I ride along with my bike?', a: 'Ask dispatch when you book. If a seat is not available, we agree where you will meet the truck at the drop-off point.' },
@@ -269,7 +288,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     metaTitle: 'Motorcycle Recovery Dubai | 24/7',
     metaDescription:
       'Motorcycle recovery in Dubai for sports bikes, cruisers and scooters, loaded upright with soft straps. Call or WhatsApp us with the bike model and location.',
-    updatedAt: UPDATED,
+    updatedAt: UPDATED_SERVICE_PASS,
   },
   {
     ...ref('roadside-assistance'),
@@ -386,7 +405,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     subline: 'Your spare fitted, or a lift to a tyre shop',
     summary: 'Your spare fitted at the roadside, or the car taken to a tyre shop when there is none.',
     intro:
-      'A puncture on a busy road is not the place to wrestle with a jack. We fit your spare where it is safe to work, and if there is no usable spare, we take the car to a tyre shop of your choice.',
+      'Flat tyre help in Dubai, 24 hours a day: call or WhatsApp +971 50 164 5421 with your location pin, and a driver comes to fit your spare wheel where it is safe to work. If there is no usable spare, or the wheel cannot come off at the roadside, we take the car to a tyre shop of your choice.',
     included: [
       'Fitting your spare wheel or space-saver',
       'Wheel nuts tightened in the right order and checked',
@@ -401,6 +420,26 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
       { title: 'No spare in the boot', body: 'Many cars carry only a repair kit. If it cannot seal the hole, the car goes to a tyre shop.' },
       { title: 'Run-flat tyres', body: 'Run-flats let you drive a short distance at low speed. When that distance is used up, we take the car the rest of the way.' },
     ],
+    steps: [
+      { title: 'Stop somewhere safe and send your pin', body: 'Pull as far off the road as you can, hazards on. Call or WhatsApp dispatch with your pin, the car model and which tyre is flat.' },
+      { title: 'Say what spare you carry', body: 'A full spare, a space-saver, a sealant kit or nothing at all changes the job. Mention the locking wheel nut key if you have one.' },
+      { title: 'Your spare fitted, or the car carried', body: 'Where it is safe to work, the driver fits your spare and tightens the nuts in the right order. With no usable spare, the car goes to a tyre shop.' },
+      { title: 'Advice before you drive on', body: 'On a space-saver, follow the speed and distance printed on the wheel and get the main tyre replaced soon.' },
+    ],
+    priceFactors: [
+      'Whether your spare can be fitted on the spot or the car needs carrying to a tyre shop, and how far that shop is',
+      'Where you stopped: a highway shoulder or a basement level takes longer to work in safely',
+      'Vehicle type: a large SUV wheel is a heavier lift than a small saloon wheel',
+      'Complications such as a missing locking wheel nut key or a damaged rim after a blowout',
+      'Time of day, including nights, weekends and public holidays',
+    ],
+    relatedLinks: [
+      { href: '/blog/flat-tyre-no-spare', label: 'Flat tyre with no spare: your options', blurb: 'Sealant kits, run-flats and when the car goes on the deck.' },
+      { href: '/services/roadside-assistance', label: 'Roadside assistance across Dubai', blurb: 'When the puncture is only part of the problem.' },
+      { href: '/services/car-towing', label: 'Car towing to a tyre shop', blurb: 'When there is no spare and the car cannot be driven.' },
+      { href: '/locations/al-barsha', label: 'Flat tyre help in Al Barsha', blurb: 'Mall car parks, villa streets and Al Khail Road exits.' },
+      { href: '/locations/sheikh-zayed-road', label: 'Puncture help on Sheikh Zayed Road', blurb: 'Why the hard shoulder is no place for a jack.' },
+    ],
     faqs: [
       { q: 'Can you repair the tyre on the spot?', a: 'We do not repair tyres at the roadside. We fit your spare or carry the car to a tyre shop.' },
       { q: 'I have no locking wheel nut key. What now?', a: 'Without the key, the wheel usually cannot come off safely at the roadside. We can take the car to a workshop that can remove it.' },
@@ -412,7 +451,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     metaTitle: 'Flat Tyre Change Dubai | 24/7 Puncture Help',
     metaDescription:
       'Flat tyre help in Dubai: we fit your spare where it is safe to work, or take the car to a tyre shop when there is none. Call or WhatsApp us with your location.',
-    updatedAt: UPDATED,
+    updatedAt: UPDATED_SERVICE_PASS,
   },
   {
     ...ref('fuel-delivery'),
@@ -420,7 +459,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     subline: 'Enough to get you to the pump',
     summary: 'Enough petrol or diesel brought to your car to reach the nearest station.',
     intro:
-      'Running dry happens to everyone sooner or later. Tell us whether the car takes petrol or diesel and where it has stopped, and we bring enough fuel to get you to the nearest station.',
+      'Emergency fuel delivery in Dubai, 24 hours a day: call or WhatsApp +971 50 164 5421, tell dispatch whether the car takes petrol or diesel and send your location pin. A driver brings enough fuel to get you to the nearest station, on the highway, in the city or in a car park.',
     included: [
       'Petrol or diesel brought to your car',
       'A top-up sized for the trip to the pump, not a full tank',
@@ -435,6 +474,26 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
       { title: 'Diesel that will not restart', body: 'An empty diesel can draw in air. The driver helps you prime it, or recovers it if it will not run.' },
       { title: 'Wrong fuel in the tank', body: 'Do not start the engine. A car with the wrong fuel needs to go to a garage to be drained.' },
     ],
+    steps: [
+      { title: 'Pull over safely and send your pin', body: 'Get as far off the road as you can, hazards on, and wait somewhere safe. Call or WhatsApp dispatch with your pin.' },
+      { title: 'Say petrol or diesel', body: 'The fuel type matters more than anything else. Mention if the gauge still shows fuel, or if the wrong fuel went in by mistake.' },
+      { title: 'Fuel brought to the car', body: 'The driver brings a top-up sized for the trip to the pump, not a full tank, and helps if a diesel needs priming to restart.' },
+      { title: 'Drive to the nearest station', body: 'Fill up properly at the pump. If the car still will not start, it can be recovered to a garage instead.' },
+    ],
+    priceFactors: [
+      'Distance the driver travels to reach the car',
+      'Where the car stopped: a highway shoulder, a basement level or a quiet residential street',
+      'Whether the car restarts on the top-up or needs recovery to a garage afterwards',
+      'Wrong-fuel jobs, which mean a garage trip to drain the tank rather than a top-up',
+      'Time of day, including nights and public holidays',
+    ],
+    relatedLinks: [
+      { href: '/services/roadside-assistance', label: 'Roadside assistance across Dubai', blurb: 'When you are not sure an empty tank is the whole story.' },
+      { href: '/services/car-towing', label: 'Car towing if the car still will not start', blurb: 'Recovery to a garage after wrong fuel or a failed restart.' },
+      { href: '/blog/sheikh-zayed-road-breakdown-what-to-do', label: 'Broken down on Sheikh Zayed Road: what to do first', blurb: 'Six safety steps in the right order.' },
+      { href: '/locations/dubai', label: 'All Dubai areas we cover', blurb: 'Old town, new districts and every highway.' },
+      { href: '/locations/mirdif', label: 'Fuel delivery and recovery in Mirdif', blurb: 'Villa driveways and community car parks.' },
+    ],
     faqs: [
       { q: 'How much fuel will you bring?', a: 'A few litres: enough for the drive to the closest pump, where you can fill up yourself.' },
       { q: 'I put petrol in a diesel car. Can you help?', a: 'Do not start or turn on the engine. We can take the car to a garage to drain the tank.' },
@@ -446,7 +505,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     metaTitle: 'Fuel Delivery Dubai | 24/7 Emergency Fuel',
     metaDescription:
       'Emergency fuel delivery in Dubai: enough petrol or diesel to reach the nearest station, brought to your car. Call or WhatsApp us with your pin and fuel type.',
-    updatedAt: UPDATED,
+    updatedAt: UPDATED_SERVICE_PASS,
   },
   {
     ...ref('car-lockout'),
@@ -454,7 +513,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     subline: 'Keys inside? Keep calm and send your pin',
     summary: 'Help getting back into your car when the keys are locked inside, with proof of ownership.',
     intro:
-      'Locked doors with the key on the seat is a familiar story. Tell us the make and model and where the key is, and we explain the options. If a child or a pet is inside, call 999 first.',
+      'Car lockout help in Dubai, 24 hours a day: call or WhatsApp +971 50 164 5421 with the make, model and your location pin, and dispatch explains the options for getting back in. Entry is only attempted where it can be done without damage, and proof of ownership is checked first. If a child or a pet is inside, call 999 first.',
     included: [
       'Advice for your make and model before anyone sets off',
       'A non-destructive entry attempt where the car allows it',
@@ -469,6 +528,26 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
       { title: 'Smart key not detected', body: 'A dead key fob battery can leave the car unable to sense the key. There is often a hidden mechanical key.' },
       { title: 'Lost keys', body: 'If the keys are gone, the dealer usually needs to make a new one. We take the car there.' },
     ],
+    steps: [
+      { title: 'Check the simple things first', body: 'A dead key fob often hides a metal key. If a child or a pet is inside, call 999 straight away, before anything else.' },
+      { title: 'Send the make, model and pin', body: 'Call or WhatsApp dispatch with where the car is and where the key is: on the seat, in the boot, or lost entirely.' },
+      { title: 'Hear the options honestly', body: 'Dispatch explains whether entry without damage is realistic for your car, or whether only the dealer can open it safely.' },
+      { title: 'Ownership checked, then help', body: 'Something linking you to the car, such as the registration card, is checked before any door is opened. Lost keys mean a trip to the dealer.' },
+    ],
+    priceFactors: [
+      'Distance the driver travels to reach the car',
+      'The car itself: some models can be opened without damage, others are dealer-only',
+      'Where the key is: on the seat is a simpler job than locked in a separate boot',
+      'Whether the car then needs carrying to a dealer for a new key, and how far that is',
+      'Time of day, including nights, weekends and public holidays',
+    ],
+    relatedLinks: [
+      { href: '/services/roadside-assistance', label: 'Roadside assistance across Dubai', blurb: 'Locked out and something else wrong as well.' },
+      { href: '/services/car-towing', label: 'Car towing to the dealer', blurb: 'When the keys are lost and a new one must be made.' },
+      { href: '/services/battery-jump-start', label: 'Battery jump start where the car stands', blurb: 'A flat car battery can look like a key problem.' },
+      { href: '/blog/basement-car-park-breakdown', label: 'Stuck in a basement car park: what to tell the driver', blurb: 'Level, bay and height details that save a wasted trip.' },
+      { href: '/locations/downtown-dubai', label: 'Lockout help in Downtown Dubai', blurb: 'Tower car parks and podium levels around the Boulevard.' },
+    ],
     faqs: [
       { q: 'A child or pet is locked inside. What should I do?', a: 'Call 999 straight away. The emergency services come first, and then call us.' },
       { q: 'Will you damage the car?', a: 'We only attempt entry where it can be done without damage. If your car cannot be opened safely, we say so and suggest the dealer.' },
@@ -480,7 +559,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     metaTitle: 'Car Lockout Dubai | 24/7 Locked Keys Help',
     metaDescription:
       'Locked your keys in the car in Dubai? Send us the make, model and your pin and we explain the options. Proof of ownership is needed. Call or WhatsApp us.',
-    updatedAt: UPDATED,
+    updatedAt: UPDATED_SERVICE_PASS,
   },
   {
     ...ref('garage-services'),
@@ -488,7 +567,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     subline: 'From the roadside to the right workshop',
     summary: 'Help finding and getting to a workshop for repairs or servicing, with the car moved for you.',
     intro:
-      'Once the car is off the road, the next question is where it gets fixed. We help you arrange repairs or servicing through a workshop and move the car there, so you are not left searching after a breakdown.',
+      'Garage and workshop support in Dubai, 24 hours a day: call or WhatsApp +971 50 164 5421 and dispatch helps you arrange repairs or servicing through a workshop, then moves the car there. Your choice of garage, or suggestions if you do not have one, with collection from home, work or the roadside.',
     included: [
       'Help arranging repairs or servicing through a workshop',
       'Collection from home, work or the roadside',
@@ -503,6 +582,26 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
       { title: 'Body and paint work', body: 'Damaged panels or paint after a minor knock can go to a body shop of your choice.' },
       { title: 'Second opinions', body: 'Not sure about a quote? We can move the car to another workshop for a second look.' },
     ],
+    steps: [
+      { title: 'Tell dispatch what the car needs', body: 'Call or WhatsApp with the make and model, what went wrong, and whether you already have a garage in mind.' },
+      { title: 'Choose the workshop', body: 'Your own garage, your insurer’s garage, or suggestions near you if you do not have one. The repair itself is the workshop’s work and quote.' },
+      { title: 'The car is collected and delivered', body: 'From home, work or the roadside to the workshop, loaded and strapped like any recovery job.' },
+      { title: 'Return trip by arrangement', body: 'When the workshop says the car is ready, book the trip back. Updates come by phone or WhatsApp while the car is moved.' },
+    ],
+    priceFactors: [
+      'Distance from where the car sits to the workshop, and back again if you book the return',
+      'Vehicle size and condition: a car that will not roll or steer takes longer to load',
+      'Access at both ends, including office car-park height limits and building security',
+      'Whether the job is one trip or a collection plus a return after the work',
+      'Time of day and how far the truck travels to reach you',
+    ],
+    relatedLinks: [
+      { href: '/services/car-towing', label: 'Car towing and recovery across Dubai', blurb: 'The trip to the workshop, when the car cannot be driven.' },
+      { href: '/services/accident-recovery', label: 'Accident recovery to your insurer’s garage', blurb: 'Damaged cars delivered where the claim needs them.' },
+      { href: '/blog/car-towing-cost-dubai', label: 'What decides the price of a tow in Dubai', blurb: 'The things behind every quote, explained.' },
+      { href: '/locations/deira', label: 'Car recovery in Deira', blurb: 'Old-town streets, markets and creek-side roads.' },
+      { href: '/locations/business-bay', label: 'Car towing in Business Bay', blurb: 'Tower basements, canal-side roads and tower entrances.' },
+    ],
     faqs: [
       { q: 'Do you repair cars yourselves?', a: 'Repairs and servicing are carried out by the workshop. We help arrange it and move the car there and back.' },
       { q: 'Can I choose the garage?', a: 'Always. If you do not have one in mind, dispatch can suggest options near you.' },
@@ -514,7 +613,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     metaTitle: 'Garage & Workshop Dubai | Repair Transport',
     metaDescription:
       'Garage and workshop support in Dubai: we help you arrange repairs or servicing and move your car to the workshop and back. Call or WhatsApp us to book.',
-    updatedAt: UPDATED,
+    updatedAt: UPDATED_SERVICE_PASS,
   },
 ];
 

@@ -149,6 +149,7 @@ export default function HomePage() {
               title={service.name}
               summary={service.summary}
               featured={index === 0}
+              cta={`About ${service.name.toLowerCase()}`}
             />
           ))}
         </div>
