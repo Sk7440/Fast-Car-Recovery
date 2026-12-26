@@ -12,7 +12,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur">
       <div className="border-b border-white/10 bg-navy text-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1 px-4 py-1.5 text-xs font-semibold sm:flex-row sm:px-6 lg:px-8">
+        <div className="mx-auto flex min-h-12 max-w-7xl flex-col items-center justify-center gap-1 px-4 py-1.5 text-xs leading-4 font-semibold whitespace-nowrap sm:min-h-0 sm:flex-row sm:justify-between sm:px-6 lg:px-8">
           <p className="inline-flex items-center gap-2">
             <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-green-400 motion-reduce:animate-none" />
             <span>

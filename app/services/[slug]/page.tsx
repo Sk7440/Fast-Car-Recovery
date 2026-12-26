@@ -62,14 +62,14 @@ export default async function ServicePage({ params }: Props) {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-8 pb-14 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:pb-20">
           <div>
             <IconTile name={serviceIconName(service.icon)} size="lg" />
-            <h1 id="service-h1" className="mt-5 text-4xl leading-[1.05] font-extrabold tracking-tight text-ink sm:text-5xl">
+            <h1 id="service-h1" className="mt-5 text-4xl leading-[1.05] font-extrabold tracking-tight text-balance text-ink sm:text-5xl">
               {service.h1}
             </h1>
             <p className="mt-3 text-lg font-semibold text-brand">{service.subline}</p>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-zinc-600">{service.intro}</p>
             <CtaPair placement="service-hero" context={context} className="mt-8" />
           </div>
-          <RoundedPhoto photo={service.photo} sizes="(min-width: 1024px) 45vw, 100vw" priority />
+          <RoundedPhoto photo={service.photo} sizes="(min-width: 1024px) 45vw, calc(100vw - 2rem)" priority />
         </div>
       </section>
 
