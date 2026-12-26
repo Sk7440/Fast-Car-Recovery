@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { formatDate } from '@/components/blog/BlogCard';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
@@ -141,6 +142,7 @@ export default async function ArticlePage({ params }: Props) {
   ]);
   const services = SERVICE_ITEMS.filter((s) => guide.relatedServices.includes(s.slug));
   const areas = AREAS.filter((a) => guide.relatedAreas.includes(a.slug));
+  const relatedGuides = (guide.relatedGuides ?? []).map((slug) => findGuide(slug)).filter((g) => g !== undefined);
   const narrow = 'mx-auto max-w-3xl px-4 sm:px-6 lg:px-8';
 
   return (
@@ -236,6 +238,23 @@ export default async function ArticlePage({ params }: Props) {
                   <ServiceCard key={s.slug} href={`/services/${s.slug}`} icon={s.icon} title={s.name} summary={s.summary} compact cta={`About ${s.name.toLowerCase()}`} />
                 ))}
               </div>
+            </section>
+          ) : null}
+
+          {relatedGuides.length > 0 ? (
+            <section aria-labelledby="related-guides-h" className="mt-10">
+              <h2 id="related-guides-h" className="text-2xl font-bold tracking-tight text-ink">
+                Read next
+              </h2>
+              <ul className="mt-4 space-y-2.5">
+                {relatedGuides.map((g) => (
+                  <li key={g.slug}>
+                    <Link href={`/blog/${g.slug}`} className="font-medium text-brand underline-offset-4 hover:underline">
+                      {g.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </section>
           ) : null}
 

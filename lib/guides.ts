@@ -48,6 +48,8 @@ export interface GuideItem {
   faqs?: readonly { q: string; a: string }[];
   relatedServices: readonly ServiceSlug[];
   relatedAreas: readonly AreaSlug[];
+  /** Other guides worth reading next; descriptive title anchors, no stuffing. */
+  relatedGuides?: readonly string[];
   /** WhatsApp context for this guide's CTA. */
   waContext?: { service?: string; area?: string; issue?: string };
   metaDescription: string;
@@ -108,6 +110,7 @@ export const GUIDES: readonly GuideItem[] = [
     checklist: ['Off the live lanes', 'Hazards on', 'Everyone behind the barrier', 'Triangle out (if safe)', 'Direction and last exit noted', 'Called recovery'],
     relatedServices: ['car-towing', 'fuel-delivery', 'flat-tyre'],
     relatedAreas: ['sheikh-zayed-road', 'trade-centre', 'jlt'],
+    relatedGuides: ['minor-accident-moving-your-car', 'car-towing-cost-dubai'],
     waContext: { area: 'Sheikh Zayed Road', issue: 'Broken down. Direction: … Last exit passed: …' },
     metaDescription:
       'Broken down on Sheikh Zayed Road? Six safety steps in the right order: leave the lanes, hazards on, get behind the barrier, then call recovery in Dubai.',
@@ -158,6 +161,7 @@ export const GUIDES: readonly GuideItem[] = [
     ],
     relatedServices: ['car-towing', 'battery-jump-start', 'roadside-assistance'],
     relatedAreas: ['business-bay', 'downtown-dubai', 'dubai-marina-jbr'],
+    relatedGuides: ['flatbed-vs-wheel-lift-towing', 'keys-locked-in-car-dubai'],
     waContext: { issue: 'Car stuck in a basement car park' },
     metaDescription:
       'Car stuck in a Dubai basement car park? Send the height limit, level, bay and building name so dispatch knows whether a recovery truck can reach the car.',
@@ -207,6 +211,7 @@ export const GUIDES: readonly GuideItem[] = [
     ],
     relatedServices: ['battery-jump-start', 'car-towing'],
     relatedAreas: ['al-barsha', 'mirdif', 'jlt'],
+    relatedGuides: ['car-wont-start-dubai-checks', 'flat-tyre-no-spare'],
     waContext: { service: 'a battery jump start', issue: 'Car won’t start' },
     metaDescription:
       'Dead car battery in the Dubai heat? The warning signs, how to tell if it is really the battery, what to do now and what to expect after a jump start.',
@@ -276,6 +281,7 @@ export const GUIDES: readonly GuideItem[] = [
     ],
     relatedServices: ['car-towing', 'flatbed-recovery', 'roadside-assistance', 'garage-services'],
     relatedAreas: ['business-bay', 'deira', 'jvc', 'sheikh-zayed-road'],
+    relatedGuides: ['flatbed-vs-wheel-lift-towing', 'motorcycle-transport-dubai'],
     metaDescription:
       'What decides the cost of car towing in Dubai: distance, vehicle, access and the job itself, plus the one question to ask before your car is loaded.',
   },
@@ -326,6 +332,7 @@ export const GUIDES: readonly GuideItem[] = [
     ],
     relatedServices: ['accident-recovery', 'car-towing', 'roadside-assistance'],
     relatedAreas: ['sheikh-zayed-road', 'deira', 'business-bay'],
+    relatedGuides: ['flatbed-vs-wheel-lift-towing', 'sheikh-zayed-road-breakdown-what-to-do'],
     waContext: { service: 'accident recovery' },
     metaDescription:
       'After a minor accident in Dubai: make the scene safe, report it, collect details and decide whether the car can be driven or needs recovery.',
@@ -376,6 +383,7 @@ export const GUIDES: readonly GuideItem[] = [
     ],
     relatedServices: ['flat-tyre', 'car-towing'],
     relatedAreas: ['jvc', 'al-barsha', 'mirdif'],
+    relatedGuides: ['car-wont-start-dubai-checks', 'dead-battery-dubai-heat'],
     waContext: { service: 'help with a flat tyre', issue: 'Flat tyre, no spare' },
     metaDescription:
       'Flat tyre in Dubai and no spare wheel? What sealant kits and run-flat tyres can and can’t do, and when to arrange a safe recovery to a tyre shop.',
@@ -423,6 +431,7 @@ export const GUIDES: readonly GuideItem[] = [
     checklist: ['Two attempts maximum', 'Gear in Park, brake pressed', 'Key fob and fuel checked', 'Symptoms noted exactly', 'Called with the description'],
     relatedServices: ['battery-jump-start', 'roadside-assistance', 'car-towing'],
     relatedAreas: ['al-barsha', 'jvc', 'mirdif'],
+    relatedGuides: ['dead-battery-dubai-heat', 'car-towing-cost-dubai'],
     waContext: { issue: 'Car won’t start. What happens when I try: …' },
     metaDescription:
       'Car will not start in Dubai? Read the clicks, crank and dashboard signs, run the simple checks, and know when a jump start helps and when it cannot.',
@@ -467,6 +476,7 @@ export const GUIDES: readonly GuideItem[] = [
     ],
     relatedServices: ['flatbed-recovery', 'car-towing', 'accident-recovery'],
     relatedAreas: ['downtown-dubai', 'dubai-marina-jbr', 'business-bay'],
+    relatedGuides: ['car-towing-cost-dubai', 'basement-car-park-breakdown'],
     waContext: { service: 'a flatbed recovery truck', issue: 'Please confirm the right truck for my car' },
     metaDescription:
       'Flatbed or wheel-lift towing in Dubai? How each method works, which cars must travel with all wheels off the road, and questions to ask before loading.',
@@ -515,6 +525,7 @@ export const GUIDES: readonly GuideItem[] = [
     checklist: ['Nobody inside, or 999 called', 'Every door and boot tried', 'Spare key and app checked', 'Make, model and pin ready', 'Ownership proof ready'],
     relatedServices: ['car-lockout', 'roadside-assistance', 'car-towing'],
     relatedAreas: ['downtown-dubai', 'business-bay', 'dubai-marina-jbr'],
+    relatedGuides: ['car-wont-start-dubai-checks', 'basement-car-park-breakdown'],
     waContext: { service: 'help with a car lockout', issue: 'Keys locked inside. Make and model: …' },
     metaDescription:
       'Keys locked in your car in Dubai? Child or pet inside means 999 first. Otherwise the checks to run, what not to force, and the honest options by model.',
@@ -559,11 +570,60 @@ export const GUIDES: readonly GuideItem[] = [
     ],
     relatedServices: ['motorcycle-recovery', 'roadside-assistance', 'garage-services'],
     relatedAreas: ['jlt', 'sheikh-zayed-road', 'al-barsha'],
+    relatedGuides: ['car-towing-cost-dubai', 'flatbed-vs-wheel-lift-towing'],
     waContext: { service: 'motorcycle recovery', issue: 'Bike model: … It rolls / does not roll.' },
     metaDescription:
       'Motorcycle transport in Dubai done safely: why a bike never travels on a rope, how it is loaded upright and strapped, and what to tell dispatch first.',
   },
-
+  {
+    slug: 'ev-hybrid-towing-safely',
+    title: 'Can you tow an electric car? Safely, yes',
+    short: 'Towing an electric car',
+    category: 'safety',
+    excerpt: 'Transport mode, the small 12V battery and why every wheel stays off the road.',
+    standfirst: 'Quick answer: yes, an electric or hybrid car can be moved safely, but it travels on a flatbed with every wheel off the road, never towed with wheels turning. Call +971 50 164 5421 with the exact make and model, whether it will switch into neutral or transport mode, and where it needs to go. The model name decides the method before the truck sets off.',
+    minutes: 5,
+    image: PHOTOS.isuzuTruck,
+    author: AUTHOR,
+    publishedAt: '2026-12-26',
+    updatedAt: '2026-12-26',
+    blocks: [
+      { type: 'note', lead: 'Smoke, a burning smell or a damaged battery pack?', text: 'Move everyone away from the car and call 999. Do not try to charge, start or move it yourself.' },
+      { type: 'h2', id: 'why-wheels-off', text: 'Why every wheel stays off the road' },
+      { type: 'p', text: 'In most electric cars the motor is permanently connected to the wheels it drives. There is no clutch and often no true neutral in the mechanical sense: turn the wheels and you turn the motor. A spinning motor works as a generator, pushing current back into a system that may be switched off, flat or damaged and unable to manage it. That is why manufacturer handbooks for electric cars say the same thing in plain words: transport the car with all wheels off the ground, on a flatbed or trailer.' },
+      { type: 'p', text: 'Hybrids and plug-in hybrids sit in the same family. Their motors are also connected to the wheels, and the petrol engine starting and stopping on its own adds another reason not to drag one along the road. A short pull to clear a dangerous spot is a different matter from a tow across Dubai, and even that should follow the handbook. For any real distance, the deck is the answer, and it removes the argument entirely: on a flatbed, nothing turns.' },
+      { type: 'h2', id: 'two-batteries', text: 'The two batteries, and which one strands you' },
+      { type: 'table', caption: 'An electric car has two batteries doing different jobs. Knowing which one failed decides the fix.', head: ['Battery', 'What happens when it is flat'], rows: [['Main traction battery', 'The car will not drive, but screens and locks usually still work; it needs a charger or a flatbed to one'], ['Small 12V battery', 'The car will not wake up at all: dark screens, doors that ignore the fob, no way to select neutral'], ['Both flat', 'The car is asleep and empty; loading needs the handbook procedure and patience, not force']] },
+      { type: 'p', text: 'The 12V battery surprises people. It powers the computers, locks and switches that wake the car, and it can go flat after the car sits unused, exactly like a conventional car battery. The main battery can hold plenty of charge while the car still refuses to do anything, because nothing is awake to use it. Tell dispatch which picture you have: a car that wakes but will not drive, or a car that will not wake at all. Those are different jobs.' },
+      { type: 'h2', id: 'transport-mode', text: 'Neutral and transport mode' },
+      { type: 'p', text: 'Many electric and hybrid models have a transport, tow or car-wash mode, or a specific sequence that holds the car in neutral so it can be winched onto a deck. The steps differ by model and some need the 12V system alive, a foot on the brake, or a setting buried in a screen menu. Your handbook describes yours. If you can find it before help arrives, loading becomes straightforward. If you cannot, do not experiment with menus at the roadside; give dispatch the exact make, model and year and let the procedure come from the book.' },
+      { type: 'p', text: 'What matters is that nobody drags the car with its wheels locked. A car that will not release its parking brake or come out of Park is loaded by the method the handbook allows, which can mean dollies or skates under the wheels. Forcing it risks tyres, brakes and drivetrain in one pull. Say clearly on the call whether the car rolls, because that single answer decides the equipment that travels with the truck.' },
+      { type: 'h2', id: 'flat-12v', text: 'When the 12V battery is flat' },
+      { type: 'p', text: 'A flat 12V battery can often be jump started, but only at the points and by the method the handbook gives for your model. Electric cars hide these points in different places, and nothing marked high voltage, usually with orange cabling, is ever a jump point. Done correctly, waking the 12V system may let the car select neutral, release the parking brake and even drive itself onto the deck or to a charger. Done wrongly, it can damage the electronics that make the car work.' },
+      { type: 'dont', title: 'Don’t', items: ['Tow an electric or hybrid car with its driven wheels on the road', 'Connect jump leads to anything marked high voltage or to orange cabling', 'Drag the car if the parking brake will not release', 'Try to charge a car that has been in a crash or smells of burning'] },
+      { type: 'h2', id: 'ran-out', text: 'Ran out of charge, or will not charge' },
+      { type: 'p', text: 'A car that simply ran out of charge usually needs a flatbed to a working charger or to home, because roadside charging is rarely the quick option people hope for. A car that refuses to charge is a different fault: the charge port, the cable, the charger or the car itself may be the problem. Try a different charger if one is safely within reach, note any warning message word for word, and pass it to dispatch. That message often tells the workshop where to start, and it decides whether the car goes to a charger, a dealer or your own garage.' },
+      { type: 'h2', id: 'after-crash', text: 'After a crash' },
+      { type: 'p', text: 'A crashed electric car needs more care than a crashed petrol car. If anyone is hurt or a lane is blocked, 999 comes first. Damage under the floor, a warning about the battery, smoke, hissing or a sweet chemical smell means keeping people away and letting the emergency services lead. Even without those signs, tell dispatch the car is electric and where it was hit, because the loading method and the destination may both change. The insurer may also want it at an approved repairer who is equipped for high-voltage work.' },
+      { type: 'h2', id: 'tell-dispatch', text: 'What to tell dispatch' },
+      { type: 'ul', items: ['Exact make, model and year, and whether it is fully electric, hybrid or plug-in hybrid', 'Whether the car wakes up: screens, locks and lights working or dead', 'Charge level shown, and any warning message word for word', 'Whether it will select neutral or transport mode, and whether it rolls', 'Where it stands, including basement level and height limit if underground', 'Where it should go: charger, dealer, workshop or home'] },
+      { type: 'p', text: 'With those answers, the right truck arrives with the right equipment and the quote is agreed before loading, based on distance, the vehicle, access and the work involved. Photograph the car and the dashboard before it goes up the deck, take your charging cable and valuables out, and confirm who receives the car at the other end. That is the whole job done properly: no wheels turning, no guessing, no damage added to a car that was only stranded.' },
+      { type: 'link', lead: 'Choosing the truck:', text: 'the flatbed guide explains why some cars must travel with every wheel off the road.', href: '/blog/flatbed-vs-wheel-lift-towing', label: 'Flatbed or wheel-lift tow: which is safer?' },
+    ],
+    faqs: [
+      { q: 'Can an electric car be towed at all?', a: 'Yes, carried on a flatbed with every wheel off the road. Towing with the driven wheels turning spins the motor as a generator, so handbooks require all-wheels-off-the-ground transport instead.' },
+      { q: 'My electric car will not wake up. Is the main battery dead?', a: 'Usually it is the small 12V battery that powers the locks and computers. It can go flat while the main battery still holds charge. The jump points are model-specific, so give dispatch the exact model.' },
+      { q: 'What is transport mode?', a: 'A setting or sequence on many electric and hybrid cars that holds the car in neutral so it can be winched onto a deck. The steps differ by model and are in your handbook; dispatch can talk you through what to look for.' },
+      { q: 'I ran out of charge. Can you charge the car at the roadside?', a: 'The reliable answer is a flatbed to a working charger or to home. Tell dispatch the charge level and any warning message, and the destination is agreed before loading.' },
+    ],
+    checklist: ['Make, model and year noted', 'Car wakes up or not, checked', 'Warning message copied exactly', 'Neutral or transport mode tried', 'Destination agreed', 'Called recovery'],
+    relatedServices: ['flatbed-recovery', 'car-towing', 'battery-jump-start'],
+    relatedAreas: ['downtown-dubai', 'business-bay', 'dubai-marina-jbr'],
+    relatedGuides: ['flatbed-vs-wheel-lift-towing', 'dead-battery-dubai-heat'],
+    waContext: { service: 'a flatbed recovery truck', issue: 'Electric / hybrid car. Make and model: … It wakes up / will not wake up.' },
+    metaDescription:
+      'Can you tow an electric car in Dubai? Yes, on a flatbed with every wheel off the road. Transport mode, the 12V battery and what to tell dispatch first.',
+  },
 ];
 
 export const findGuide = (slug: string): GuideItem | undefined => GUIDES.find((g) => g.slug === slug);

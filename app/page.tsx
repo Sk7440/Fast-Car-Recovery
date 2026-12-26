@@ -153,6 +153,13 @@ export default function HomePage() {
             />
           ))}
         </div>
+        <p className="mt-8 text-lg leading-relaxed text-zinc-600">
+          Not sure which one fits? See{' '}
+          <Link href="/services" className="font-semibold text-brand underline-offset-4 hover:underline">
+            all 24/7 car recovery and roadside services in Dubai
+          </Link>{' '}
+          and pick by the problem in front of you.
+        </p>
         <div className="mt-12">
           <h3 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{answers.flatbed.q}</h3>
           <p className="mt-4 max-w-4xl text-lg leading-relaxed text-zinc-600">{answers.flatbed.a}</p>

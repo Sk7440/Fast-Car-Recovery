@@ -74,6 +74,13 @@ export function businessNode(services: readonly ServiceItem[]): AutomotiveBusine
     url: absoluteUrl('/'),
     telephone: site.phone.e164,
     email: site.email,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: site.phone.e164,
+      contactType: 'customer service',
+      areaServed: 'AE',
+      availableLanguage: ['en-AE'],
+    },
     image: absoluteUrl(PHOTOS.isuzuTruck.path),
     logo: absoluteUrl(site.brand.logo),
     areaServed: [DUBAI_CITY, DUBAI_EMIRATE],
@@ -147,6 +154,7 @@ export function serviceNode(service: ServiceItem): Service {
     serviceType: service.name,
     description: service.metaDescription,
     url: absoluteUrl(`/services/${service.slug}`),
+    image: absoluteUrl(service.photo.path),
     provider: { '@id': ids.business() },
     areaServed: DUBAI_CITY,
   };

@@ -132,8 +132,8 @@ describe('catalogue completeness', () => {
       'garage-services',
     ]);
     expect(AREA_ITEMS.map((a) => a.slug)).toEqual([...AREA_SLUGS]);
-    expect(GUIDES).toHaveLength(10);
-    expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(10);
+    expect(GUIDES).toHaveLength(11);
+    expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(11);
   });
 
   test('every service page has a full set of sections', () => {
@@ -180,7 +180,7 @@ describe('catalogue completeness', () => {
     expect(byPath.get('/blog/flatbed-vs-wheel-lift-towing')).toBe('2026-12-26');
     expect(byPath.get('/blog/keys-locked-in-car-dubai')).toBe('2026-12-26');
     expect(byPath.get('/blog/motorcycle-transport-dubai')).toBe('2026-12-26');
-    expect(byPath.size).toBe(50);
+    expect(byPath.size).toBe(51);
     expect(byPath.get('/about')).toBe('2026-12-26');
     expect(byPath.get('/contact')).toBe('2026-12-26');
     expect(byPath.get('/privacy')).toBe('2026-12-23');
@@ -244,6 +244,17 @@ describe('catalogue completeness', () => {
     const activeSlugs = new Set<string>(SERVICE_SLUGS);
     for (const guide of GUIDES) {
       for (const relatedSlug of guide.relatedServices) expect(activeSlugs.has(relatedSlug), guide.slug).toBe(true);
+    }
+  });
+
+  test('guide related-guide links are valid, varied and never self-links', () => {
+    const slugs = new Set(GUIDES.map((g) => g.slug));
+    for (const guide of GUIDES) {
+      expect(guide.relatedGuides?.length ?? 0, guide.slug).toBeGreaterThanOrEqual(2);
+      for (const slug of guide.relatedGuides ?? []) {
+        expect(slugs.has(slug), guide.slug).toBe(true);
+        expect(slug, guide.slug).not.toBe(guide.slug);
+      }
     }
   });
 
@@ -314,6 +325,13 @@ describe('meta descriptions are 140–160 characters', () => {
 
   test.each(Object.entries(PAGE_META).map(([k, v]) => [k, v.description]))('page %s', (_k, text) => {
     expect(text.length).toSatisfy(() => within(text));
+  });
+
+  test('money-page descriptions carry the call number for CTR', () => {
+    for (const s of SERVICE_ITEMS) expect(s.metaDescription).toContain('050 164 5421');
+    expect(PAGE_META.home.description).toContain('050 164 5421');
+    expect(PAGE_META.home.description.toLowerCase()).toContain('near you');
+    expect(PAGE_META.dubai.description).toContain('050 164 5421');
   });
 
   test('every description is unique', () => {

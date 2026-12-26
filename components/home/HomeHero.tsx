@@ -17,8 +17,8 @@ export function HomeHero() {
             Car Recovery & Towing in Dubai, Around the Clock
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-zinc-600">
-            Broken down, run flat or stuck in a car park? Send us your location and we come to you,
-            whether you need a tow, a jump start, a tyre change or fuel.
+            Need car recovery near you in Dubai? Broken down, run flat or stuck in a car park — send us
+            your location and we come to you, whether you need a tow, a jump start, a tyre change or fuel.
           </p>
           <CtaPair placement="hero" className="mt-8" />
         </div>
