@@ -9,8 +9,10 @@ import { MobileDrawerButton } from './MobileDrawer';
 
 /** Sticky header: navy top bar (hours + phone), then logo, nav and CTAs. */
 export function Header() {
+  // No backdrop-blur on the sticky bar: it forces a full-width blur
+  // repaint on scroll and first paint on low-end phones, for a near-white bar.
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white">
       <div className="border-b border-white/10 bg-navy text-white">
         {/* Reserved height per width band: the hours line wraps below ~381px,
             so reserve two lines there and one above it. Font swap then cannot

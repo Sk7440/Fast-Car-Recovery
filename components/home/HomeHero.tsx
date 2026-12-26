@@ -24,7 +24,11 @@ export function HomeHero() {
         </div>
         <div className="relative">
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-xl ring-1 ring-zinc-900/5 lg:aspect-[5/4]">
-            <Img photo={PHOTOS.isuzuTruck} sizes="(min-width: 1024px) 45vw, calc(100vw - 2rem)" priority quality={50} className="object-cover" />
+            {/* LCP photo at quality 40 with no blur placeholder (home LCP
+                2927ms in CI): blur data only adds HTML bytes before LCP.
+                A 4/3 landscape crop of this portrait photo would cut the
+                served bytes further; add it when the file can be committed. */}
+            <Img photo={PHOTOS.isuzuTruck} sizes="(min-width: 1024px) 45vw, calc(100vw - 2rem)" priority quality={40} blur={false} className="object-cover" />
             <div
               role="group"
               aria-label="Towing and roadside help, any hour"

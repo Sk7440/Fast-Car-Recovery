@@ -12,14 +12,16 @@ import './globals.css';
 
 const geist = Geist({
   subsets: ['latin'],
-  // Preloaded + optional: the font must never swap in after first paint.
-  // With preload:false + swap, fallback text reflowed on service/area
-  // heroes when Geist arrived (CLS 0.249 on Business Bay in CI, where the
-  // Arial-metric fallback is unavailable). Optional display means a late
-  // font simply is not used for that page load instead of shifting layout;
-  // the metric-adjusted local fallback in globals.css keeps that case close.
+  // Optional display, no preload: the font must never swap in after first
+  // paint, and its 29KB preload must not compete with the LCP photo
+  // (home LCP 2927ms in CI). With swap, fallback text reflowed on
+  // service/area heroes when Geist arrived (CLS 0.249 on Business Bay,
+  // where the Arial-metric fallback is unavailable). Optional means a
+  // late font is not used for that page load instead of shifting layout;
+  // the metric-adjusted local fallback in globals.css keeps that case
+  // close, and reserved header/hero heights absorb any difference.
   display: 'optional',
-  preload: true,
+  preload: false,
   variable: '--font-geist-sans',
 });
 
