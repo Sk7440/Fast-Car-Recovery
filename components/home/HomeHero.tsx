@@ -25,26 +25,10 @@ export function HomeHero() {
         <div className="relative">
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-xl ring-1 ring-zinc-900/5 lg:aspect-[5/4]">
             {/* LCP photo: landscape 1400x1050 source in the 4/3 box, so the
-                served 720w AVIF carries no cropped-away portrait pixels
+                served 640w AVIF carries no cropped-away portrait pixels
                 (the previous portrait hero served 720x960 for a 720x540
-                slot). Quality 30, no blur placeholder bytes. */}
-            <Img photo={PHOTOS.rangeRoverDay} sizes="(min-width: 1024px) 45vw, calc(100vw - 2rem)" priority quality={30} blur={false} className="object-cover" />
-            <div
-              role="group"
-              aria-label="Towing and roadside help, any hour"
-              className="absolute top-3 right-3 rounded-xl border border-[#cfe0f1] bg-sky-2 px-3.5 py-2.5 shadow-lg sm:top-5 sm:right-5"
-            >
-              <p className="text-base leading-tight font-extrabold text-navy-ink">Any hour, any day</p>
-              <p className="mt-0.5 text-xs font-medium text-navy-ink">Towing & roadside help</p>
-            </div>
-            <div
-              role="group"
-              aria-label="Coverage across Dubai"
-              className="absolute bottom-3 left-3 rounded-xl border border-sky-line bg-white px-3.5 py-2.5 shadow-lg sm:bottom-5 sm:left-5"
-            >
-              <p className="text-lg leading-tight font-extrabold text-navy-ink">Every Dubai district</p>
-              <p className="mt-0.5 text-xs font-medium text-navy-ink">We come to your location</p>
-            </div>
+                slot). Quality 20 at the 640w mobile step, no blur bytes. */}
+            <Img photo={PHOTOS.rangeRoverDay} sizes="(min-width: 1024px) 45vw, calc(100vw - 2rem)" priority quality={20} blur={false} className="object-cover" />
           </div>
         </div>
       </div>

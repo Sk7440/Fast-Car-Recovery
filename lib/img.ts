@@ -20,7 +20,7 @@ export interface ImgOptions {
   /** Override the photo's alt, e.g. "" when the image is decorative here. */
   alt?: string;
   /** Must be listed in images.qualities (next.config.ts). */
-  quality?: 30 | 40 | 50 | 60 | 75;
+  quality?: 20 | 30 | 40 | 50 | 60 | 75;
 }
 
 export function imgAttrs(photo: { src: StaticImageData; alt: string }, options: ImgOptions): ImgAttrs {
@@ -37,9 +37,11 @@ export function imgAttrs(photo: { src: StaticImageData; alt: string }, options: 
     quality: options.quality ?? 75,
   });
   // Trim the srcset ladder: 9 widths per photo, repeated in HTML and RSC,
-  // is ~1KB per image. These five cover mobile/desktop at DPR 1-2.
+  // is ~1KB per image. 640 is the mobile LCP step (~380px slot at DPR
+  // 1.75 needs 665px; 640 is visually identical and ~17% fewer bytes
+  // than 720). 1920 dropped: sources are <=1400px wide.
   if (props.srcSet) {
-    const keep = new Set(options.priority ? [480, 720, 1080, 1440, 1920] : [480, 720, 1080]);
+    const keep = new Set(options.priority ? [480, 640, 1080, 1440] : [480, 720, 1080]);
     props.srcSet = props.srcSet
       .split(', ')
       .filter((entry) => keep.has(Number(entry.split(' ').pop()?.replace('w', ''))))

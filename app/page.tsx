@@ -192,16 +192,12 @@ export default function HomePage() {
             {answers.coverage.q}
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-zinc-600">{answers.coverage.a}</p>
-          <ul className="mt-7 flex flex-wrap gap-2.5">
-            <li>
-              <AreaChip href={ALL_DUBAI.href} label="All of Dubai" />
-            </li>
+          <div className="mt-7 flex flex-wrap gap-2.5">
+            <AreaChip href={ALL_DUBAI.href} label="All of Dubai" />
             {AREAS.map((a) => (
-              <li key={a.slug}>
-                <AreaChip href={`/locations/${a.slug}`} label={a.name} />
-              </li>
+              <AreaChip key={a.slug} href={`/locations/${a.slug}`} label={a.name} />
             ))}
-          </ul>
+          </div>
         </div>
       </Section>
 
