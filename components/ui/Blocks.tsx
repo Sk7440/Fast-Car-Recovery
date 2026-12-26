@@ -106,7 +106,6 @@ export function ServiceCard({ href, icon, title, summary, featured = false, comp
       <p className={`mt-2 flex-1 text-sm leading-relaxed ${featured ? 'text-white' : 'text-zinc-600'}`}>{summary}</p>
       <span className={`mt-4 inline-flex items-center gap-1.5 text-sm font-semibold ${featured ? 'text-white' : 'text-brand'}`}>
         {cta}
-        <Icon name="arrow" size={16} className="transition-transform group-hover:translate-x-1" />
       </span>
     </Link>
   );
@@ -116,9 +115,8 @@ export function AreaChip({ href, label }: { href: string; label: string }) {
   return (
     <Link
       href={href}
-      className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:border-brand hover:bg-brand-tint hover:text-brand"
+      className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:border-brand hover:bg-brand-tint hover:text-brand-dark"
     >
-      <Icon name="pin" size={16} className="text-brand" />
       {label}
     </Link>
   );

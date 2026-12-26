@@ -97,13 +97,18 @@ summary::-webkit-details-marker {
 }
 
 /*
- * Below-hero sections skip rendering work until near the viewport.
- * Home has 1,100+ DOM elements; under Lighthouse's 4x CPU throttling the
- * style/layout/paint of the full page delays the hero LCP paint.
- * contain-intrinsic-size reserves space so scroll height stays stable;
- * `auto` remembers the real size after first render.
+ * Icon sprite references: stroke presentation in CSS so each of the ~119
+ * home-page icons is a short <svg class="ic"><use/></svg> instead of
+ * repeating fill/stroke attributes in HTML and the RSC payload.
+ * NOTE: content-visibility on sections was tried for LCP and removed:
+ * contain-intrinsic-size under-reserved tall sections, so following
+ * sections overlapped earlier content (axe/Lighthouse contrast failures).
  */
-main > section ~ section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 800px;
+.ic {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
 }

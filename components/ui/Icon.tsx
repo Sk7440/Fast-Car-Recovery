@@ -11,18 +11,14 @@ interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'name'> {
 }
 
 /** Icon via the layout sprite (IconSprite): a <use> reference, no path data. */
-export function Icon({ name, size = 20, title, strokeWidth = 2, ...rest }: IconProps) {
+export function Icon({ name, size = 20, title, strokeWidth = 2, className, ...rest }: IconProps) {
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      focusable="false"
+      className={`ic${className ? ` ${className}` : ''}`}
+      {...(strokeWidth !== 2 ? { strokeWidth } : {})}
       {...(title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true })}
       {...rest}
     >

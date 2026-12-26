@@ -20,7 +20,7 @@ export interface ImgOptions {
   /** Override the photo's alt, e.g. "" when the image is decorative here. */
   alt?: string;
   /** Must be listed in images.qualities (next.config.ts). */
-  quality?: 40 | 50 | 60 | 75;
+  quality?: 30 | 40 | 50 | 60 | 75;
 }
 
 export function imgAttrs(photo: { src: StaticImageData; alt: string }, options: ImgOptions): ImgAttrs {
@@ -39,7 +39,7 @@ export function imgAttrs(photo: { src: StaticImageData; alt: string }, options: 
   // Trim the srcset ladder: 9 widths per photo, repeated in HTML and RSC,
   // is ~1KB per image. These five cover mobile/desktop at DPR 1-2.
   if (props.srcSet) {
-    const keep = new Set([480, 720, 1080, 1440, 1920]);
+    const keep = new Set(options.priority ? [480, 720, 1080, 1440, 1920] : [480, 720, 1080]);
     props.srcSet = props.srcSet
       .split(', ')
       .filter((entry) => keep.has(Number(entry.split(' ').pop()?.replace('w', ''))))

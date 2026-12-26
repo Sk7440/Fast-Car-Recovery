@@ -41,8 +41,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp'],
-    // 40 for the home LCP photo, 50 for other LCP photos, 75 elsewhere.
-    qualities: [40, 50, 60, 75],
+    // 30 for the home LCP photo, 50 for other LCP photos, 75 elsewhere.
+    qualities: [30, 40, 50, 60, 75],
     // A short width ladder keeps every srcset (and the HTML / RSC payload)
     // small. 720 stops a ~380px mobile hero at DPR 1.75 jumping to 828w.
     deviceSizes: [480, 640, 720, 828, 1080, 1440, 1920],
