@@ -132,8 +132,8 @@ describe('catalogue completeness', () => {
       'garage-services',
     ]);
     expect(AREA_ITEMS.map((a) => a.slug)).toEqual([...AREA_SLUGS]);
-    expect(GUIDES).toHaveLength(10);
-    expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(10);
+    expect(GUIDES).toHaveLength(11);
+    expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(11);
   });
 
   test('every service page has a full set of sections', () => {
@@ -180,7 +180,7 @@ describe('catalogue completeness', () => {
     expect(byPath.get('/blog/flatbed-vs-wheel-lift-towing')).toBe('2026-12-26');
     expect(byPath.get('/blog/keys-locked-in-car-dubai')).toBe('2026-12-26');
     expect(byPath.get('/blog/motorcycle-transport-dubai')).toBe('2026-12-26');
-    expect(byPath.size).toBe(50);
+    expect(byPath.size).toBe(51);
     expect(byPath.get('/about')).toBe('2026-12-26');
     expect(byPath.get('/contact')).toBe('2026-12-26');
     expect(byPath.get('/privacy')).toBe('2026-12-23');

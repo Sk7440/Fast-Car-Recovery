@@ -167,6 +167,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
       { href: '/services/accident-recovery', label: 'Accident recovery after a collision', blurb: 'Damaged cars carried, not dragged, to the garage.' },
       { href: '/locations/downtown-dubai', label: 'Flatbed recovery in Downtown Dubai', blurb: 'Tower car parks and podium levels around the Boulevard.' },
       { href: '/blog/flatbed-vs-wheel-lift-towing', label: 'Flatbed or wheel-lift: which truck is safer?', blurb: 'Automatics, 4x4s, EVs and low cars explained.' },
+      { href: '/blog/ev-hybrid-towing-safely', label: 'Can you tow an electric car? The safe way', blurb: 'Transport mode, the 12V battery and why all wheels stay off the road.' },
       { href: '/blog/basement-car-park-breakdown', label: 'Stuck in a basement car park: what to tell the driver', blurb: 'Height limit, level and bay details that save a wasted trip.' },
       { href: '/locations/dubai-marina-jbr', label: 'Car recovery in Dubai Marina and JBR', blurb: 'Marina towers, podium parking and tight ramps.' },
     ],
