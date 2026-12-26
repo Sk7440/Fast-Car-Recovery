@@ -1,6 +1,3 @@
-'use client';
-
-import { useState } from 'react';
 import { Icon } from './Icon';
 
 interface MapFacadeProps {
@@ -11,30 +8,16 @@ interface MapFacadeProps {
 }
 
 /**
- * Click-to-load map card. Nothing from Google loads until the visitor asks.
+ * Click-to-load map card. Nothing from Google loads until the visitor asks;
+ * ChromeScript swaps in the iframe, so no React hydration ships for it.
  * A service-area business shows the whole of Dubai, never a pin.
  */
 export function MapFacade({ query, title, note }: MapFacadeProps) {
-  const [loaded, setLoaded] = useState(false);
   const src = `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=10&output=embed`;
   const external = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
-  if (loaded) {
-    return (
-      <div className="relative min-h-[340px] overflow-hidden rounded-2xl border border-zinc-200 shadow-sm">
-        <iframe
-          title={`Map of ${query}, the area we cover`}
-          src={src}
-          loading="lazy"
-          referrerPolicy="strict-origin-when-cross-origin"
-          className="absolute inset-0 size-full border-0"
-        />
-      </div>
-    );
-  }
-
   return (
-    <div className="map-backdrop relative flex h-full min-h-[340px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 p-6 shadow-sm">
+    <div data-map-facade="" className="map-backdrop relative flex h-full min-h-[340px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 p-6 shadow-sm">
       <div className="relative z-10 flex items-center justify-between gap-3">
         <span className="inline-flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white/95 px-3 py-1.5 text-xs font-semibold text-zinc-700 shadow-sm">
           <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -55,7 +38,9 @@ export function MapFacade({ query, title, note }: MapFacadeProps) {
       <div className="relative z-10 flex flex-col gap-2 sm:flex-row">
         <button
           type="button"
-          onClick={() => setLoaded(true)}
+          data-map-load=""
+          data-map-src={src}
+          data-map-title={`Map of ${query}, the area we cover`}
           className="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-zinc-800"
         >
           <Icon name="map" size={16} />

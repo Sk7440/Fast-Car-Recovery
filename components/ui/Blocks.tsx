@@ -137,7 +137,7 @@ interface PhotoProps {
 export function RoundedPhoto({ photo, sizes, priority = false, aspect = 'aspect-[4/3]', className = '', imgClassName = 'object-cover' }: PhotoProps) {
   return (
     <div className={`relative ${aspect} overflow-hidden rounded-2xl bg-zinc-100 shadow-xl ring-1 ring-zinc-900/5 ${className}`}>
-      <Img photo={photo} sizes={sizes} priority={priority} quality={priority ? 60 : 75} className={imgClassName} />
+      <Img photo={photo} sizes={sizes} priority={priority} quality={priority ? 50 : 75} className={imgClassName} />
     </div>
   );
 }

@@ -22,6 +22,7 @@ export function Logo({ tone = 'light', imageClassName = 'h-10', className = '' }
         width={width}
         height={height}
         decoding="async"
+        fetchPriority="low"
         // The footer logo must not be preloaded alongside the LCP photo.
         loading={tone === 'dark' ? 'lazy' : undefined}
         className={`block w-auto ${imageClassName}`}

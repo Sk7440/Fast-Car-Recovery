@@ -53,7 +53,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {SERVICES.map((s) => (
                 <li key={s.slug}>
-                  <Link href={`/services/${s.slug}`} className={LINK}>
+                  <Link prefetch={false} href={`/services/${s.slug}`} className={LINK}>
                     {s.name}
                   </Link>
                 </li>
@@ -65,19 +65,19 @@ export function Footer() {
             <h2 className={HEADING}>Areas We Cover</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/locations/dubai" className={LINK}>
+                <Link prefetch={false} href="/locations/dubai" className={LINK}>
                   Towing across all of Dubai
                 </Link>
               </li>
               {AREAS.slice(0, 10).map((a) => (
                 <li key={a.slug}>
-                  <Link href={`/locations/${a.slug}`} className={LINK}>
+                  <Link prefetch={false} href={`/locations/${a.slug}`} className={LINK}>
                     Towing in {a.name}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/locations" className="font-semibold text-white hover:underline">
+                <Link prefetch={false} href="/locations" className="font-semibold text-white hover:underline">
                   See every area page
                 </Link>
               </li>
@@ -89,7 +89,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {GUIDES.map((g) => (
                 <li key={g.slug}>
-                  <Link href={`/blog/${g.slug}`} className={LINK}>
+                  <Link prefetch={false} href={`/blog/${g.slug}`} className={LINK}>
                     {g.short}
                   </Link>
                 </li>
@@ -117,7 +117,7 @@ export function Footer() {
           </p>
           <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
             {BOTTOM_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className="inline-flex min-h-6 items-center hover:text-white">
+              <Link prefetch={false} key={l.href} href={l.href} className="inline-flex min-h-6 items-center hover:text-white">
                 {l.label}
               </Link>
             ))}

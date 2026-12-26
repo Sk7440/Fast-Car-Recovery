@@ -41,10 +41,10 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp'],
-    // 60 for the hero LCP photo (smaller over mobile networks), 75 elsewhere.
-    qualities: [60, 75],
+    // 50 for LCP photos (smaller over mobile networks), 75 elsewhere.
+    qualities: [50, 60, 75],
     // A short width ladder keeps every srcset (and the HTML / RSC payload) small.
-    deviceSizes: [640, 828, 1080, 1440, 1920],
+    deviceSizes: [480, 640, 828, 1080, 1440, 1920],
     imageSizes: [128, 256, 384],
   },
   turbopack: {

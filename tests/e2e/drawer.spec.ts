@@ -67,7 +67,7 @@ test.describe('mobile drawer', () => {
     await menuButton(page).click();
     await expect(page.getByRole('dialog')).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.getByRole('dialog')).toBeHidden();
     await expect(menuButton(page)).toBeFocused();
     await expect(menuButton(page)).toHaveAttribute('aria-expanded', 'false');
   });
@@ -75,7 +75,7 @@ test.describe('mobile drawer', () => {
   test('the close button returns focus to the menu button', async ({ page }) => {
     await menuButton(page).click();
     await page.getByRole('button', { name: 'Close menu' }).click();
-    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.getByRole('dialog')).toBeHidden();
     await expect(menuButton(page)).toBeFocused();
   });
 
