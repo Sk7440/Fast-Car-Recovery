@@ -18,7 +18,24 @@
   --color-wa-brand: #25d366;
   --color-wa-text: #0b6b5d;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), "Geist Local Fallback", ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * Metric-adjusted local fallback for systems without Arial (e.g. Linux CI,
+ * where next/font's generated "Geist Fallback" local(Arial) face is missing
+ * and text reflowed when Geist swapped in). Liberation Sans is
+ * metric-compatible with Arial, so the same overrides next/font generates
+ * for Geist apply. Used only until/unless Geist loads (display: optional).
+ */
+@font-face {
+  font-family: "Geist Local Fallback";
+  src: local("Liberation Sans"), local("Arial"), local("Helvetica Neue"),
+    local("Noto Sans"), local("DejaVu Sans");
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0%;
+  size-adjust: 104.76%;
 }
 
 :root {
@@ -77,4 +94,21 @@ summary::-webkit-details-marker {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/*
+ * Icon sprite references: stroke presentation in CSS so each of the ~119
+ * home-page icons is a short <svg class="ic"><use/></svg> instead of
+ * repeating fill/stroke attributes in HTML and the RSC payload.
+ * NOTE: content-visibility on sections was tried for LCP and removed:
+ * contain-intrinsic-size under-reserved tall sections, so following
+ * sections overlapped earlier content (axe/Lighthouse contrast failures).
+ */
+.ic {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
 }

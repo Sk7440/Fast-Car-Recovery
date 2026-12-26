@@ -20,7 +20,7 @@ export interface ImgOptions {
   /** Override the photo's alt, e.g. "" when the image is decorative here. */
   alt?: string;
   /** Must be listed in images.qualities (next.config.ts). */
-  quality?: 50 | 60 | 75;
+  quality?: 20 | 30 | 40 | 50 | 60 | 75;
 }
 
 export function imgAttrs(photo: { src: StaticImageData; alt: string }, options: ImgOptions): ImgAttrs {
@@ -29,11 +29,24 @@ export function imgAttrs(photo: { src: StaticImageData; alt: string }, options: 
     alt: options.alt ?? photo.alt,
     sizes: options.sizes,
     fill: options.fill ?? true,
-    placeholder: options.blur === false ? 'empty' : 'blur',
+    // No blur placeholders: every photo sits in an aspect-ratio box (no CLS),
+    // and each blur data URL costs ~600 bytes in HTML and again in RSC.
+    placeholder: 'empty',
     loading: options.priority || options.eager ? 'eager' : 'lazy',
     fetchPriority: options.priority ? 'high' : undefined,
     quality: options.quality ?? 75,
   });
+  // Trim the srcset ladder: 9 widths per photo, repeated in HTML and RSC,
+  // is ~1KB per image. 640 is the mobile LCP step (~380px slot at DPR
+  // 1.75 needs 665px; 640 is visually identical and ~17% fewer bytes
+  // than 720). 1920 dropped: sources are <=1400px wide.
+  if (props.srcSet) {
+    const keep = new Set(options.priority ? [480, 640, 1080, 1440] : [480, 720, 1080]);
+    props.srcSet = props.srcSet
+      .split(', ')
+      .filter((entry) => keep.has(Number(entry.split(' ').pop()?.replace('w', ''))))
+      .join(', ');
+  }
   if (options.priority && props.srcSet) {
     preload(props.src, { as: 'image', imageSrcSet: props.srcSet, imageSizes: props.sizes, fetchPriority: 'high' });
   }

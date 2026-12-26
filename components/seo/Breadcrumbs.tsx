@@ -14,11 +14,11 @@ export function Breadcrumbs({ crumbs, inner = CONTAINER }: BreadcrumbsProps) {
   return (
     <div className={`${inner} pt-6`}>
       <nav aria-label="Breadcrumb" className="text-sm">
-        <ol className="flex flex-wrap items-center gap-1.5 text-zinc-600">
+        <ol className="flex flex-nowrap items-center gap-1.5 overflow-x-auto text-zinc-600">
           {crumbs.map((crumb, index) => {
             const last = index === crumbs.length - 1;
             return (
-              <li key={crumb.path} className="flex items-center gap-1.5">
+              <li key={crumb.path} className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
                 {last ? (
                   <span aria-current="page" className="font-medium text-zinc-800">
                     {crumb.name}

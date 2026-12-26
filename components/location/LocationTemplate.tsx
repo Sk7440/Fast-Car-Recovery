@@ -84,13 +84,13 @@ export function LocationTemplate(props: LocationTemplateProps) {
               <Icon name="pin" size={16} />
               Serving {name}
             </span>
-            <h1 id="location-h1" className="mt-5 text-4xl leading-[1.05] font-extrabold tracking-tight text-ink sm:text-5xl">
+            <h1 id="location-h1" className="mt-5 text-4xl leading-[1.05] font-extrabold tracking-tight text-balance text-ink sm:text-5xl">
               Car Towing & Recovery in <span className="text-brand">{name}</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-zinc-600">{intro}</p>
             <CtaPair placement="location-hero" context={context} className="mt-8" />
           </div>
-          <RoundedPhoto photo={photo} sizes="(min-width: 1024px) 45vw, 100vw" priority />
+          <RoundedPhoto photo={photo} sizes="(min-width: 1024px) 45vw, calc(100vw - 2rem)" priority />
         </div>
       </section>
 

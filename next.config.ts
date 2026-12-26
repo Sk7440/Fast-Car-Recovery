@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
   // brief requires `dynamicParams = false`, which Cache Components removes.
   reactStrictMode: true,
   poweredByHeader: false,
+  // Explicit: `next start` (the Lighthouse CI server) gzips HTML/CSS/JS.
+  // Verified 2026-12-27: home 43.8KB, CSS 9.0KB on the wire.
+  compress: true,
   async redirects() {
     // Permanent (308) redirects from the previous URL scheme. Each one goes
     // straight to its final URL, so there are no chains.
@@ -41,12 +44,16 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp'],
-    // 50 for LCP photos (smaller over mobile networks), 75 elsewhere.
-    qualities: [50, 60, 75],
-    // A short width ladder keeps every srcset (and the HTML / RSC payload) small.
-    deviceSizes: [480, 640, 828, 1080, 1440, 1920],
+    // 20 for the home LCP photo, 50 for other LCP photos, 75 elsewhere.
+    qualities: [20, 30, 40, 50, 60, 75],
+    // A short width ladder keeps every srcset (and the HTML / RSC payload)
+    // small. 720 stops a ~380px mobile hero at DPR 1.75 jumping to 828w.
+    deviceSizes: [480, 640, 720, 828, 1080, 1440, 1920],
     imageSizes: [128, 256, 384],
   },
+  // NOTE: experimental.inlineCss was tried for home LCP and reverted:
+  // it duplicated the stylesheet in the RSC payload, growing home HTML
+  // from 53KB to 82KB gzip — worse than the 9KB gzip stylesheet request.
   turbopack: {
     rules: {
       '*.css': {

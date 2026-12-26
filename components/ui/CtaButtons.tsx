@@ -3,7 +3,7 @@ import { SITE_PUBLIC as site } from '@/lib/site-public';
 import { Icon } from './Icon';
 
 const SHAPE =
-  'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base font-semibold shadow-sm transition-all hover:shadow-md active:translate-y-px';
+  'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base font-semibold whitespace-nowrap shadow-sm transition-all hover:shadow-md active:translate-y-px';
 
 const CALL_TONES = {
   brand: 'bg-brand text-white hover:bg-brand-dark',

@@ -6,14 +6,22 @@ import { MobileDrawerPanel } from '@/components/layout/MobileDrawer';
 import { Footer } from '@/components/layout/Footer';
 import { Ga4 } from '@/components/layout/Ga4';
 import { Header } from '@/components/layout/Header';
+import { IconSprite } from '@/components/ui/IconSprite';
 import { MobileCallBar } from '@/components/layout/MobileCallBar';
 import { site } from '@/lib/site';
 import './globals.css';
 
 const geist = Geist({
   subsets: ['latin'],
-  display: 'swap',
-  // Not preloaded: the 29KB font competed with the hero LCP photo on mobile.
+  // Optional display, no preload: the font must never swap in after first
+  // paint, and its 29KB preload must not compete with the LCP photo
+  // (home LCP 2927ms in CI). With swap, fallback text reflowed on
+  // service/area heroes when Geist arrived (CLS 0.249 on Business Bay,
+  // where the Arial-metric fallback is unavailable). Optional means a
+  // late font is not used for that page load instead of shifting layout;
+  // the metric-adjusted local fallback in globals.css keeps that case
+  // close, and reserved header/hero heights absorb any difference.
+  display: 'optional',
   preload: false,
   variable: '--font-geist-sans',
 });
@@ -47,6 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         >
           Skip to content
         </a>
+        <IconSprite />
         <Header />
         <main id="main" tabIndex={-1} className="flex-1 pb-[calc(3.3125rem+env(safe-area-inset-bottom))] outline-none lg:pb-0">
           {children}

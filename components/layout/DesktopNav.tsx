@@ -41,7 +41,7 @@ function Menu({ id, label, href, items }: MenuProps) {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-brand-tint hover:text-brand"
+                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-brand-tint hover:text-brand-dark"
                 >
                   {item.label}
                 </Link>

@@ -21,7 +21,7 @@ function SubList({ title, hub, items }: { title: string; hub: NavLink; items: re
       <ul className="grid gap-1 pb-3">
         {[hub, ...items].map((item) => (
           <li key={item.href}>
-            <Link prefetch={false} href={item.href} className="block rounded-lg px-3 py-2.5 text-[15px] text-zinc-700 hover:bg-brand-tint hover:text-brand">
+            <Link prefetch={false} href={item.href} className="block rounded-lg px-3 py-2.5 text-[15px] text-zinc-700 hover:bg-brand-tint hover:text-brand-dark">
               {item.label}
             </Link>
           </li>

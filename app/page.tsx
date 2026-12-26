@@ -41,13 +41,6 @@ const VEHICLES: readonly { icon: IconName; label: string }[] = [
   { icon: 'bolt', label: 'EVs & hybrids' },
 ];
 
-const OPTIONS: readonly Feature[] = [
-  { icon: 'flatbed', title: 'Carried to a workshop', body: 'If the car cannot be driven, it rides on the deck to the garage, dealer or home address you choose.' },
-  { icon: 'wrench', title: 'Fix it where it stands', body: 'Flat batteries, punctures and empty tanks can often be sorted at the roadside, with no tow needed.' },
-  { icon: 'parking', title: 'Basements and car parks', body: 'Send the height limit from the ramp sign and we check the truck fits before it sets off.' },
-  { icon: 'route', title: 'Planned transfers', body: 'Cars going to a buyer, body shop or storage can be booked ahead at a time that suits you.' },
-];
-
 const WHY: readonly Feature[] = [
   { icon: 'chat', title: 'One conversation, one plan', body: 'Tell dispatch what happened and you hear exactly what will be sent and where the car will go.' },
   { icon: 'shield', title: 'Careful loading', body: 'Wheel straps, a gentle ramp angle and a driver who takes the time to do it properly.' },
@@ -163,15 +156,6 @@ export default function HomePage() {
         <div className="mt-12">
           <h3 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{answers.flatbed.q}</h3>
           <p className="mt-4 max-w-4xl text-lg leading-relaxed text-zinc-600">{answers.flatbed.a}</p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {OPTIONS.map((o) => (
-              <article key={o.title} className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5">
-                <IconTile name={o.icon} size="sm" />
-                <h4 className="mt-4 text-base leading-snug font-bold text-ink">{o.title}</h4>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-600">{o.body}</p>
-              </article>
-            ))}
-          </div>
         </div>
       </Section>
 
@@ -208,16 +192,12 @@ export default function HomePage() {
             {answers.coverage.q}
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-zinc-600">{answers.coverage.a}</p>
-          <ul className="mt-7 flex flex-wrap gap-2.5">
-            <li>
-              <AreaChip href={ALL_DUBAI.href} label="All of Dubai" />
-            </li>
+          <div className="mt-7 flex flex-wrap gap-2.5">
+            <AreaChip href={ALL_DUBAI.href} label="All of Dubai" />
             {AREAS.map((a) => (
-              <li key={a.slug}>
-                <AreaChip href={`/locations/${a.slug}`} label={a.name} />
-              </li>
+              <AreaChip key={a.slug} href={`/locations/${a.slug}`} label={a.name} />
             ))}
-          </ul>
+          </div>
         </div>
       </Section>
 
