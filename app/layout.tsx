@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { Geist } from 'next/font/google';
-import { AnalyticsListener } from '@/components/layout/AnalyticsListener';
+import { ChromeScript } from '@/components/layout/ChromeScript';
+import { MobileDrawerPanel } from '@/components/layout/MobileDrawer';
 import { Footer } from '@/components/layout/Footer';
 import { Ga4 } from '@/components/layout/Ga4';
 import { Header } from '@/components/layout/Header';
@@ -12,6 +13,8 @@ import './globals.css';
 const geist = Geist({
   subsets: ['latin'],
   display: 'swap',
+  // Not preloaded: the 29KB font competed with the hero LCP photo on mobile.
+  preload: false,
   variable: '--font-geist-sans',
 });
 
@@ -50,7 +53,8 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         </main>
         <Footer />
         <MobileCallBar />
-        <AnalyticsListener />
+        <MobileDrawerPanel phoneDisplay={site.phone.display} />
+        <ChromeScript />
         <Ga4 />
       </body>
     </html>

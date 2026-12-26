@@ -20,7 +20,7 @@ export interface ImgOptions {
   /** Override the photo's alt, e.g. "" when the image is decorative here. */
   alt?: string;
   /** Must be listed in images.qualities (next.config.ts). */
-  quality?: 60 | 75;
+  quality?: 50 | 60 | 75;
 }
 
 export function imgAttrs(photo: { src: StaticImageData; alt: string }, options: ImgOptions): ImgAttrs {

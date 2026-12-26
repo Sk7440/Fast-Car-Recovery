@@ -5,7 +5,7 @@ import { telHref } from '@/lib/contact';
 import { site } from '@/lib/site';
 import { DesktopNav } from './DesktopNav';
 import { HeaderCtas } from './HeaderCtas';
-import { MobileDrawer } from './MobileDrawer';
+import { MobileDrawerButton } from './MobileDrawer';
 
 /** Sticky header: navy top bar (hours + phone), then logo, nav and CTAs. */
 export function Header() {
@@ -30,7 +30,7 @@ export function Header() {
         <DesktopNav />
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <HeaderCtas />
-          <MobileDrawer phoneDisplay={site.phone.display} />
+          <MobileDrawerButton />
         </div>
       </div>
     </header>
