@@ -106,7 +106,6 @@ export function ServiceCard({ href, icon, title, summary, featured = false, comp
       <p className={`mt-2 flex-1 text-sm leading-relaxed ${featured ? 'text-white' : 'text-zinc-600'}`}>{summary}</p>
       <span className={`mt-4 inline-flex items-center gap-1.5 text-sm font-semibold ${featured ? 'text-white' : 'text-brand'}`}>
         {cta}
-        <Icon name="arrow" size={16} className="transition-transform group-hover:translate-x-1" />
       </span>
     </Link>
   );
@@ -116,9 +115,8 @@ export function AreaChip({ href, label }: { href: string; label: string }) {
   return (
     <Link
       href={href}
-      className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:border-brand hover:bg-brand-tint hover:text-brand"
+      className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:border-brand hover:bg-brand-tint hover:text-brand-dark"
     >
-      <Icon name="pin" size={16} className="text-brand" />
       {label}
     </Link>
   );
@@ -150,8 +148,6 @@ export function AccentPhoto({ photo, sizes, className = '' }: Omit<PhotoProps, '
       <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-zinc-100 shadow-xl ring-1 ring-zinc-900/5">
         <Img photo={photo} sizes={sizes} className="object-cover" />
       </div>
-      <span aria-hidden="true" className="pointer-events-none absolute top-3 right-3 h-16 w-16 rounded-tr-[24px] border-t-4 border-r-4 border-accent sm:top-4 sm:right-4" />
-      <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 h-16 w-16 rounded-bl-[24px] border-b-4 border-l-4 border-accent sm:bottom-4 sm:left-4" />
     </div>
   );
 }
