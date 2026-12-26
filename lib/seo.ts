@@ -78,7 +78,7 @@ export const PAGE_META = {
   home: {
     title: 'Car Recovery & Towing Dubai | 24/7',
     description:
-      'Car towing, recovery and roadside help anywhere in Dubai, day or night. Call or WhatsApp us with your location and our recovery truck comes to you.',
+      'Car recovery near you in Dubai, 24/7. Call 050 164 5421 for towing, flatbed recovery and roadside help. Send your location, our truck comes to you.',
   },
   services: {
     title: '24/7 Recovery & Roadside Services in Dubai',
@@ -91,9 +91,9 @@ export const PAGE_META = {
       'Car towing and recovery across Dubai, with local pages for 21 busy areas from Bur Dubai to Silicon Oasis. Not on the list? We still come to you anywhere.',
   },
   dubai: {
-    title: 'Car Towing in All Dubai Areas | 24/7',
+    title: 'Areas We Cover in Dubai | 24/7 Towing',
     description:
-      'Car towing and roadside help in every part of Dubai: old town, new districts, highways and villa communities. Send us your pin and our truck comes to you.',
+      'Areas we cover for 24/7 car towing in Dubai: old town, new districts, highways and villa communities. Call 050 164 5421 and send us your pin.',
   },
   blog: {
     title: 'Driver Guides & Recovery Tips Dubai',
