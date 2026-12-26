@@ -51,6 +51,13 @@ describe('business node', () => {
     expect(items.map((o) => asNode(o.itemOffered)['@id'])).toEqual(SERVICE_ITEMS.map((s) => ids.service(s.slug)));
   });
 
+  test('emits a truthful contact point, no price', () => {
+    expect(business.contactPoint).toEqual(
+      expect.objectContaining({ '@type': 'ContactPoint', telephone: site.phone.e164, areaServed: 'AE' }),
+    );
+    expect(business.priceRange).toBeUndefined();
+  });
+
   test('never emits reviews or ratings', () => {
     expect(business.review).toBeUndefined();
     expect(business.aggregateRating).toBeUndefined();

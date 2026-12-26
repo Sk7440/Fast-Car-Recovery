@@ -125,7 +125,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     photo: PHOTOS.rangeRoverDay,
     metaTitle: 'Car Towing Dubai | 24/7 Car Recovery',
     metaDescription:
-      'Car towing and recovery anywhere in Dubai, day or night. Send your location and destination and we send the nearest available recovery truck to you.',
+      'Call 050 164 5421 for car towing in Dubai, day or night. Send your location and destination and we send a recovery truck to collect your car.',
     updatedAt: UPDATED_SERVICE_PASS,
   },
   {
@@ -181,7 +181,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     photo: PHOTOS.isuzuTruck,
     metaTitle: 'Flatbed Recovery Dubai | 24/7 Flatbed Truck',
     metaDescription:
-      'Flatbed recovery in Dubai for automatics, 4x4s, electric cars and prestige vehicles. Every wheel rides on the deck. Call or WhatsApp us with your location.',
+      'Call 050 164 5421 for flatbed recovery in Dubai. Automatics, 4x4s, EVs and low cars ride with every wheel on the deck. WhatsApp your location pin.',
     updatedAt: UPDATED_SERVICE_PASS,
   },
   {
@@ -235,7 +235,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     photo: PHOTOS.gClass,
     metaTitle: 'Accident Recovery Dubai | 24/7 Crash Recovery',
     metaDescription:
-      'Accident recovery in Dubai: damaged cars loaded safely and taken to your insurer’s garage, a body shop or home. Call or WhatsApp us once the scene is safe.',
+      'Call 050 164 5421 for accident recovery in Dubai. Damaged cars loaded safely, taken to your insurer garage, body shop or home once the scene is safe.',
     updatedAt: UPDATED_SERVICE_PASS,
   },
   {
@@ -290,7 +290,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     photo: PHOTOS.jetourT2,
     metaTitle: 'Motorcycle Recovery Dubai | 24/7',
     metaDescription:
-      'Motorcycle recovery in Dubai for sports bikes, cruisers and scooters, loaded upright with soft straps. Call or WhatsApp us with the bike model and location.',
+      'Call 050 164 5421 for motorcycle recovery in Dubai. Sports bikes, cruisers and scooters loaded upright with soft straps. WhatsApp model and location.',
     updatedAt: UPDATED_SERVICE_PASS,
   },
   {
@@ -345,7 +345,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     photo: PHOTOS.rangeRoverNight,
     metaTitle: 'Roadside Assistance Dubai | 24/7 Help',
     metaDescription:
-      'Roadside assistance across Dubai: jump starts, tyre changes, fuel and recovery when the car cannot be fixed on the spot. Call or WhatsApp us with your pin.',
+      'Call 050 164 5421 for roadside assistance in Dubai: jump starts, tyres, fuel, lockouts and recovery when the car cannot be fixed where it stands.',
     updatedAt: UPDATED_SERVICE_PASS,
   },
   {
@@ -400,7 +400,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     photo: PHOTOS.stockBattery,
     metaTitle: 'Battery Jump Start Dubai | 24/7',
     metaDescription:
-      'Car battery jump start in Dubai at home, work or the roadside. If the car still will not start, we take it to a garage. Call or WhatsApp us with your location.',
+      'Call 050 164 5421 for a car battery jump start in Dubai at home, work or roadside. Still will not start? We take the car to your chosen garage.',
     updatedAt: UPDATED_SERVICE_PASS,
   },
   {
@@ -454,7 +454,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     photo: PHOTOS.stockTyre,
     metaTitle: 'Flat Tyre Change Dubai | 24/7 Puncture Help',
     metaDescription:
-      'Flat tyre help in Dubai: we fit your spare where it is safe to work, or take the car to a tyre shop when there is none. Call or WhatsApp us with your location.',
+      'Call 050 164 5421 for flat tyre help in Dubai. We fit your spare where safe, or take the car to a tyre shop when there is no usable spare wheel.',
     updatedAt: UPDATED_SERVICE_PASS,
   },
   {
@@ -508,7 +508,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     photo: PHOTOS.gmcSierra,
     metaTitle: 'Fuel Delivery Dubai | 24/7 Emergency Fuel',
     metaDescription:
-      'Emergency fuel delivery in Dubai: enough petrol or diesel to reach the nearest station, brought to your car. Call or WhatsApp us with your pin and fuel type.',
+      'Call 050 164 5421 for emergency fuel delivery in Dubai. Enough petrol or diesel to reach a station, brought to your car. WhatsApp pin and fuel type.',
     updatedAt: UPDATED_SERVICE_PASS,
   },
   {
@@ -563,7 +563,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     photo: PHOTOS.stockLockout,
     metaTitle: 'Car Lockout Dubai | 24/7 Locked Keys Help',
     metaDescription:
-      'Locked your keys in the car in Dubai? Send us the make, model and your pin and we explain the options. Proof of ownership is needed. Call or WhatsApp us.',
+      'Keys locked in your car in Dubai? Call 050 164 5421, send make, model and location pin. Proof of ownership needed before we help open the car.',
     updatedAt: UPDATED_SERVICE_PASS,
   },
   {
@@ -617,7 +617,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     photo: PHOTOS.bmwX5,
     metaTitle: 'Garage & Workshop Dubai | Repair Transport',
     metaDescription:
-      'Garage and workshop support in Dubai: we help you arrange repairs or servicing and move your car to the workshop and back. Call or WhatsApp us to book.',
+      'Call 050 164 5421 for garage and workshop support in Dubai. We move your car to the workshop and back while repairs or servicing are arranged.',
     updatedAt: UPDATED_SERVICE_PASS,
   },
 ];

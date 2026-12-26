@@ -22,6 +22,8 @@ const HOME_UPDATED = '2026-12-24';
 /** About/Contact trust sections and dispatch checklist added (Bundle 4). */
 const ABOUT_UPDATED = '2026-12-26';
 const CONTACT_UPDATED = '2026-12-26';
+/** On-page pass: call-first metas, Dubai-areas retitle, services-hub FAQ. */
+const ONPAGE_UPDATED = '2026-12-26';
 
 const newest = (dates: readonly string[]): string => [...dates].sort().at(-1) ?? PAGES_UPDATED;
 
@@ -34,10 +36,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     page('/', newest([HOME_UPDATED, ...SERVICE_ITEMS.map((s) => s.updatedAt)]), 1),
-    page('/services', newest(SERVICE_ITEMS.map((s) => s.updatedAt)), 0.9),
+    page('/services', newest([ONPAGE_UPDATED, ...SERVICE_ITEMS.map((s) => s.updatedAt)]), 0.9),
     ...SERVICE_ITEMS.map((s) => page(`/services/${s.slug}`, s.updatedAt, 0.9)),
     page('/locations', newest([PAGES_UPDATED, ...AREA_ITEMS.map((a) => a.updatedAt)]), 0.8),
-    page('/locations/dubai', HOME_UPDATED, 0.8),
+    page('/locations/dubai', ONPAGE_UPDATED, 0.8),
     ...AREA_ITEMS.map((a) => page(`/locations/${a.slug}`, newest([PAGES_UPDATED, a.updatedAt]), 0.8)),
     page('/blog', newest(GUIDES.map((g) => g.updatedAt)), 0.6),
     ...GUIDES.map((g) => page(`/blog/${g.slug}`, g.updatedAt, 0.6)),

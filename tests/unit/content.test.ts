@@ -327,6 +327,13 @@ describe('meta descriptions are 140–160 characters', () => {
     expect(text.length).toSatisfy(() => within(text));
   });
 
+  test('money-page descriptions carry the call number for CTR', () => {
+    for (const s of SERVICE_ITEMS) expect(s.metaDescription).toContain('050 164 5421');
+    expect(PAGE_META.home.description).toContain('050 164 5421');
+    expect(PAGE_META.home.description.toLowerCase()).toContain('near you');
+    expect(PAGE_META.dubai.description).toContain('050 164 5421');
+  });
+
   test('every description is unique', () => {
     const all = [
       ...SERVICE_ITEMS.map((s) => s.metaDescription),

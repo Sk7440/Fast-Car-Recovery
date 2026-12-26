@@ -3,14 +3,34 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { CtaBand, RoundedPhoto, Section, ServiceCard } from '@/components/ui/Blocks';
 import { CtaPair } from '@/components/ui/CtaButtons';
 import { Icon } from '@/components/ui/Icon';
+import { Faq } from '@/components/ui/Faq';
 import { telHref, whatsappHref, WA_LINK_PROPS } from '@/lib/contact';
 import { PHOTOS } from '@/lib/images';
-import { breadcrumbNode, buildGraph, serviceNode, webPageNode, type Crumb } from '@/lib/schema';
+import { breadcrumbNode, buildGraph, faqNode, serviceNode, webPageNode, type Crumb } from '@/lib/schema';
 import { buildMetadata, PAGE_META } from '@/lib/seo';
 import { SERVICE_ITEMS } from '@/lib/services';
 import { site } from '@/lib/site';
 
 export const metadata = buildMetadata({ ...PAGE_META.services, path: '/services' });
+
+const FAQS = [
+  {
+    q: 'Which recovery service do I need in Dubai?',
+    a: 'If the car cannot be driven safely, it needs towing or flatbed recovery. If the problem is a flat battery, flat tyre, empty tank or locked keys, roadside help at the spot may be enough. Call 050 164 5421 and describe what happened; dispatch will say which service fits.',
+  },
+  {
+    q: 'How much does car recovery cost in Dubai?',
+    a: 'Prices are negotiable and quoted per job, based on distance, vehicle, access and the help needed. Send your location, car model and destination by phone or WhatsApp and dispatch will quote for that job.',
+  },
+  {
+    q: 'Are you available at night and on holidays?',
+    a: 'Yes. Dispatch answers calls and WhatsApp messages 24 hours a day, including weekends and public holidays, for towing and roadside help across Dubai.',
+  },
+  {
+    q: 'How do I pay for towing or roadside help?',
+    a: 'Cash or online payment, before or after the job. Dispatch confirms the payment options when you book.',
+  },
+];
 
 const REASONS = [
   'Dispatch explains what will happen before a truck is sent',
@@ -29,6 +49,7 @@ export default function ServicesPage() {
   const graph = buildGraph(SERVICE_ITEMS, [
     webPageNode(path, PAGE_META.services.title, PAGE_META.services.description),
     breadcrumbNode(path, crumbs),
+    faqNode(path, FAQS),
     ...SERVICE_ITEMS.map(serviceNode),
   ]);
 
@@ -106,6 +127,13 @@ export default function ServicesPage() {
             </div>
           </div>
         </div>
+      </Section>
+
+      <Section labelledBy="services-faq-h" tone="zinc">
+        <h2 id="services-faq-h" className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          Recovery service questions, answered
+        </h2>
+        <Faq items={FAQS} />
       </Section>
 
       <CtaBand title="One call covers all ten services" lead="Tell us what happened and where. We work out the rest." />
