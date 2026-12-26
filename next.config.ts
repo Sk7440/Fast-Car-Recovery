@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
   // brief requires `dynamicParams = false`, which Cache Components removes.
   reactStrictMode: true,
   poweredByHeader: false,
+  // Explicit: `next start` (the Lighthouse CI server) gzips HTML/CSS/JS.
+  // Verified 2026-12-27: home 43.8KB, CSS 9.0KB on the wire.
+  compress: true,
   async redirects() {
     // Permanent (308) redirects from the previous URL scheme. Each one goes
     // straight to its final URL, so there are no chains.
