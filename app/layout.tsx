@@ -6,6 +6,7 @@ import { MobileDrawerPanel } from '@/components/layout/MobileDrawer';
 import { Footer } from '@/components/layout/Footer';
 import { Ga4 } from '@/components/layout/Ga4';
 import { Header } from '@/components/layout/Header';
+import { IconSprite } from '@/components/ui/IconSprite';
 import { MobileCallBar } from '@/components/layout/MobileCallBar';
 import { site } from '@/lib/site';
 import './globals.css';
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         >
           Skip to content
         </a>
+        <IconSprite />
         <Header />
         <main id="main" tabIndex={-1} className="flex-1 pb-[calc(3.3125rem+env(safe-area-inset-bottom))] outline-none lg:pb-0">
           {children}

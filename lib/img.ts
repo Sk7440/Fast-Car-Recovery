@@ -29,11 +29,22 @@ export function imgAttrs(photo: { src: StaticImageData; alt: string }, options: 
     alt: options.alt ?? photo.alt,
     sizes: options.sizes,
     fill: options.fill ?? true,
-    placeholder: options.blur === false ? 'empty' : 'blur',
+    // No blur placeholders: every photo sits in an aspect-ratio box (no CLS),
+    // and each blur data URL costs ~600 bytes in HTML and again in RSC.
+    placeholder: 'empty',
     loading: options.priority || options.eager ? 'eager' : 'lazy',
     fetchPriority: options.priority ? 'high' : undefined,
     quality: options.quality ?? 75,
   });
+  // Trim the srcset ladder: 9 widths per photo, repeated in HTML and RSC,
+  // is ~1KB per image. These five cover mobile/desktop at DPR 1-2.
+  if (props.srcSet) {
+    const keep = new Set([480, 720, 1080, 1440, 1920]);
+    props.srcSet = props.srcSet
+      .split(', ')
+      .filter((entry) => keep.has(Number(entry.split(' ').pop()?.replace('w', ''))))
+      .join(', ');
+  }
   if (options.priority && props.srcSet) {
     preload(props.src, { as: 'image', imageSrcSet: props.srcSet, imageSizes: props.sizes, fetchPriority: 'high' });
   }

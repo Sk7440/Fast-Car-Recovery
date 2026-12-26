@@ -95,3 +95,15 @@ summary::-webkit-details-marker {
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * Below-hero sections skip rendering work until near the viewport.
+ * Home has 1,100+ DOM elements; under Lighthouse's 4x CPU throttling the
+ * style/layout/paint of the full page delays the hero LCP paint.
+ * contain-intrinsic-size reserves space so scroll height stays stable;
+ * `auto` remembers the real size after first render.
+ */
+main > section ~ section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}
