@@ -3,6 +3,7 @@ import { enforceGuard, resolveSiteEnv } from './lib/guard';
 import { SITE_GUARD_SOURCES } from './lib/guard-site';
 import { securityHeaders } from './lib/security';
 import { site } from './lib/site';
+import { REDIRECTS } from './lib/redirects';
 
 // Launch guard, config half: warns in development, throws when
 // SITE_ENV=production. Content data is checked in app/sitemap.ts.
@@ -17,19 +18,7 @@ const nextConfig: NextConfig = {
   // Verified 2026-12-27: home 43.8KB, CSS 9.0KB on the wire.
   compress: true,
   async redirects() {
-    // Permanent (308) redirects from the previous URL scheme. Each one goes
-    // straight to its final URL, so there are no chains.
-    return [
-      { source: '/areas', destination: '/locations', permanent: true },
-      { source: '/areas/:slug', destination: '/locations/:slug', permanent: true },
-      { source: '/guides', destination: '/blog', permanent: true },
-      { source: '/guides/:slug', destination: '/blog/:slug', permanent: true },
-      { source: '/services/car-towing-recovery', destination: '/services/car-towing', permanent: true },
-      { source: '/services/flat-tyre-help', destination: '/services/flat-tyre', permanent: true },
-      { source: '/services/garage-workshop', destination: '/services/garage-services', permanent: true },
-      { source: '/services/flatbed-towing', destination: '/services/flatbed-recovery', permanent: true },
-      { source: '/services/sports-low-car-recovery', destination: '/services/car-towing', permanent: true },
-    ];
+    return [...REDIRECTS];
   },
   async headers() {
     return [

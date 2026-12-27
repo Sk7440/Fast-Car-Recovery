@@ -63,6 +63,25 @@ export default function LocationsPage() {
             We cover the whole city. The pages below collect local tips for the areas where we work most, from parking quirks
             to the best place to wait. Your area is not listed? We still come to you.
           </p>
+          <p className="mt-4 max-w-2xl leading-relaxed text-zinc-600">
+            Start with{' '}
+            <Link href="/locations/dubai" className="font-semibold text-brand underline-offset-4 hover:underline">
+              car towing across all of Dubai
+            </Link>
+            , or go straight to{' '}
+            <Link href="/services/accident-recovery" className="font-semibold text-brand underline-offset-4 hover:underline">
+              accident recovery after a collision
+            </Link>{' '}
+            and{' '}
+            <Link href="/services/flatbed-recovery" className="font-semibold text-brand underline-offset-4 hover:underline">
+              flatbed recovery for cars that should not roll
+            </Link>
+            . Drivers in the east can see{' '}
+            <Link href="/locations/al-mizhar" className="font-semibold text-brand underline-offset-4 hover:underline">
+              car recovery in Al Mizhar
+            </Link>
+            .
+          </p>
           <CtaPair placement="locations-hero" className="mt-8" />
         </div>
       </section>

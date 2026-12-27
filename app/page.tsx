@@ -198,6 +198,25 @@ export default function HomePage() {
               <AreaChip key={a.slug} href={`/locations/${a.slug}`} label={a.name} />
             ))}
           </div>
+          <p className="mt-5 leading-relaxed text-zinc-600">
+            After a crash, see{' '}
+            <Link href="/services/accident-recovery" className="font-semibold text-brand underline-offset-4 hover:underline">
+              accident recovery in Dubai
+            </Link>
+            ; for automatics, 4x4s and EVs, see{' '}
+            <Link href="/services/flatbed-recovery" className="font-semibold text-brand underline-offset-4 hover:underline">
+              flatbed recovery with every wheel on the deck
+            </Link>
+            . Local pages include{' '}
+            <Link href="/locations/al-mizhar" className="font-semibold text-brand underline-offset-4 hover:underline">
+              towing in Al Mizhar
+            </Link>{' '}
+            and{' '}
+            <Link href="/locations" className="font-semibold text-brand underline-offset-4 hover:underline">
+              every Dubai area we cover
+            </Link>
+            .
+          </p>
         </div>
       </Section>
 
