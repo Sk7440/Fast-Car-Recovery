@@ -60,6 +60,12 @@ export default function DubaiPage() {
         notes={NOTES}
         faqs={FAQS}
         otherAreas={AREAS.map((a) => ({ href: `/locations/${a.slug}`, label: a.name }))}
+        relatedLinks={[
+          { href: '/services/accident-recovery', label: 'Accident recovery after a collision in Dubai' },
+          { href: '/services/flatbed-recovery', label: 'Flatbed recovery for automatics, 4x4s and EVs' },
+          { href: '/locations/al-mizhar', label: 'Car recovery and towing in Al Mizhar' },
+          { href: '/locations', label: 'All Dubai areas we cover, near you' },
+        ]}
       />
     </>
   );

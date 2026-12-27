@@ -76,9 +76,9 @@ export const areaDescription = (areaName: string, hook: string): string =>
 /** Static page copy for metadata, kept with the titles so lengths can be tested. */
 export const PAGE_META = {
   home: {
-    title: 'Car Recovery & Towing Dubai | 24/7',
+    title: '24/7 Car Recovery Dubai | Call 050 164 5421',
     description:
-      'Car recovery near you in Dubai, 24/7. Call 050 164 5421 for towing, flatbed recovery and roadside help. Send your location, our truck comes to you.',
+      'Car recovery near you in Dubai, 24/7. Call 050 164 5421 for towing, flatbed and accident recovery. Send your pin and our truck comes to you.',
   },
   services: {
     title: '24/7 Recovery & Roadside Services in Dubai',
@@ -86,14 +86,14 @@ export const PAGE_META = {
       'Call 050 164 5421 any hour: towing, flatbed and accident recovery, motorcycles, jump starts, tyres, fuel, lockouts and roadside help across Dubai.',
   },
   locations: {
-    title: 'Car Recovery Locations in Dubai | 24/7',
+    title: 'Car Towing Near You in Dubai | 24/7 Areas',
     description:
-      'Car towing and recovery across Dubai, with local pages for 21 busy areas from Bur Dubai to Silicon Oasis. Not on the list? We still come to you anywhere.',
+      'Car towing near you anywhere in Dubai, 24/7. Call 050 164 5421. Local pages from Bur Dubai to Al Mizhar and Silicon Oasis, and we come beyond them.',
   },
   dubai: {
     title: 'Areas We Cover in Dubai | 24/7 Towing',
     description:
-      'Areas we cover for 24/7 car towing in Dubai: old town, new districts, highways and villa communities. Call 050 164 5421 and send us your pin.',
+      '24/7 car towing across Dubai. Call 050 164 5421 for flatbed or accident recovery in old town, new districts, highways and villa communities.',
   },
   blog: {
     title: 'Driver Guides & Recovery Tips Dubai',

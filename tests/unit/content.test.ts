@@ -334,6 +334,8 @@ describe('meta descriptions are 140–160 characters', () => {
     expect(PAGE_META.home.description).toContain('050 164 5421');
     expect(PAGE_META.home.description.toLowerCase()).toContain('near you');
     expect(PAGE_META.dubai.description).toContain('050 164 5421');
+    expect(PAGE_META.locations.description).toContain('050 164 5421');
+    expect(PAGE_META.locations.title.toLowerCase()).toContain('near you');
   });
 
   test('every description is unique', () => {
