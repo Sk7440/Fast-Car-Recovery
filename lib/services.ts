@@ -384,6 +384,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     ],
     relatedLinks: [
       { href: '/blog/dead-battery-dubai-heat', label: 'Dead battery in the Dubai heat: signs and fixes', blurb: 'Slow crank, clicking, or a battery that is finished.' },
+      { href: '/blog/jump-start-or-replace-battery', label: 'Jump start or replace the battery?', blurb: 'When a jump is enough, and when a test points to a new battery.' },
       { href: '/blog/car-wont-start-dubai-checks', label: 'Car will not start: read the symptoms first', blurb: 'Clicks, slow crank, or a strong crank that never fires.' },
       { href: '/services/roadside-assistance', label: 'Roadside assistance across Dubai', blurb: 'When you are not sure the battery is the problem.' },
       { href: '/services/car-towing', label: 'Car towing if the car still will not start', blurb: 'Recovery to your garage or a battery shop.' },
@@ -401,7 +402,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     metaTitle: 'Battery Jump Start Dubai | 24/7',
     metaDescription:
       'Call 050 164 5421 for a car battery jump start in Dubai at home, work or roadside. Still will not start? We take the car to your chosen garage.',
-    updatedAt: UPDATED_SERVICE_PASS,
+    updatedAt: '2026-12-27',
   },
   {
     ...ref('flat-tyre'),
