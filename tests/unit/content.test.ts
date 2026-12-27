@@ -8,6 +8,7 @@ import { GUIDES } from '@/lib/guides';
 import { areaDescription, areaTitle, fullTitle, PAGE_META } from '@/lib/seo';
 import { SERVICE_ITEMS } from '@/lib/services';
 import sitemap from '@/app/sitemap';
+import { REDIRECTS } from '@/lib/redirects';
 
 /** Every sentence of copy an area page renders from its own data. */
 function areaSentences(area: (typeof AREA_ITEMS)[number]): string[] {
@@ -187,6 +188,28 @@ describe('catalogue completeness', () => {
     expect(byPath.get('/contact')).toBe('2026-12-26');
     expect(byPath.get('/privacy')).toBe('2026-12-23');
     expect(byPath.get('/terms')).toBe('2026-11-30');
+  });
+
+  test('every sitemap URL is a real route and guide aliases redirect to real guides', () => {
+    const real = new Set([
+      '/', '/services', '/locations', '/locations/dubai', '/blog', '/about', '/contact', '/privacy', '/terms',
+      ...SERVICE_ITEMS.map((x) => `/services/${x.slug}`),
+      ...AREA_ITEMS.map((x) => `/locations/${x.slug}`),
+      ...GUIDES.map((x) => `/blog/${x.slug}`),
+    ]);
+    const paths = sitemap().map((e) => new URL(e.url).pathname);
+    expect(paths).toHaveLength(52);
+    for (const path of paths) expect(real.has(path), path).toBe(true);
+    const wrong = ['/blog/car-wont-start-checks','/blog/flatbed-vs-tow-truck','/blog/keys-locked-in-car','/blog/ev-towing-dubai'];
+    for (const path of wrong) {
+      expect(paths, path).not.toContain(path);
+      const r = REDIRECTS.find((x) => x.source === path);
+      expect(r?.permanent, path).toBe(true);
+      expect(real.has(r?.destination ?? ''), path).toBe(true);
+    }
+    for (const r of REDIRECTS) {
+      if (!r.destination.includes(':')) expect(real.has(r.destination), r.source).toBe(true);
+    }
   });
 
   test('the towing-cost guide is a full answer: 800+ words, factor table, FAQs', () => {
