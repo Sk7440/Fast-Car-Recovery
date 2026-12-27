@@ -65,8 +65,9 @@ describe('business node', () => {
 });
 
 describe('sameAs', () => {
-  test('is empty until real profiles exist, and never includes WhatsApp', () => {
-    expect(sameAs()).toEqual([]);
+  test('lists only real claimed profiles, and never includes WhatsApp', () => {
+    expect(sameAs()).toEqual(['https://www.brownbook.net/business/56508363/fast-car-recovery']);
+    expect(sameAs().join(' ')).not.toMatch(/wa\.me|whatsapp/i);
   });
 });
 
