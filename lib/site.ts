@@ -103,6 +103,8 @@ export interface SiteConfig {
     instagram?: string;
     facebook?: string;
     tiktok?: string;
+    /** Live, claimed directory profile (verified 2026-12-27). */
+    brownbook?: string;
   };
   analytics: { ga4Id?: string };
   verification: { google?: string; bing?: string };
@@ -208,7 +210,7 @@ export const site: SiteConfig = {
       ask: 'Sign-off of the "Tailgate" logo (round 4).',
     },
   },
-  social: {},
+  social: { brownbook: 'https://www.brownbook.net/business/56508363/fast-car-recovery' },
   analytics: { ga4Id: 'G-GGXGGR7WES' },
   verification: {},
 };
