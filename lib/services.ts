@@ -605,6 +605,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
       { href: '/services/car-towing', label: 'Car towing and recovery across Dubai', blurb: 'The trip to the workshop, when the car cannot be driven.' },
       { href: '/services/accident-recovery', label: 'Accident recovery to your insurer’s garage', blurb: 'Damaged cars delivered where the claim needs them.' },
       { href: '/blog/car-towing-cost-dubai', label: 'What decides the price of a tow in Dubai', blurb: 'The things behind every quote, explained.' },
+      { href: '/blog/towing-car-to-workshop-dubai', label: 'Towing your car to a workshop: what dispatch needs', blurb: 'The details that make collection and drop-off smooth.' },
       { href: '/locations/deira', label: 'Car recovery in Deira', blurb: 'Old-town streets, markets and creek-side roads.' },
       { href: '/locations/business-bay', label: 'Car towing in Business Bay', blurb: 'Tower basements, canal-side roads and tower entrances.' },
     ],
@@ -619,7 +620,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     metaTitle: 'Garage & Workshop Dubai | Repair Transport',
     metaDescription:
       'Call 050 164 5421 for garage and workshop support in Dubai. We move your car to the workshop and back while repairs or servicing are arranged.',
-    updatedAt: UPDATED_SERVICE_PASS,
+    updatedAt: '2026-12-28',
   },
 ];
 
