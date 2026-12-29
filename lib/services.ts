@@ -219,6 +219,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
       'Time of day and how far the truck travels to reach you',
     ],
     relatedLinks: [
+      { href: '/blog/accident-car-cannot-be-driven-dubai', label: 'Car cannot be driven after a crash: recovery steps', blurb: 'Police clearance, insurer destination and loading a damaged car.' },
       { href: '/blog/minor-accident-moving-your-car', label: 'After a minor accident: moving your car the right way', blurb: 'Safety, reporting and deciding whether it can be driven.' },
       { href: '/services/flatbed-recovery', label: 'Flatbed recovery for damaged cars', blurb: 'Every wheel on the deck when the car should not roll.' },
       { href: '/services/garage-services', label: 'Garage and workshop support', blurb: 'Help arranging the repair once the car arrives.' },
@@ -236,7 +237,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     metaTitle: 'Accident Recovery Dubai | 24/7 Crash Recovery',
     metaDescription:
       'Call 050 164 5421 for accident recovery in Dubai. Damaged cars loaded safely, taken to your insurer garage, body shop or home once the scene is safe.',
-    updatedAt: UPDATED_SERVICE_PASS,
+    updatedAt: '2026-12-29',
   },
   {
     ...ref('motorcycle-recovery'),
