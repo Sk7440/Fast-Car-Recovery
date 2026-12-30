@@ -167,7 +167,7 @@ describe('catalogue completeness', () => {
         expect(validHrefs.has(link.href), `${slug} -> ${link.href}`).toBe(true);
         expect(link.label.length, `${slug} -> ${link.href}`).toBeGreaterThan(15);
       }
-      expect(['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29'], slug).toContain(service.updatedAt);
+      expect(['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30'], slug).toContain(service.updatedAt);
     }
   });
 
@@ -184,12 +184,12 @@ describe('catalogue completeness', () => {
     expect(byPath.size).toBe(54);
     expect(byPath.get('/blog/jump-start-or-replace-battery')).toBe('2026-12-27');
     expect(byPath.get('/blog/towing-car-to-workshop-dubai')).toBe('2026-12-28');
-    expect(byPath.get('/blog/accident-car-cannot-be-driven-dubai')).toBe('2026-12-29');
+    expect(byPath.get('/blog/accident-car-cannot-be-driven-dubai')).toBe('2026-12-30');
     expect(byPath.get('/services/accident-recovery')).toBe('2026-12-29');
-    expect(byPath.get('/services/garage-services')).toBe('2026-12-28');
+    expect(byPath.get('/services/garage-services')).toBe('2026-12-30');
     expect(byPath.get('/services/battery-jump-start')).toBe('2026-12-27');
     expect(byPath.get('/about')).toBe('2026-12-26');
-    expect(byPath.get('/contact')).toBe('2026-12-26');
+    expect(byPath.get('/contact')).toBe('2026-12-30');
     expect(byPath.get('/privacy')).toBe('2026-12-23');
     expect(byPath.get('/terms')).toBe('2026-11-30');
   });
@@ -265,7 +265,7 @@ describe('catalogue completeness', () => {
       expect(new Set(h2ids).size, guide.slug).toBe(h2ids.length);
       expect(guide.relatedServices.length, guide.slug).toBeGreaterThanOrEqual(2);
       expect(guide.relatedAreas.length, guide.slug).toBeGreaterThanOrEqual(3);
-      expect(['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29'], guide.slug).toContain(guide.updatedAt);
+      expect(['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30'], guide.slug).toContain(guide.updatedAt);
     }
   });
 

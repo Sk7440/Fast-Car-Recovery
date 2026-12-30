@@ -108,7 +108,7 @@ export const PAGE_META = {
   contact: {
     title: 'Contact Us | 24/7 Car Recovery Dubai',
     description:
-      'Contact Fast Car Recovery in Dubai by phone or WhatsApp at any hour. Send your location, vehicle and destination and we arrange the right truck for you.',
+      'Call or WhatsApp 050 164 5421 any hour to contact Fast Car Recovery in Dubai. Send your location, vehicle and destination and we arrange the right truck.',
   },
   privacy: {
     title: 'Privacy Notice',
