@@ -184,14 +184,14 @@ describe('catalogue completeness', () => {
     expect(byPath.size).toBe(55);
     expect(byPath.get('/blog/jump-start-or-replace-battery')).toBe('2026-12-27');
     expect(byPath.get('/blog/towing-car-to-workshop-dubai')).toBe('2026-12-28');
-    expect(byPath.get('/blog/accident-car-cannot-be-driven-dubai')).toBe('2026-12-29');
+    expect(byPath.get('/blog/accident-car-cannot-be-driven-dubai')).toBe('2026-12-30');
     expect(byPath.get('/services/accident-recovery')).toBe('2026-12-29');
     expect(byPath.get('/blog/car-ran-out-of-fuel-dubai')).toBe('2026-12-30');
     expect(byPath.get('/services/fuel-delivery')).toBe('2026-12-30');
-    expect(byPath.get('/services/garage-services')).toBe('2026-12-28');
+    expect(byPath.get('/services/garage-services')).toBe('2026-12-30');
     expect(byPath.get('/services/battery-jump-start')).toBe('2026-12-27');
     expect(byPath.get('/about')).toBe('2026-12-26');
-    expect(byPath.get('/contact')).toBe('2026-12-26');
+    expect(byPath.get('/contact')).toBe('2026-12-30');
     expect(byPath.get('/privacy')).toBe('2026-12-23');
     expect(byPath.get('/terms')).toBe('2026-11-30');
   });

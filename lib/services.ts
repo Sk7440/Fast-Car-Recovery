@@ -619,10 +619,10 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
       { q: 'Can you collect from my office car park?', a: 'Yes, if the entrance height allows. Let building security know a truck is coming.' },
     ],
     photo: PHOTOS.bmwX5,
-    metaTitle: 'Garage & Workshop Dubai | Repair Transport',
+    metaTitle: 'Garage & Workshop Dubai | 24/7 Transport',
     metaDescription:
       'Call 050 164 5421 for garage and workshop support in Dubai. We move your car to the workshop and back while repairs or servicing are arranged.',
-    updatedAt: '2026-12-28',
+    updatedAt: '2026-12-30',
   },
 ];
 
