@@ -728,7 +728,7 @@ export const GUIDES: readonly GuideItem[] = [
 
   {
     slug: 'accident-car-cannot-be-driven-dubai',
-    title: 'Car cannot be driven after a crash',
+    title: 'Car cannot be driven after a crash in Dubai',
     short: 'Undrivable after a crash',
     category: 'safety',
     excerpt: 'Accident recovery in Dubai when the car must not move under its own power: clearance, insurer destination and loading.',
@@ -737,7 +737,7 @@ export const GUIDES: readonly GuideItem[] = [
     image: PHOTOS.gClass,
     author: AUTHOR,
     publishedAt: '2026-12-29',
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
     blocks: [
       { type: 'note', lead: 'Anyone hurt, trapped, or a car blocking a live lane?', text: 'Call 999 for the police, or 998 for an ambulance, before arranging recovery.' },
       { type: 'h2', id: 'undrivable-signs', text: 'How to tell the car must not be driven' },

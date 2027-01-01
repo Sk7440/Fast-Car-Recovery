@@ -21,7 +21,7 @@ const PAGES_UPDATED = '2026-12-08';
 const HOME_UPDATED = '2026-12-24';
 /** About/Contact trust sections and dispatch checklist added (Bundle 4). */
 const ABOUT_UPDATED = '2026-12-26';
-const CONTACT_UPDATED = '2026-12-26';
+const CONTACT_UPDATED = '2026-12-30';
 /** On-page pass: call-first metas, Dubai-areas retitle, services-hub FAQ. */
 const ONPAGE_UPDATED = '2026-12-26';
 /** GSC ranking pass: CTR metas + contextual links on home, locations, Dubai. */
