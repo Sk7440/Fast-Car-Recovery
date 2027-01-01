@@ -66,7 +66,12 @@ describe('business node', () => {
 
 describe('sameAs', () => {
   test('lists only real claimed profiles, and never includes WhatsApp', () => {
-    expect(sameAs()).toEqual(['https://www.brownbook.net/business/56508363/fast-car-recovery']);
+    expect(sameAs()).toEqual([
+      'https://www.brownbook.net/business/56508363/fast-car-recovery',
+      'https://www.hotfrog.ae/company/AaK7pu9WcF6n1PILXk7GOQ/fast-car-recovery/dubai/auto-related-services',
+      'https://uae.yallamotor.com/car-services/roadside-assistance-recovery/car-roadside-assistance-recovery-provided-by-fast-car-recovery-2913',
+      'https://dubai.dubizzle.com/community/auto-services/roadside-assistance/2026/12/26/247-car-recovery-towing-in-dubai-fast-car--2-750---81b7c988115d4fbdbe44bb2a0c9d34fb/',
+    ]);
     expect(sameAs().join(' ')).not.toMatch(/wa\.me|whatsapp/i);
   });
 });
