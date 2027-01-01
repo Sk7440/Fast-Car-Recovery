@@ -496,6 +496,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     relatedLinks: [
       { href: '/services/roadside-assistance', label: 'Roadside assistance across Dubai', blurb: 'When you are not sure an empty tank is the whole story.' },
       { href: '/services/car-towing', label: 'Car towing if the car still will not start', blurb: 'Recovery to a garage after wrong fuel or a failed restart.' },
+      { href: '/blog/car-ran-out-of-fuel-dubai', label: 'Ran out of fuel in Dubai: petrol and diesel steps', blurb: 'Stop safely, protect the engine and restart correctly.' },
       { href: '/blog/sheikh-zayed-road-breakdown-what-to-do', label: 'Broken down on Sheikh Zayed Road: what to do first', blurb: 'Six safety steps in the right order.' },
       { href: '/locations/dubai', label: 'All Dubai areas we cover', blurb: 'Old town, new districts and every highway.' },
       { href: '/locations/mirdif', label: 'Fuel delivery and recovery in Mirdif', blurb: 'Villa driveways and community car parks.' },
@@ -511,7 +512,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
     metaTitle: 'Fuel Delivery Dubai | 24/7 Emergency Fuel',
     metaDescription:
       'Call 050 164 5421 for emergency fuel delivery in Dubai. Enough petrol or diesel to reach a station, brought to your car. WhatsApp pin and fuel type.',
-    updatedAt: UPDATED_SERVICE_PASS,
+    updatedAt: '2026-12-30',
   },
   {
     ...ref('car-lockout'),
