@@ -118,7 +118,7 @@ describe('area pages are not doorway pages', () => {
 });
 
 describe('catalogue completeness', () => {
-  test('10 services in the reference order, 21 areas, 14 guides', () => {
+  test('10 services in the reference order, 21 areas, 15 guides', () => {
     expect(SERVICE_ITEMS.map((s) => s.slug)).toEqual([...SERVICE_SLUGS]);
     expect(SERVICE_ITEMS.map((s) => s.slug)).toEqual([
       'car-towing',
@@ -133,8 +133,8 @@ describe('catalogue completeness', () => {
       'garage-services',
     ]);
     expect(AREA_ITEMS.map((a) => a.slug)).toEqual([...AREA_SLUGS]);
-    expect(GUIDES).toHaveLength(14);
-    expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(14);
+    expect(GUIDES).toHaveLength(15);
+    expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(15);
   });
 
   test('every service page has a full set of sections', () => {
@@ -167,7 +167,7 @@ describe('catalogue completeness', () => {
         expect(validHrefs.has(link.href), `${slug} -> ${link.href}`).toBe(true);
         expect(link.label.length, `${slug} -> ${link.href}`).toBeGreaterThan(15);
       }
-      expect(['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29'], slug).toContain(service.updatedAt);
+      expect(['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30'], slug).toContain(service.updatedAt);
     }
   });
 
@@ -181,11 +181,13 @@ describe('catalogue completeness', () => {
     expect(byPath.get('/blog/flatbed-vs-wheel-lift-towing')).toBe('2026-12-26');
     expect(byPath.get('/blog/keys-locked-in-car-dubai')).toBe('2026-12-26');
     expect(byPath.get('/blog/motorcycle-transport-dubai')).toBe('2026-12-26');
-    expect(byPath.size).toBe(54);
+    expect(byPath.size).toBe(55);
     expect(byPath.get('/blog/jump-start-or-replace-battery')).toBe('2026-12-27');
     expect(byPath.get('/blog/towing-car-to-workshop-dubai')).toBe('2026-12-28');
     expect(byPath.get('/blog/accident-car-cannot-be-driven-dubai')).toBe('2026-12-29');
     expect(byPath.get('/services/accident-recovery')).toBe('2026-12-29');
+    expect(byPath.get('/blog/car-ran-out-of-fuel-dubai')).toBe('2026-12-30');
+    expect(byPath.get('/services/fuel-delivery')).toBe('2026-12-30');
     expect(byPath.get('/services/garage-services')).toBe('2026-12-28');
     expect(byPath.get('/services/battery-jump-start')).toBe('2026-12-27');
     expect(byPath.get('/about')).toBe('2026-12-26');
@@ -202,7 +204,7 @@ describe('catalogue completeness', () => {
       ...GUIDES.map((x) => `/blog/${x.slug}`),
     ]);
     const paths = sitemap().map((e) => new URL(e.url).pathname);
-    expect(paths).toHaveLength(54);
+    expect(paths).toHaveLength(55);
     for (const path of paths) expect(real.has(path), path).toBe(true);
     const wrong = ['/blog/car-wont-start-checks','/blog/flatbed-vs-tow-truck','/blog/keys-locked-in-car','/blog/ev-towing-dubai'];
     for (const path of wrong) {
@@ -265,7 +267,7 @@ describe('catalogue completeness', () => {
       expect(new Set(h2ids).size, guide.slug).toBe(h2ids.length);
       expect(guide.relatedServices.length, guide.slug).toBeGreaterThanOrEqual(2);
       expect(guide.relatedAreas.length, guide.slug).toBeGreaterThanOrEqual(3);
-      expect(['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29'], guide.slug).toContain(guide.updatedAt);
+      expect(['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30'], guide.slug).toContain(guide.updatedAt);
     }
   });
 
