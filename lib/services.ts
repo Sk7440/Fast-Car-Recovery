@@ -112,6 +112,7 @@ export const SERVICE_ITEMS: readonly ServiceItem[] = [
       { href: '/locations/sheikh-zayed-road', label: 'Car towing on Sheikh Zayed Road', blurb: 'What dispatch needs if you stopped on the E11.' },
       { href: '/locations/business-bay', label: 'Car towing in Business Bay', blurb: 'Tower basements, canal-side roads and tower entrances.' },
       { href: '/blog/car-towing-cost-dubai', label: 'What decides the price of a tow in Dubai', blurb: 'The four things behind every quote, explained.' },
+      { href: '/blog/car-recovery-near-me-dubai', label: 'Car recovery near me in Dubai: get help fast', blurb: 'Live pin, car details and price agreed before loading.' },
       { href: '/locations/dubai', label: 'All Dubai areas we cover', blurb: 'Old town, new districts and every highway.' },
     ],
     faqs: [

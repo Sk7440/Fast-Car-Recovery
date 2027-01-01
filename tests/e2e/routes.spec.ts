@@ -6,11 +6,11 @@ const STATIC_ROUTES = ['/', '/services', '/locations', '/locations/dubai', '/blo
 
 test('sitemap lists every page: 9 static, 10 services, 21 areas, 15 posts', async ({ request }) => {
   const paths = await sitemapPaths(request);
-  expect(paths).toHaveLength(55);
+  expect(paths).toHaveLength(56);
   for (const route of STATIC_ROUTES) expect(paths).toContain(route);
   for (const slug of SERVICE_SLUGS) expect(paths).toContain(`/services/${slug}`);
   for (const slug of AREA_SLUGS) expect(paths).toContain(`/locations/${slug}`);
-  expect(paths.filter((p) => p.startsWith('/blog/'))).toHaveLength(15);
+  expect(paths.filter((p) => p.startsWith('/blog/'))).toHaveLength(16);
   expect(paths.some((p) => p.startsWith('/areas') || p.startsWith('/guides'))).toBe(false);
 });
 

@@ -118,7 +118,7 @@ describe('area pages are not doorway pages', () => {
 });
 
 describe('catalogue completeness', () => {
-  test('10 services in the reference order, 21 areas, 15 guides', () => {
+  test('10 services in the reference order, 21 areas, 16 guides', () => {
     expect(SERVICE_ITEMS.map((s) => s.slug)).toEqual([...SERVICE_SLUGS]);
     expect(SERVICE_ITEMS.map((s) => s.slug)).toEqual([
       'car-towing',
@@ -133,8 +133,8 @@ describe('catalogue completeness', () => {
       'garage-services',
     ]);
     expect(AREA_ITEMS.map((a) => a.slug)).toEqual([...AREA_SLUGS]);
-    expect(GUIDES).toHaveLength(15);
-    expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(15);
+    expect(GUIDES).toHaveLength(16);
+    expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(16);
   });
 
   test('every service page has a full set of sections', () => {
@@ -181,7 +181,7 @@ describe('catalogue completeness', () => {
     expect(byPath.get('/blog/flatbed-vs-wheel-lift-towing')).toBe('2026-12-26');
     expect(byPath.get('/blog/keys-locked-in-car-dubai')).toBe('2026-12-26');
     expect(byPath.get('/blog/motorcycle-transport-dubai')).toBe('2026-12-26');
-    expect(byPath.size).toBe(55);
+    expect(byPath.size).toBe(56);
     expect(byPath.get('/blog/jump-start-or-replace-battery')).toBe('2026-12-27');
     expect(byPath.get('/blog/towing-car-to-workshop-dubai')).toBe('2026-12-28');
     expect(byPath.get('/blog/accident-car-cannot-be-driven-dubai')).toBe('2026-12-30');
@@ -204,7 +204,7 @@ describe('catalogue completeness', () => {
       ...GUIDES.map((x) => `/blog/${x.slug}`),
     ]);
     const paths = sitemap().map((e) => new URL(e.url).pathname);
-    expect(paths).toHaveLength(55);
+    expect(paths).toHaveLength(56);
     for (const path of paths) expect(real.has(path), path).toBe(true);
     const wrong = ['/blog/car-wont-start-checks','/blog/flatbed-vs-tow-truck','/blog/keys-locked-in-car','/blog/ev-towing-dubai'];
     for (const path of wrong) {
@@ -267,7 +267,7 @@ describe('catalogue completeness', () => {
       expect(new Set(h2ids).size, guide.slug).toBe(h2ids.length);
       expect(guide.relatedServices.length, guide.slug).toBeGreaterThanOrEqual(2);
       expect(guide.relatedAreas.length, guide.slug).toBeGreaterThanOrEqual(3);
-      expect(['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30'], guide.slug).toContain(guide.updatedAt);
+      expect(['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2027-01-02'], guide.slug).toContain(guide.updatedAt);
     }
   });
 
@@ -311,7 +311,21 @@ describe('copy rules', () => {
 
   test('no unverifiable superlatives or "near me" stuffing', () => {
     expect(allCopy).not.toMatch(/\b(best|cheapest|#1|number one|fastest|quickest in dubai)\b/i);
-    expect(allCopy).not.toMatch(/near me/i);
+    // One dedicated guide answers the "near me" search intent (GSC: large
+    // near-me impression cluster, no clicks); the phrase stays out of every
+    // other page and is capped inside that guide so it cannot become stuffing.
+    const rest = JSON.stringify({
+      SERVICE_ITEMS: SERVICE_ITEMS.map((x) => ({ ...x, relatedLinks: (x.relatedLinks ?? []).filter((l) => !l.href.includes('near-me')) })),
+      AREA_ITEMS,
+      GUIDES: GUIDES.filter((g) => g.slug !== 'car-recovery-near-me-dubai'),
+      PAGE_META,
+      faqs: homeFaqs(),
+    });
+    expect(rest).not.toMatch(/near me/i);
+    const nearMeGuide = GUIDES.find((g) => g.slug === 'car-recovery-near-me-dubai');
+    const occurrences = JSON.stringify(nearMeGuide).match(/near me/gi)?.length ?? 0;
+    expect(occurrences).toBeGreaterThan(0);
+    expect(occurrences).toBeLessThanOrEqual(10);
   });
 
   test('no ETA promises', () => {
